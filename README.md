@@ -1,7 +1,8 @@
 # Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1.35` (December 17, 2026)
+**Release:** `v1.35` (December 17, 2026)  
+**Zenodo Concept DOI:** [10.5281/zenodo.25315623](https://doi.org/10.5281/zenodo.25315623)
 
 This repository contains the frozen manuscript (`v1.35`), public LaTeX source, and Lean 4 formalization companion (`lean/`, `comparator/`, and `notes/`) for *Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space*.
 
