@@ -1,9 +1,9 @@
 # Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1.34` (December 16, 2026)
+**Release:** `v1.35` (December 17, 2026)
 
-This repository contains the frozen manuscript (`v1.34`), public LaTeX source, and Lean 4 formalization companion (`lean/`, `comparator/`, and `notes/`) for *Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space*.
+This repository contains the frozen manuscript (`v1.35`), public LaTeX source, and Lean 4 formalization companion (`lean/`, `comparator/`, and `notes/`) for *Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space*.
 
 ## Summary
 
@@ -13,8 +13,8 @@ We extend the unconditional logarithmic rate for arithmetic quantum unique ergod
 
 | Path | Description |
 | --- | --- |
-| `paper/effective_phase_space_que_v1.34.pdf` | Frozen `v1.34` manuscript PDF (29 pages) |
-| `paper/effective_phase_space_que.tex` | Public LaTeX source for `v1.34` |
+| `paper/effective_phase_space_que_v1.35.pdf` | Frozen `v1.35` manuscript PDF (29 pages) |
+| `paper/effective_phase_space_que.tex` | Public LaTeX source for `v1.35` |
 | `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`, `module` mode) formalization (`EffectiveQUE` library and `PrintAxioms.lean`, `0` custom axioms) |
 | `comparator/` | Sandboxed `lake comparator` challenge file and configuration (`nanoda 0.4.32`) |
 | `notes/` | Theorem-by-theorem claim map (`CLAIM_MAP.tsv`), reading guide (`WHAT_TO_READ.md`), and frozen statement checksums (`FROZEN_STATEMENTS_SHA256SUMS`) |

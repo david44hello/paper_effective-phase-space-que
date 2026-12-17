@@ -75,7 +75,7 @@ Quantum unique ergodicity asks whether high-energy eigenfunctions on the modular
 
 \maketitle
 \stepcounter{footnote}
-\footnotetext{Six core analytic, algebraic, sieve, Laguerre-moment, and Hilbert-space components are proved unconditionally in Lean~4 from Lean's three standard axioms, together with deductions of Theorems~1.1--1.2, Corollary~1.3, and Theorem~1.4 from two explicit uniform automorphic family interfaces (both shown to be satisfiable); the proved automorphic $L$-function lower bounds, triple-product and weak-subconvexity inputs, shifted-convolution inputs, spectral expansions into Casimir-recurrence periods, and smooth radial cutoff constructions remain in the paper. Checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Lean source: \url{https://github.com/david44hello/paper_effective-phase-space-que/tree/v1.34/lean}}
+\footnotetext{Six core analytic, algebraic, sieve, Laguerre-moment, and Hilbert-space components are proved unconditionally in Lean~4 from Lean's three standard axioms, together with deductions of Theorems~1.1--1.2, Corollary~1.3, and Theorem~1.4 from two explicit uniform automorphic family interfaces (both shown to be satisfiable); the proved automorphic $L$-function lower bounds, triple-product and weak-subconvexity inputs, shifted-convolution inputs, spectral expansions into Casimir-recurrence periods, and smooth radial cutoff constructions remain in the paper. Checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Lean source: \url{https://github.com/david44hello/paper_effective-phase-space-que/tree/v1.35/lean}}
 
 \section{Introduction and Main Results}\label{sec:intro}
 
@@ -257,10 +257,10 @@ Quantum states on a negatively curved surface do not live only in position on th
   \draw[black!20, line width=0.5pt] (0.25,0.26) -- (15.95,0.26);
   \node[anchor=center, align=center, font=\scriptsize] at (8.10, -0.16)
     {\textbf{Key:} $k$ = weight index,\; $j = |k|-\ell$,\; $d$ = shift,\; $t$ = Maass parameter,\; $2\ell$ = holo.\ weight\\[1pt]
-     pale green = base/extremal,\; light blue = small-$|k|$ diag.\ (raising),\; hatched = open,\; bold green = proved here};
+     pale green = known (base),\; light blue = partially known (diag.\ only),\; hatched = open,\; bold green = proved here};
 \end{scope}
 \end{tikzpicture}
-\caption{Angular frequency ($K$-type) spectrum on $X = \PSL_2(\bZ)\backslash\PSL_2(\bR)$. \textbf{(a)}~Prior and independent unconditional base-surface results control $k = 0$ on $Y$~\cite{Hua26,Tho26,Zen26} and $k = \pm\ell$~\cite{HS10,LMR18,Wat26} (pale green). From those results one obtains diagonal coefficients for $|k| = o(t)$ or $j = o(\ell)$ by raising operators (light blue), the cuspidal Maass spectral part via Watson's formula and~\cite{Nel25}, and bounded-$(k, d)$ Eisenstein parts via unfolding, while large weights $|k| \gtrsim t$ (hatched) and small-$L$ holomorphic test components ($|d| \ge 6$) stayed open unconditionally. \textbf{(b)}~In this paper (Theorems~\ref{thm:maass-op}--\ref{thm:holo} and Corollary~\ref{cor:balls}) we prove unconditional logarithmic rates uniformly across every weight $k$ and every off-diagonal shift $k \to k+d$ (bold green arcs and far-weight bands).}
+\caption{Angular frequency ($K$-type) spectrum on $X = \PSL_2(\bZ)\backslash\PSL_2(\bR)$. \textbf{(a)}~Prior base-surface results control $k = 0$ on $Y$~\cite{Hua26,Tho26,Zen26} and $k = \pm\ell$~\cite{HS10,LMR18,Wat26} (pale green). Light blue marks the partially known region where those results give diagonal entries ($d = 0$) for $|k| = o(t)$ or $j = o(\ell)$ by raising operators (while off-diagonal shifts stayed open), alongside the Maass spectral part via~\cite{Nel25} and bounded-$(k, d)$ Eisenstein parts; large weights $|k| \gtrsim t$ (hatched) and small-$L$ holomorphic tests ($|d| \ge 6$) stayed open unconditionally. \textbf{(b)}~This paper (Theorems~\ref{thm:maass-op}--\ref{thm:holo}, Corollary~\ref{cor:balls}) proves unconditional logarithmic rates uniformly across all weights $k$ and shifts $k \to k+d$ (bold green arcs and bands), upgrading the light-blue region and closing the hatched regions.}
 \label{fig:landscape}
 \end{figure}
 
