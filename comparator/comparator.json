@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "EffectiveQUE",
+  "theorem_names": [
+    "EffectiveQUE.target1_casimir_recurrence_decay",
+    "EffectiveQUE.target2_unipotent_divergence_unfolding",
+    "EffectiveQUE.target3_kirillov_whittaker_strip_bounds",
+    "EffectiveQUE.target4_selberg_smooth_pair_sieve",
+    "EffectiveQUE.target5_laguerre_exact_moments",
+    "EffectiveQUE.target6_hilbert_weighted_shift_and_conductors",
+    "EffectiveQUE.target7_maass_phase_space_que_assembly",
+    "EffectiveQUE.target8_holo_discrete_series_que_assembly"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,0 +1,1605 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,patterns}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,hypertexnames=false,unicode=true]{hyperref}
+\hypersetup{
+  pdftitle={Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space},
+  pdfauthor={Dave Goel}
+}
+\raggedbottom
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\bR}{\mathbb{R}}
+\newcommand{\bC}{\mathbb{C}}
+\newcommand{\bZ}{\mathbb{Z}}
+\newcommand{\bQ}{\mathbb{Q}}
+\newcommand{\bH}{\mathbb{H}}
+\newcommand{\bA}{\mathbb{A}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\PSL}{\mathrm{PSL}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\PSO}{\mathrm{PSO}}
+\newcommand{\PO}{\mathrm{PO}}
+\newcommand{\fsl}{\mathfrak{sl}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\divop}{\operatorname{div}}
+\newcommand{\forb}{\operatorname{forb}}
+\newcommand{\bone}{\mathbf{1}}
+
+\begin{document}
+
+\title[Unconditional Effective Phase-Space Arithmetic QUE]{Unconditional Effective Arithmetic Quantum \\ Unique Ergodicity Holds Uniformly Across \\ the Full Modular Phase Space}
+
+\author{Dave Goel}
+\dedicatory{\normalfont\footnotesize First version: December 16, 2026. This version: December 16, 2026.}
+
+\subjclass[2020]{Primary 11F72, 58J51; Secondary 11F11, 11F67, 37D40}
+\keywords{Quantum unique ergodicity, modular unit tangent bundle, Hecke--Maass cusp forms, holomorphic discrete series, Wigner distributions, Casimir recurrence}
+
+\begin{abstract}
+Quantum unique ergodicity asks whether high-energy eigenfunctions on the modular surface equidistribute in phase space, in both position and direction. Lindenstrauss and Soundararajan proved this qualitatively with no rate. Effective phase-space rates were known before only under triple-product subconvexity, while unconditional rates were known only on the base surface. Here we extend the base-surface logarithmic rate of Thorner and collaborators to the full three-dimensional unit tangent bundle. For every compactly supported smooth observable and every level-one Hecke--Maass representation of spectral parameter $t$, we prove that the multiplication operator compressed to that representation lies within $O((\log t)^{-10^{-41}})$ of its Liouville average in operator norm, uniformly over all $K$-types and their superpositions. Across level-one holomorphic and antiholomorphic discrete series of weight $2\ell$, we prove the same operator-norm rate $(\log \ell)^{-10^{-41}}$, and we deduce effective equidistribution for Wigner distributions and shrinking phase-space balls. The deduction of these results from the proved automorphic and spectral inputs is verified in Lean.\footnotemark
+\end{abstract}
+
+\maketitle
+\stepcounter{footnote}
+\footnotetext{Six core analytic, algebraic, sieve, Laguerre-moment, and Hilbert-space components are proved unconditionally in Lean~4 from Lean's three standard axioms, together with deductions of Theorems~1.1--1.2, Corollary~1.3, and Theorem~1.4 from two explicit uniform automorphic family interfaces (both shown to be satisfiable); the proved automorphic $L$-function lower bounds, triple-product and weak-subconvexity inputs, shifted-convolution inputs, spectral expansions into Casimir-recurrence periods, and smooth radial cutoff constructions remain in the paper. Checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32. Lean source: \url{https://github.com/david44hello/paper_effective-phase-space-que/tree/v1.34/lean}}
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Quantum states on a negatively curved surface do not live only in position on the base surface. Instead they live in phase space, where we specify both position and direction of motion on the unit tangent bundle. The Quantum Unique Ergodicity (QUE) Conjecture of Rudnick and Sarnak~\cite{RS94} asserts that high-energy Laplacian eigenfunctions equidistribute toward Liouville measure on the unit tangent bundle with no exceptional scarred subsequences. On the modular surface $Y = \PSL_2(\bZ) \backslash \bH$ and its unit tangent bundle $X = \PSL_2(\bZ)\backslash\PSL_2(\bR)$, this conjecture is a central problem of quantum chaos and analytic number theory, and Lindenstrauss's work on the arithmetic case was recognized by his 2010 Fields Medal (see Sarnak's survey~\cite{Sar11}). Following Luo and Sarnak~\cite{LS95} on Eisenstein series and cusp forms on average, Lindenstrauss~\cite{Lin06} proved qualitative arithmetic QUE on $X$ for Hecke--Maass forms up to escape of mass, and Soundararajan~\cite{Sou10} ruled out escape of mass to finish the Maass case. Since measure rigidity is ineffective, those proofs give no rate of convergence. For holomorphic Hecke cusp forms, Holowinsky~\cite{Hol10} and Holowinsky--Soundararajan~\cite{HS10} proved mass equidistribution on $Y$ with an explicit logarithmic rate for fixed test functions. Later Lester, Matom\"aki, and Radziwi{\l}{\l}~\cite{LMR18} extended the rate to shrinking rectangles, and Wattanawanichkul~\cite{Wat26} proved bounds that are uniform in weight, level, and test function.
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth]
+\definecolor{priorGreen}{RGB}{5,150,105}
+\definecolor{priorFill}{RGB}{209,250,229}
+\definecolor{diagBlue}{RGB}{2,132,199}
+\definecolor{diagFill}{RGB}{224,242,254}
+\definecolor{openEdge}{RGB}{100,116,139}
+\definecolor{openBase}{RGB}{226,232,240}
+\definecolor{openText}{RGB}{17,24,39}
+\definecolor{provedGreen}{RGB}{21,128,61}
+\definecolor{provedFill}{RGB}{134,239,172}
+
+\begin{scope}[yshift=4.68cm]
+  \node[anchor=west, font=\small\bfseries] at (0, 3.84)
+    {(a) Known before (unconditional): base/extremal inputs and small-weight diagonals};
+  \draw[line width=0.7pt, black!85] (0.0,0.0) rectangle (16.2,3.58);
+
+  \node[anchor=west, font=\footnotesize\bfseries] at (0.28, 3.32) {Hecke--Maass forms ($k \in \bZ$)};
+  \fill[openBase] (0.35,1.94) rectangle (3.95,3.08);
+  \fill[pattern=north east lines, pattern color=openEdge!55] (0.35,1.94) rectangle (3.95,3.08);
+  \draw[openEdge, densely dashed, line width=0.65pt] (0.35,1.94) rectangle (3.95,3.08);
+  \fill[openBase] (12.25,1.94) rectangle (15.85,3.08);
+  \fill[pattern=north east lines, pattern color=openEdge!55] (12.25,1.94) rectangle (15.85,3.08);
+  \draw[openEdge, densely dashed, line width=0.65pt] (12.25,1.94) rectangle (15.85,3.08);
+
+  \fill[diagFill] (4.05,1.94) rectangle (7.10,3.08);
+  \draw[diagBlue!75, densely dotted, line width=0.75pt] (4.05,1.94) rectangle (7.10,3.08);
+  \fill[diagFill] (9.10,1.94) rectangle (12.15,3.08);
+  \draw[diagBlue!75, densely dotted, line width=0.75pt] (9.10,1.94) rectangle (12.15,3.08);
+
+  \fill[priorFill] (7.20,1.94) rectangle (9.00,3.08);
+  \draw[priorGreen, line width=0.95pt] (7.20,1.94) rectangle (9.00,3.08);
+
+  \draw[black!45, line width=0.6pt] (0.95,2.48) -- (15.25,2.48);
+  \node[font=\scriptsize\bfseries, text=openText, fill=white, fill opacity=0.92, text opacity=1, inner sep=1pt] at (0.72,2.48) {$\cdots$};
+  \node[font=\scriptsize\bfseries, text=openText, fill=white, fill opacity=0.92, text opacity=1, inner sep=1pt] at (15.48,2.48) {$\cdots$};
+
+  \foreach \xx/\lbl in {1.60/-2t, 3.05/-t, 13.15/+t, 14.60/+2t} {
+    \fill[white] (\xx,2.48) circle (3.3pt);
+    \draw[openEdge, line width=0.9pt] (\xx,2.48) circle (3.3pt);
+    \node[anchor=north, font=\scriptsize, text=openText, fill=white, fill opacity=0.92, text opacity=1, inner sep=0.7pt] at (\xx,2.35) {$\lbl$};
+  }
+  \foreach \xx/\lbl in {4.90/-2, 6.25/-1, 9.95/1, 11.30/2} {
+    \fill[diagFill] (\xx,2.48) circle (3.5pt);
+    \draw[diagBlue, line width=0.95pt] (\xx,2.48) circle (3.5pt);
+    \node[anchor=north, font=\scriptsize, text=diagBlue!85!black] at (\xx,2.35) {$\lbl$};
+  }
+  \fill[priorFill] (8.10,2.52) circle (4.5pt);
+  \draw[priorGreen, line width=1.15pt] (8.10,2.52) circle (4.5pt);
+  \node[anchor=north, font=\scriptsize\bfseries, text=priorGreen!80!black] at (8.10,2.37) {$k = 0$ ($Y$)};
+
+  \node[font=\scriptsize\bfseries, text=openText, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.1pt] at (2.15,2.90) {Open ($|k| \gtrsim t$)};
+  \node[font=\scriptsize\bfseries, text=openText, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.1pt] at (14.05,2.90) {Open ($|k| \gtrsim t$)};
+  \node[font=\scriptsize, text=diagBlue!85!black] at (5.575,2.90) {diag.\ only ($|k|=o(t)$)};
+  \node[font=\scriptsize, text=diagBlue!85!black] at (10.625,2.90) {diag.\ only ($|k|=o(t)$)};
+
+  \draw[black!20, line width=0.5pt] (0.25,1.80) -- (15.95,1.80);
+
+  \node[anchor=west, font=\footnotesize\bfseries] at (0.28, 1.56) {Holomorphic and antiholomorphic forms ($|k| \ge \ell$)};
+  \fill[openBase] (0.35,0.16) rectangle (3.15,1.32);
+  \fill[pattern=north east lines, pattern color=openEdge!55] (0.35,0.16) rectangle (3.15,1.32);
+  \draw[openEdge, densely dashed, line width=0.65pt] (0.35,0.16) rectangle (3.15,1.32);
+  \fill[openBase] (13.05,0.16) rectangle (15.85,1.32);
+  \fill[pattern=north east lines, pattern color=openEdge!55] (13.05,0.16) rectangle (15.85,1.32);
+  \draw[openEdge, densely dashed, line width=0.65pt] (13.05,0.16) rectangle (15.85,1.32);
+
+  \fill[diagFill] (3.25,0.16) rectangle (5.25,1.32);
+  \draw[diagBlue!75, densely dotted, line width=0.75pt] (3.25,0.16) rectangle (5.25,1.32);
+  \fill[diagFill] (10.95,0.16) rectangle (12.95,1.32);
+  \draw[diagBlue!75, densely dotted, line width=0.75pt] (10.95,0.16) rectangle (12.95,1.32);
+
+  \fill[priorFill] (5.35,0.16) rectangle (6.65,1.32);
+  \draw[priorGreen, line width=0.95pt] (5.35,0.16) rectangle (6.65,1.32);
+  \fill[priorFill] (9.55,0.16) rectangle (10.85,1.32);
+  \draw[priorGreen, line width=0.95pt] (9.55,0.16) rectangle (10.85,1.32);
+
+  \node[font=\scriptsize, align=center, text=openEdge!85!black] at (8.10,0.74) {no $K$-types\\[-1pt]in $(-\ell,\ell)$};
+  \draw[black!45, line width=0.6pt] (0.95,0.72) -- (6.00,0.72);
+  \draw[black!45, line width=0.6pt] (10.20,0.72) -- (15.25,0.72);
+  \node[font=\scriptsize\bfseries, text=openText, fill=white, fill opacity=0.92, text opacity=1, inner sep=1pt] at (0.72,0.72) {$\cdots$};
+  \node[font=\scriptsize\bfseries, text=openText, fill=white, fill opacity=0.92, text opacity=1, inner sep=1pt] at (15.48,0.72) {$\cdots$};
+
+  \foreach \xx/\lbl in {1.85/-2\ell, 14.35/+2\ell} {
+    \fill[white] (\xx,0.72) circle (3.3pt);
+    \draw[openEdge, line width=0.9pt] (\xx,0.72) circle (3.3pt);
+    \node[anchor=north, font=\scriptsize, text=openText, fill=white, fill opacity=0.92, text opacity=1, inner sep=0.7pt] at (\xx,0.59) {$\lbl$};
+  }
+  \foreach \xx/\lbl in {4.25/-\ell-1, 11.95/\ell+1} {
+    \fill[diagFill] (\xx,0.72) circle (3.5pt);
+    \draw[diagBlue, line width=0.95pt] (\xx,0.72) circle (3.5pt);
+    \node[anchor=north, font=\scriptsize, text=diagBlue!85!black] at (\xx,0.59) {$\lbl$};
+  }
+  \fill[priorFill] (6.00,0.76) circle (4.5pt);
+  \draw[priorGreen, line width=1.15pt] (6.00,0.76) circle (4.5pt);
+  \node[anchor=north, font=\scriptsize\bfseries, text=priorGreen!80!black] at (6.00,0.61) {$-\ell$};
+  \fill[priorFill] (10.20,0.76) circle (4.5pt);
+  \draw[priorGreen, line width=1.15pt] (10.20,0.76) circle (4.5pt);
+  \node[anchor=north, font=\scriptsize\bfseries, text=priorGreen!80!black] at (10.20,0.61) {$+\ell$};
+
+  \node[font=\scriptsize\bfseries, text=openText, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.0pt] at (1.75,1.14) {Open ($|k| \gtrsim \ell$)};
+  \node[font=\scriptsize\bfseries, text=openText, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.0pt] at (14.45,1.14) {Open ($|k| \gtrsim \ell$)};
+  \node[font=\scriptsize, text=diagBlue!85!black] at (4.25,1.14) {diag.\ $j=o(\ell)$};
+  \node[font=\scriptsize, text=diagBlue!85!black] at (11.95,1.14) {diag.\ $j=o(\ell)$};
+\end{scope}
+
+\begin{scope}[yshift=0.0cm]
+  \node[anchor=west, font=\small\bfseries] at (0, 4.38)
+    {(b) This paper: unconditional $k$-uniform rates across all shifts and large weights};
+  \draw[line width=0.7pt, black!85] (0.0,-0.58) rectangle (16.2,4.12);
+
+  \node[anchor=west, font=\footnotesize\bfseries] at (0.28, 3.86) {Hecke--Maass forms: $(\log t)^{-10^{-41}}$ uniformly in $k, d$ (Thms.~\ref{thm:maass-op}--\ref{thm:wigner}, Cor.~\ref{cor:balls})};
+  \fill[provedFill!75] (0.35,2.42) rectangle (15.85,3.62);
+  \fill[diagFill!75] (4.05,2.42) rectangle (12.15,3.62);
+  \fill[priorFill] (7.20,2.42) rectangle (9.00,3.62);
+  \draw[provedGreen, line width=1.0pt] (0.35,2.42) rectangle (15.85,3.62);
+
+  \draw[provedGreen!80!black, line width=0.85pt] (0.95,2.94) -- (15.25,2.94);
+  \node[font=\scriptsize\bfseries, text=provedGreen!70!black] at (0.72,2.94) {$\cdots$};
+  \node[font=\scriptsize\bfseries, text=provedGreen!70!black] at (15.48,2.94) {$\cdots$};
+  \foreach \xx/\lbl in {1.60/-2t, 3.05/-t, 13.15/+t, 14.60/+2t} {
+    \fill[provedGreen] (\xx,2.94) circle (3.6pt);
+    \node[anchor=north, font=\scriptsize\bfseries, text=provedGreen!70!black] at (\xx,2.81) {$\lbl$};
+  }
+  \foreach \xx/\lbl in {4.90/-2, 6.25/-1, 9.95/1, 11.30/2} {
+    \fill[diagFill] (\xx,2.94) circle (3.5pt);
+    \draw[provedGreen, line width=1.15pt] (\xx,2.94) circle (3.5pt);
+    \node[anchor=north, font=\scriptsize\bfseries, text=provedGreen!70!black] at (\xx,2.81) {$\lbl$};
+  }
+  \fill[priorFill] (8.10,2.94) circle (4.5pt);
+  \draw[priorGreen, line width=1.25pt] (8.10,2.94) circle (4.5pt);
+  \node[anchor=north, font=\scriptsize\bfseries, text=priorGreen!80!black] at (8.10,2.79) {$0$};
+
+  \draw[provedGreen!90!black, line width=1.0pt, ->] (3.16,3.06) to[bend left=9] node[above, font=\scriptsize\bfseries, inner sep=1.1pt] {all off-diagonal shifts $k \to k+d$} (7.94,3.06);
+  \draw[provedGreen!90!black, line width=1.0pt, ->] (8.26,3.06) to[bend left=9] node[above, font=\scriptsize\bfseries, inner sep=1.1pt] {uniform across all $k, d \in \bZ$} (13.04,3.06);
+
+  \draw[black!20, line width=0.5pt] (0.25,2.24) -- (15.95,2.24);
+
+  \node[anchor=west, font=\footnotesize\bfseries] at (0.28, 1.98) {Holomorphic and antiholomorphic forms: $(\log\ell)^{-10^{-41}}$ on $\pi_\ell^+ \oplus \pi_\ell^-$ (Thm.~\ref{thm:holo})};
+  \fill[provedFill!75] (0.35,0.48) rectangle (6.65,1.72);
+  \fill[diagFill!75] (3.25,0.48) rectangle (5.25,1.72);
+  \fill[priorFill] (5.35,0.48) rectangle (6.65,1.72);
+  \draw[provedGreen, line width=1.0pt] (0.35,0.48) rectangle (6.65,1.72);
+
+  \fill[provedFill!75] (9.55,0.48) rectangle (15.85,1.72);
+  \fill[diagFill!75] (10.95,0.48) rectangle (12.95,1.72);
+  \fill[priorFill] (9.55,0.48) rectangle (10.85,1.72);
+  \draw[provedGreen, line width=1.0pt] (9.55,0.48) rectangle (15.85,1.72);
+
+  \draw[provedGreen!80!black, line width=0.85pt] (0.95,1.04) -- (6.00,1.04);
+  \draw[provedGreen!80!black, line width=0.85pt] (10.20,1.04) -- (15.25,1.04);
+  \node[font=\scriptsize\bfseries, text=provedGreen!70!black] at (0.72,1.04) {$\cdots$};
+  \node[font=\scriptsize\bfseries, text=provedGreen!70!black] at (15.48,1.04) {$\cdots$};
+  \foreach \xx/\lbl in {1.85/-2\ell, 14.35/+2\ell} {
+    \fill[provedGreen] (\xx,1.04) circle (3.6pt);
+    \node[anchor=north, font=\scriptsize\bfseries, text=provedGreen!70!black] at (\xx,0.91) {$\lbl$};
+  }
+  \foreach \xx/\lbl in {4.25/-\ell-1, 11.95/\ell+1} {
+    \fill[diagFill] (\xx,1.04) circle (3.5pt);
+    \draw[provedGreen, line width=1.15pt] (\xx,1.04) circle (3.5pt);
+    \node[anchor=north, font=\scriptsize\bfseries, text=provedGreen!70!black] at (\xx,0.91) {$\lbl$};
+  }
+  \fill[priorFill] (6.00,1.04) circle (4.5pt);
+  \draw[priorGreen, line width=1.25pt] (6.00,1.04) circle (4.5pt);
+  \node[anchor=north, font=\scriptsize\bfseries, text=priorGreen!80!black] at (6.00,0.89) {$-\ell$};
+  \fill[priorFill] (10.20,1.04) circle (4.5pt);
+  \draw[priorGreen, line width=1.25pt] (10.20,1.04) circle (4.5pt);
+  \node[anchor=north, font=\scriptsize\bfseries, text=priorGreen!80!black] at (10.20,0.89) {$+\ell$};
+
+  \draw[provedGreen!90!black, line width=0.95pt, ->] (1.96,1.16) to[bend left=9] node[above, font=\scriptsize\bfseries, inner sep=1.1pt] {all $k \le -\ell$, all $d$} (5.86,1.16);
+  \draw[provedGreen!90!black, line width=0.95pt, ->] (10.34,1.16) to[bend left=9] node[above, font=\scriptsize\bfseries, inner sep=1.1pt] {all $k \ge \ell$, all $d$} (14.24,1.16);
+  \draw[black!55, densely dotted, line width=0.7pt, <->] (6.24,1.16) to[bend left=8] node[above, font=\scriptsize, text=black!65, inner sep=1.1pt] {cross-sign $|d| \ge 2\ell$} (9.96,1.16);
+
+  \draw[black!20, line width=0.5pt] (0.25,0.26) -- (15.95,0.26);
+  \node[anchor=center, align=center, font=\scriptsize] at (8.10, -0.16)
+    {\textbf{Key:} $k$ = weight index,\; $j = |k|-\ell$,\; $d$ = shift,\; $t$ = Maass parameter,\; $2\ell$ = holo.\ weight\\[1pt]
+     pale green = base/extremal,\; light blue = small-$|k|$ diag.\ (raising),\; hatched = open,\; bold green = proved here};
+\end{scope}
+\end{tikzpicture}
+\caption{Angular frequency ($K$-type) spectrum on $X = \PSL_2(\bZ)\backslash\PSL_2(\bR)$. \textbf{(a)}~Prior and independent unconditional base-surface results control $k = 0$ on $Y$~\cite{Hua26,Tho26,Zen26} and $k = \pm\ell$~\cite{HS10,LMR18,Wat26} (pale green). From those results one obtains diagonal coefficients for $|k| = o(t)$ or $j = o(\ell)$ by raising operators (light blue), the cuspidal Maass spectral part via Watson's formula and~\cite{Nel25}, and bounded-$(k, d)$ Eisenstein parts via unfolding, while large weights $|k| \gtrsim t$ (hatched) and small-$L$ holomorphic test components ($|d| \ge 6$) stayed open unconditionally. \textbf{(b)}~In this paper (Theorems~\ref{thm:maass-op}--\ref{thm:holo} and Corollary~\ref{cor:balls}) we prove unconditional logarithmic rates uniformly across every weight $k$ and every off-diagonal shift $k \to k+d$ (bold green arcs and far-weight bands).}
+\label{fig:landscape}
+\end{figure}
+
+Unconditional effective rates across the full three-dimensional phase space $X$ were still open. Under subconvexity for triple-product $L$-functions, Bisain, Humphries, Mandelshtam, Walsh, and Wang~\cite{BHM24} proved power-saving effective phase-space QUE for $K$-finite observables, and Nelson~\cite{Nel25} extended those bounds to smooth phase-space observables with local estimates that are uniform in the $K$-type. On the base surface $Y$, Thorner~\cite{Tho22} proved an effective rate unless Landau--Siegel zeros exist. In December 2026, Thorner and collaborators at Axiom Math~\cite{Tho26} (preprint) proved an unconditional logarithmic rate $(\log t)^{-10^{-41}}$ for Hecke--Maass forms on $Y$ as well as shrinking-ball discrepancy bounds on $Y$ (compare~\cite{Hum18,You16} for conditional and averaged shrinking-set bounds on $Y$). Independently of~\cite{Tho26} and of each other, Huang~\cite{Hua26} and Zenz~\cite{Zen26} (preprints, December 2026) proved unconditional effective rates on $Y$ by related methods: Huang got $(\log t)^{-1/50}$ and relative-error bounds on shrinking balls in $Y$, while Zenz got $(\log(3+t))^{-10^{-46}}$ for fixed observables on $Y$.
+
+An observable on $X$ depends on both position on $Y$ and direction angle $\theta \in \bR/\pi\bZ$, and the $K$-type index $2k$ is the angular Fourier frequency in $\theta$. Semiclassically, weights with $|k| \lesssim t$ probe angular motion at or below the geodesic energy scale $t$, while weights with $|k| \gg t$ probe rapid directional oscillations. Base-space QUE on $Y$ sees only the $k = 0$ mode directly. Using raising operators, we can still push base-space rates to diagonal $K$-invariant coefficients when $|k| = o(t)$; by Watson's formula and~\cite{Nel25} we control the cuspidal Maass spectral part, and by unfolding we control bounded-$(k, d)$ Eisenstein parts. Yet we still need bounds on the small-$L$ holomorphic discrete-series test components ($|d| \ge 6$) and uniform bounds across all $k$, including $|k| \gtrsim t$ (see the remark after Corollary~\ref{cor:balls}).
+
+In this paper we prove an unconditional rate $(\log t)^{-10^{-41}}$ across all of $X$, matching~\cite{Tho26}. The exponent is set by the weak-subconvexity bound of~\cite{ST19} through $\eta$ (Appendix~\ref{app:params}). On $Y$ Huang~\cite{Hua26} gets the larger exponent $1/50$ from stronger weak-subconvexity bounds and a shifted-convolution bound on a narrow dyadic range near $t$. For convenience across $|k| \le t^2$ we use the wider frequency range of~\cite[Proposition~3.4]{Tho26} (\S\ref{subsec:overview}), and we leave open whether we can pair the sharper inputs of~\cite{Hua26} with a lower Casimir cutoff to improve the exponent on $X$. Our goal is not numerical sharpness on $Y$, but an unconditional effective rate that is uniform across every $K$-type and every off-diagonal shift on $X$; we illustrate the advance in Figure~\ref{fig:landscape} and compare exact rates in Table~\ref{tab:summary}.
+
+\begin{table}[t!]
+\centering
+\caption{Prior and independent level-one arithmetic QUE results compared with the unconditional phase-space theorems proved in this paper (for $F \in C_c^\infty(X)$ supported in compact $K_0 \subset X$ and ball centers $x \in K_0$, with $b = 10^{-41}/68$).}
+\label{tab:summary}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{5.7cm}@{}}
+\toprule
+Regime on $X$ & Prior and independent literature (exact rates) & This paper (\S\S\ref{sec:spectral}--\ref{sec:holo}) \\
+\midrule
+Maass base $Y$ ($k=0$) & $(\log t)^{-1/50}$ \cite[Thm.~1.1]{Hua26}; $(\log t)^{-10^{-41}}$ \cite[Thm.~1.1]{Tho26}; $(\log(3+t))^{-10^{-46}}$ \cite{Zen26} & Base input only (no new rate on $Y$) \\
+\addlinespace[2pt]
+Maass phase $X$ (all $k, d$) & Ineff.\ (fixed $k, d$) \cite{Lin06,Sou10}; cond.\ $t^{-\delta}$ \cite[Thm.~1.1]{BHM24}, \cite[Thm.~11]{Nel25}; large-$L$ via \cite{Nel25,ST19}; diag.\ $|k|=o(t)$ by raising; Maass-test part via Watson+\cite{Nel25}; bdd.\ $(k,d)$ Eisenstein via unfolding & Uncond.\ $k$-uniform $(\log t)^{-10^{-41}}$ ($\|F\|_{C^{30}}$; small-$L$ holo.\ tests $|d| \ge 6$ \& all components at $|k| \gtrsim t$; Thm.~\ref{thm:maass-op}) \\
+\addlinespace[2pt]
+Microlocal lifts / $\cW_\phi$ & Ineff.\ \cite{Lin06,Sou10}; cond.\ $t^{-\delta}$ \cite{BHM24,Nel25}; for $m_0 = 0$: $d=0$ from $Y$ \cite{Hua26,Tho26,Zen26}, Maass-test via Watson+\cite{Nel25}, bdd.\ $d$ Eisenstein via unfolding & $|\cW_\phi(F) - m(F)| \ll_{K_0} \|F\|_{C^{32}}(\log t)^{-10^{-41}}$ (small-$L$ holo.\ tests $|d| \ge 6$ \& all $m_0 \in \bZ$; Thm.~\ref{thm:wigner}) \\
+\addlinespace[2pt]
+Shrinking balls in $X$ & Cond.\ via \cite{BHM24,Nel25}; on $Y$: rel.\ \cite[Cor.~1.4]{Hua26}, abs.\ $(\log t)^{-10^{-42}}$ \cite[Cor.~1.2]{Tho26} & Rel.\ err.\ on $X$, $r \ge (\log t)^{-b}, (\log\ell)^{-b}$ (Cor.~\ref{cor:balls}, Thm.~\ref{thm:holo}) \\
+\addlinespace[2pt]
+Discrete series $\pi_\ell^\pm$ & Lowest wt.: $(\log\ell)^{-1/30+\varepsilon}$ (fixed) \cite[Thm.~1]{HS10}; $(\log\ell)^{-0.0011}$ (rect.) \cite[Thm.~1.3]{LMR18}; $(\log\ell)^{-(7/2-2\sqrt{3})+\varepsilon}$ \cite[Thm.~1.1]{Wat26} (diag.\ $j = o(\ell)$ by raising) & All $K$-types, op.\ norm $(\log\ell)^{-10^{-41}}$ (weaker exp., all $k, d$; Thm.~\ref{thm:holo}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Main Results}\label{subsec:main-results}
+
+Here we write $G := \PSL_2(\bR)$, $\Gamma := \PSL_2(\bZ)$, and $X := \Gamma \backslash G$ with probability Haar (Liouville) measure $m$. On $L^2(X, m)$ we denote by $M_F$ multiplication by $F \in C_c^\infty(X)$ with smooth norm $\|F\|_{C^r(K_0)}$, and in \S\ref{subsec:setup} we fix exact coordinates, canonical $K$-types $\{\phi_k\}, \{\psi_k\}$, and the Wigner distribution $\cW_\phi$. For a level-one Hecke--Maass cusp form $\phi$ whose spectral parameter is $t \ge 3$ and whose Laplacian eigenvalue is $\lambda = \frac{1}{4} + t^2$, we let $\pi \subset L^2(X, m)$ be the closed irreducible $G$-subrepresentation generated by its weight-$0$ lift $\phi_0$, and we write $P_\pi : L^2(X, m) \to \pi$ for the orthogonal projection. Throughout $c, M_0, J, b$ are explicit absolute constants, where our choices $M_0 = 30$ and $J = 32$ lie comfortably above the $C^{18}$ requirement of \S\ref{sec:casimir}, and implied constants in $\ll_{K_0}$ are effective.
+
+\begin{theorem}[Operator-norm effective phase-space QUE for Hecke--Maass representations]\label{thm:maass-op}
+Set $c := 10^{-41}$ and $M_0 := 30$. For every compact subset $K_0 \subset X$, every $F \in C_c^\infty(X)$ with $\supp(F) \subseteq K_0$, and every level-one Hecke--Maass cuspidal representation $\pi \subset L^2(X, m)$ of spectral parameter $t \ge 3$,
+\begin{equation}\label{eq:maass-op}
+\|P_\pi M_F P_\pi - m(F) P_\pi\|_{\op} \ll_{K_0} \|F\|_{C^{M_0}(K_0)} (\log t)^{-c}.
+\end{equation}
+In particular, every pair of unit vectors $\psi, \psi' \in \pi$ (of any $K$-types or arbitrary infinite superpositions of $K$-types) obeys
+\begin{equation}\label{eq:maass-matrix}
+\big|\langle M_F \psi, \psi' \rangle - m(F)\langle \psi, \psi' \rangle\big| \ll_{K_0} \|F\|_{C^{M_0}(K_0)} (\log t)^{-c}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Effective microlocal lifts and Wigner distributions]\label{thm:wigner}
+Let $\phi$ and $\pi$ be as in Theorem~\ref{thm:maass-op} with spectral parameter $t \ge 3$. With $c = 10^{-41}$ and $J := M_0 + 2 = 32$, for every compact $K_0 \subset X$, every $F \in C_c^\infty(X)$ supported in $K_0$, every $m_0 \in \bZ$, and every sequence $(\xi_d)_{d \in \bZ}$ with $|\xi_d| \le 1$,
+\begin{equation}\label{eq:wigner-gen}
+\Big|\sum_{d \in \bZ} \xi_d \langle F \phi_{m_0}, \phi_{m_0 + d} \rangle - \xi_0 m(F)\Big| \ll_{K_0} \|F\|_{C^J(K_0)} (\log t)^{-c}.
+\end{equation}
+Taking $m_0 = 0$ and $\xi_d \equiv 1$, the Wigner distribution satisfies
+\begin{equation}\label{eq:wigner-main}
+|\cW_\phi(F) - m(F)| \ll_{K_0} \|F\|_{C^J(K_0)} (\log t)^{-c}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Shrinking-ball equidistribution in phase space]\label{cor:balls}
+Let $\pi$ be as in Theorem~\ref{thm:maass-op} with spectral parameter $t \ge 3$. Fix any smooth Riemannian metric on $X$ (for instance, induced by a left-invariant metric on $G$) and any compact subset $K_0 \subset X$. Put $b := c / (2J + 4) = 10^{-41} / 68$. There exists $r_0 = r_0(K_0) > 0$ such that for every center $x \in K_0$ and every radius $r \in [(\log t)^{-b}, r_0]$, the geodesic ball $B = B(x, r) \subset X$ obeys
+\begin{equation}\label{eq:balls-op}
+\|P_\pi M_{\bone_B} P_\pi - m(B) P_\pi\|_{\op} \ll_{K_0} m(B)\,(\log t)^{-b}.
+\end{equation}
+In particular, every unit state $\psi \in \pi$ satisfies $\int_B |\psi|^2\,dm = m(B)\bigl(1 + O_{K_0}((\log t)^{-b})\bigr)$ uniformly in $x \in K_0$, $r \in [(\log t)^{-b}, r_0]$, and $\psi \in \pi$.
+\end{corollary}
+
+\medskip\noindent
+\emph{Remark (Scope relative to base-space rates).}
+For a right-$K$-invariant observable $F_0$ on $Y$, from $\psi_{k+1} = a_k^{-1} R\psi_k$ with $R^* = -D$ and $-DR\psi_k = a_k^2 \psi_k$ we have $\langle F_0\psi_{k+1}, \psi_{k+1}\rangle = \langle F_0\psi_k, \psi_k\rangle - a_k^{-1}\langle (RF_0)\psi_k, \psi_{k+1}\rangle$, which is $\langle F_0\psi_k, \psi_k\rangle + O(\|F_0\|_{C^1}/(t+|k|))$. Telescoping this identity, we get $|\langle F_0\psi_k, \psi_k\rangle - \langle F_0\psi_0, \psi_0\rangle| \ll \|F_0\|_{C^1}\log(1+|k|/t) \le |k|\|F_0\|_{C^1}/t$. Thus diagonal matrix coefficients of $K$-invariant observables converge for $|k| = o(t)$, at the base-space rate~\cite{Hua26,Tho26} when $|k| \ll t(\log t)^{-1/50}$, by raising operators. In $\pi_\ell^\pm$ for $k = \ell + j$ we get an error of $O(\|F_0\|_{C^1}\sqrt{j/\ell})$, which keeps the lowest-weight rate $(\log\ell)^{-\beta}$ of~\cite{HS10,Wat26} when $j \ll \ell(\log\ell)^{-2\beta}$.
+
+More is true: since Nelson's bound~\eqref{eq:nelson-ub} bounds every $I_k(\sigma)$ by the $L$-value ratio that Watson's formula ties to $\langle |\phi_0|^2, \sigma_0 \rangle$, a test-uniform base-space rate (\cite[Theorem~1.1]{Tho26}, \cite[Theorem~1.1]{Hua26}) already gives the cuspidal Maass spectral part of every $\langle F_d \psi_k, \psi_{k+d} \rangle$. For Eisenstein components, unfolding gives the same Rankin--Selberg $L$-values as on $Y$ times an archimedean factor, so for bounded $k, d$ we can apply a test-uniform base-space rate to an Eisenstein wave packet, though that transfer degrades once $|k| \ge t^{1+\varepsilon}$. What base-space rates do not supply, and what we prove in \S\S\ref{sec:casimir}--\ref{sec:escape} when $L(1, \ad\,\phi)$ is small, is control of the holomorphic discrete-series spectral components (which have no weight-$0$ vector and hence no base-space period) and of all components uniformly in $k$, including $|k| \gtrsim t$, from which we get the operator-norm bound~\eqref{eq:maass-op} by summing weighted shifts~\eqref{eq:op-sum}. When we divide~\eqref{eq:balls-op} by $m(B) \asymp_{K_0} r^3$ we also get a relative-error bound on shrinking phase-space balls in $X$ (on $Y$ unconditional relative-error bounds are proved in~\cite[Corollary~1.4]{Hua26} and absolute discrepancy bounds in~\cite[Corollary~1.2]{Tho26}).
+
+\begin{theorem}[Operator-norm effective phase-space QUE for holomorphic and antiholomorphic discrete series]\label{thm:holo}
+Let $f$ be a level-one holomorphic Hecke cusp form of even weight $2\ell$ ($\ell \ge 6$). Let $\pi_\ell^+ \subset L^2(X, m)$ be the closed $G$-subrepresentation generated by its $L^2(X, m)$-unit lift proportional to $y^\ell f(z) e^{2i\ell\theta}$, and set $\pi_\ell^- := \overline{\pi_\ell^+}$. Let $P$ be the orthogonal projection onto $\pi_\ell^+$, onto $\pi_\ell^-$, or onto their orthogonal sum $\pi_\ell^+ \oplus \pi_\ell^-$. With $c = 10^{-41}$, $J = 32$, and $b = 10^{-41}/68$, every compact $K_0 \subset X$ and every $F \in C_c^\infty(X)$ supported in $K_0$ satisfy
+\begin{equation}\label{eq:holo-op}
+\|P M_F P - m(F) P\|_{\op} \ll_{K_0} \|F\|_{C^J(K_0)} (\log \ell)^{-c}.
+\end{equation}
+Moreover, for every center $x \in K_0$ and every radius $r \in [(\log \ell)^{-b}, r_0(K_0)]$, the geodesic ball $B = B(x, r)$ obeys the relative-error bound
+\begin{equation}\label{eq:holo-balls}
+\|P M_{\bone_B} P - m(B) P\|_{\op} \ll_{K_0} m(B)\,(\log \ell)^{-b}.
+\end{equation}
+\end{theorem}
+
+\subsection{Overview of the Proof}\label{subsec:overview}
+
+If we expand $F = \sum_{d \in \bZ} F_d$ into right-$K$ Fourier modes, then $P_\pi (M_{F_d} - \delta_{d,0} m(F)) P_\pi$ acts as a weighted bilateral shift on the one-dimensional $K$-types $\{\psi_k\}_{k \in \bZ}$, so its operator norm is
+\[
+\|P_\pi (M_{F_d} - \delta_{d,0} m(F)) P_\pi\|_{\op} = \sup_{k \in \bZ} \big|\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d,0}\, m(F)\big|.
+\]
+When we integrate by parts in $\theta$, we get rapid decay in $|d|$. To bound each matrix coefficient uniformly in $k$, we adapt the Holowinsky--Soundararajan dichotomy~\cite{HS10} on the adjoint value $L := L(1, \ad\,\phi)$ to the whole $(|k|, L)$ plane. If $L$ is not too small, then the factor $L^{-1}$ in the Watson--Ichino/Nelson triple-product bound is harmless, and by weak subconvexity we get a uniform saving in $k$. If $L$ is very small, then the prime Hecke eigenvalues $|\lambda_\phi(p)|$ are small on average by the Euler product of $L(1, \ad\,\phi)$, so we turn instead to sieve bounds on shifted convolution sums $\sum \lambda_\phi(n)\lambda_\phi(n+h)$.
+
+In phase space a new obstruction arises when $|k|$ is large, since the Kirillov--Whittaker profile of $\psi_k$ is concentrated at frequencies $|v| \asymp t + |k|$ and the unfolded dyadic lengths $N \asymp (t + |k|)/Y$ leave the sieve window $[t^{1/5}, t^3]$ of~\cite{Tho26} once $|k|$ is too large. If we cut the $(|k|, L)$ plane at $\eta := 10^{-20}$ and $|k| = t^2$, then we cover all pairs $(|k|, L)$ with no gaps (Figure~\ref{fig:regimes}).
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \emph{Large adjoint value ($L \ge (\log t)^{-\eta}$, all $k \in \bZ$, \S\ref{sec:spectral}).} Here we expand $F_d$ spectrally so that each matrix coefficient is written in terms of triple-product periods $I_k(\sigma)$, and by Nelson's $K$-uniform bound~\cite[Theorem~6]{Nel25} and Soundararajan--Thorner weak subconvexity~\cite[Corollary~2.7]{ST19} we cancel $t$ and save $(\log t)^{-\eta}$ uniformly in $k$.
+\item \emph{Large $K$-types ($|k| > t^2$, all $L$, \S\ref{sec:casimir}).} Above $|k| = t^2$ we do not use shifted convolutions at all. From the Casimir operator we derive an exact three-term recurrence in $k$ for $I_k(\sigma)$ whose continuum limit is $(k^2 I')' + \mu I \approx 0$, and from it we deduce uniform power decay $(t/|k|)^{1/8}$ whenever $|k| \gg t$, so that we get a power saving $t^{-1/8}\log t$ that is independent of $L$.
+\item \emph{Small adjoint value and moderate $K$-types ($L < (\log t)^{-\eta}$, $|k| \le t^2$, \S\S\ref{sec:unfolding}--\ref{sec:escape}).} To unfold a mean-zero observable $F \in C_c^\infty(X)$ with no $h = 0$ diagonal term, we lift it in \S\ref{sec:unfolding} to a Poincar\'e series on $\Gamma_\infty \backslash G$ whose horizontal mean is zero. Here we write $f = L_E \Psi_+ + L_{E_-}\Psi_-$ and conjugate by $w \in \Gamma$ via $w E_- w^{-1} = -E$, so that every term is an $x$-derivative $\partial_x$ whose horizontal integral is zero. In the Kirillov model (\S\ref{sec:kirillov}) the Plancherel norm is independent of $k$, and since $|k| \le t^2$ all contributing frequencies lie inside $[t^{1/5}, t^3]$. Then we bound the shifted sums in \S\ref{sec:sieve} by a self-contained smooth-pair Selberg sieve and~\cite[Proposition~3.4]{Tho26}, and by dyadic telescoping we prove $k$-uniform diagonal non-escape of mass in \S\ref{sec:escape}.
+\end{enumerate}
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, xscale=1.18, yscale=0.88]
+\definecolor{regBlue}{RGB}{191,219,254}
+\definecolor{regAmber}{RGB}{253,230,138}
+\definecolor{regGreen}{RGB}{187,247,208}
+\definecolor{lineBlue}{RGB}{29,78,216}
+\definecolor{lineGreen}{RGB}{21,128,61}
+\definecolor{lineAmber}{RGB}{217,119,6}
+
+\node[anchor=west, font=\footnotesize\bfseries] at (0, 3.84)
+  {Three-regime decomposition in $(|k|, L(1, \ad\,\phi))$ (\S\S\ref{sec:spectral}--\ref{sec:escape}, $\eta = 10^{-20}$)};
+\fill[regBlue] (0,0) rectangle (11.4,1.80);
+\fill[regGreen] (0,1.80) rectangle (7.60,3.60);
+\fill[regAmber] (7.60,1.80) rectangle (11.4,3.60);
+\draw[line width=0.65pt, black!85] (0,0) rectangle (11.4,3.60);
+
+\draw[lineBlue, densely dashed, line width=0.95pt] (0,1.80) -- (11.4,1.80);
+\draw[lineAmber, densely dashed, line width=0.95pt] (7.60,1.80) -- (7.60,3.60);
+
+\foreach \kv/\xx in {0/0.000, 1/3.800, 2/7.600, 3/11.400} {
+  \draw[black!75, line width=0.5pt] (\xx,0) -- (\xx,-0.09);
+  \node[anchor=north, font=\scriptsize] at (\xx,-0.10) {$\kv$};
+}
+\node[anchor=north, font=\scriptsize] at (5.70, -0.44) {Weight scale $\log_t(|k| + 1)$ (sieve overlap $|k| = t^2$ at $2$)};
+
+\foreach \av/\yy in {{\le 0}/0.00, {\eta}/1.80, {2\eta}/3.60} {
+  \draw[black!75, line width=0.5pt] (0,\yy) -- (-0.09,\yy);
+  \node[anchor=east, font=\scriptsize] at (-0.12,\yy) {$\av$};
+}
+\node[rotate=90, anchor=south, font=\scriptsize] at (-0.92, 1.80) {$-\log L / \log\log t$};
+
+\node[align=center, font=\scriptsize\bfseries, text=lineBlue!85!black] at (5.70, 0.90)
+  {Regime 1: Large adjoint value $L \ge (\log t)^{-\eta}$ (all $k \in \bZ$, incl.\ $L \ge 1$)\\[2pt]
+   \normalfont\scriptsize Prop.~\ref{prop:spectral} (\cite{Nel25} + \cite{ST19}): saving $(\log t)^{-\eta}$};
+
+\node[align=center, font=\scriptsize\bfseries, text=lineGreen!75!black] at (3.80, 2.70)
+  {Regime 3: Small $L$, $|k| \le t^2$\\[2pt]
+   \normalfont\scriptsize Unfolding + Kirillov + Sieve (\S\S\ref{sec:unfolding}--\ref{sec:escape}):\\[1pt]
+   \normalfont\scriptsize dyadic $N \in [t^{1/5}, t^3]$, saving $(\log t)^{-10^{-41}}$};
+
+\node[align=center, font=\scriptsize\bfseries, text=lineAmber!70!black] at (9.50, 2.70)
+  {Regime 2: $|k| > t^2$\\[2pt]
+   \normalfont\scriptsize Cor.~\ref{cor:large-k} (Casimir rec.):\\[1pt]
+   \normalfont\scriptsize $t^{-1/8}\log t$ (indep.\ of $L$)};
+\end{tikzpicture}
+\caption{Three-regime partition of the $(|k|, L(1,\ad\,\phi))$ plane covering all $K$-types and all adjoint values without gaps; the threshold $|k| \le t^2$ keeps Kirillov frequencies $(t+|k|)/Y$ inside the sieve band $[t^{1/5}, t^3]$, while Casimir recurrence decay takes over for $|k| > t^2$.}
+\label{fig:regimes}
+\end{figure}
+
+In \S\ref{sec:wigner} we prove Theorem~\ref{thm:wigner} and Corollary~\ref{cor:balls}, and in \S\ref{sec:holo} we adapt the same three regimes to holomorphic and antiholomorphic discrete series, where generalized Laguerre profiles replace Kirillov--Whittaker functions, Deligne's bound~\cite{Del74} enters the sieve, and opposite-sign cross terms decay immediately since $|d| \ge 2\ell$. In \S\ref{sec:discussion} we discuss open directions. So that the main text is easy to follow, we collect parameter choices, exponent-balance curves, and Laguerre moment tables in Appendix~\ref{app:params}, and we place detailed verifications in Appendices~\ref{app:kirillov}--\ref{app:holo-tech}.
+
+\subsection{Coordinates, Differential Operators, and Canonical Bases}\label{subsec:setup}
+
+In global Iwasawa coordinates on $G = \PSL_2(\bR)$ we write
+\begin{equation}\label{eq:iwasawa}
+g = n(x) a(y) k(\theta) = \begin{pmatrix} 1 & x \\ 0 & 1 \end{pmatrix} \begin{pmatrix} y^{1/2} & 0 \\ 0 & y^{-1/2} \end{pmatrix} \begin{pmatrix} \cos\theta & \sin\theta \\ -\sin\theta & \cos\theta \end{pmatrix} \qquad (x \in \bR,\; y > 0,\; \theta \in \bR/\pi\bZ),
+\end{equation}
+and we equip $G$ with the bi-invariant Haar measure
+\begin{equation}\label{eq:haar}
+dg = \frac{3}{\pi^2}\,\frac{dx\,dy\,d\theta}{y^2},
+\end{equation}
+which induces the probability Haar (Liouville) measure $dm$ on $X = \Gamma\backslash G$, whose pushforward to $Y = \Gamma\backslash\bH$ is $d\mu_1(z) = \frac{3}{\pi} y^{-2}\,dx\,dy$. On $L^2(X, m)$ we take the inner product linear in the first slot,
+\begin{equation}\label{eq:inner}
+\langle f_1, f_2 \rangle = \int_X f_1(g)\,\overline{f_2(g)}\,dm(g), \qquad m(F) := \int_X F(g)\,dm(g),
+\end{equation}
+and we set $e(x) := e^{2\pi i x}$ and $K := \{k(\theta) : \theta \in \bR/\pi\bZ\} \cong \PSO(2)$.
+
+We take the Chevalley basis $E = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, $E_- = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$, and $H = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ of $\fsl_2(\bR)$. Given $Z \in \fsl_2(\bR)$, we define the left-invariant field $(\cD_Z F)(\Gamma g) := \frac{d}{ds}\big|_{s=0} F(\Gamma g \exp(sZ))$, and on any compact $K_0 \subset X$ we set
+\begin{equation}\label{eq:Cr-norm}
+\|F\|_{C^r(K_0)} := \max_{0 \le j \le r} \max_{Z_1, \dots, Z_j \in \{E, E_-, H\}} \sup_{x \in X} |(\cD_{Z_1} \cdots \cD_{Z_j} F)(x)|,
+\end{equation}
+which is equivalent on $K_0$ to coordinate $C^r$ norms. The right-$K$ Fourier modes of $F$ are given for $d \in \bZ$ by
+\begin{equation}\label{eq:Fd-def}
+F_d(g) := \frac{1}{\pi} \int_0^\pi F(g k(\theta))\,e^{-2id\theta}\,d\theta \qquad (d \in \bZ),
+\end{equation}
+so that $F = \sum_{d \in \bZ} F_d$. Since $\partial_\theta = \cD_{E - E_-}$ and $\cD_Z(F(\cdot\,k(\theta)))(x) = (\cD_{\Ad(k(\theta)^{-1})Z} F)(x k(\theta))$, we integrate by parts in $\theta$ and get $\|F_d\|_{C^p(K_0 K)} \ll_{p, q} (1 + |d|)^{-q}\,\|F\|_{C^{p+q}(K_0)}$ for all $p, q \ge 0$. Later in \S\ref{sec:unfolding} we also use the right-invariant fields $(L_Z \varphi)(g) := \frac{d}{ds}\big|_{s=0} \varphi(\exp(sZ)g)$ on lifts $\varphi \in C_c^\infty(G)$.
+
+The raising, lowering, and Casimir operators on $G$ (\cite[\S 3.1]{BHM24}, \cite[\S 1.6]{Nel25}) are given in Iwasawa coordinates by
+\begin{equation}\label{eq:RD-def}
+R := e^{2i\theta}\Big(i y \partial_x + y \partial_y - \frac{i}{2}\partial_\theta\Big), \qquad D := e^{-2i\theta}\Big(-i y \partial_x + y \partial_y + \frac{i}{2}\partial_\theta\Big),
+\end{equation}
+\begin{equation}\label{eq:casimir}
+\Omega := -y^2(\partial_x^2 + \partial_y^2) + y \partial_x \partial_\theta.
+\end{equation}
+When $f$ is smooth of weight $2q$, meaning that $f(g k(\theta)) = e^{2iq\theta} f(g)$, $R$ raises weight to $2q+2$, $D$ lowers weight to $2q-2$, and we have
+\begin{equation}\label{eq:casimir-factor}
+\Omega = -DR - q(q+1) = -RD - q(q-1).
+\end{equation}
+
+Now let $\phi$ be a level-one Hecke--Maass cusp form with $\|\phi\|_{L^2(Y, \mu_1)} = 1$ and $\lambda = \frac{1}{4} + t^2$, where $t \ge r_1 \approx 9.534 > 3$ at level one~\cite[\S 3.2]{BHM24}. By strong multiplicity one $\phi$ has definite parity $\varpi_\phi \in \{0, 1\}$ under $z \mapsto -\bar{z}$. Here we put $s := \frac{1}{2} + it$ and $a_k := |s + k| = \sqrt{(k + \frac{1}{2})^2 + t^2}$ ($k \in \bZ$). As in~\cite[\S 1.6]{Nel25} the canonical unit $K$-types $\phi_k \in \pi$ of weight $2k$ satisfy
+\begin{equation}\label{eq:phi-k}
+R\phi_k = (s + k)\phi_{k+1}, \qquad D\phi_k = (s - k)\phi_{k-1} \qquad (k \in \bZ),
+\end{equation}
+and the real-positive phased orthonormal basis $\psi_k := c_k \phi_k$ ($c_0 = 1$, $c_{k+1}/c_k = (s + k)/a_k$, $|c_k| = 1$) satisfies
+\begin{equation}\label{eq:psi-k}
+R\psi_k = a_k \psi_{k+1}, \qquad D\psi_k = -a_{k-1}\psi_{k-1} \qquad (k \in \bZ).
+\end{equation}
+Just as in~\cite[\S 1.6]{Nel25} (compare~\cite[\S 1]{BHM24}), we normalize the microlocal lift (Wigner distribution) of $\phi_0$ by
+\begin{equation}\label{eq:wigner-def}
+\cW_\phi(F) := \sum_{d \in \bZ} \langle F \phi_0, \phi_d \rangle = \sum_{d \in \bZ} \langle F_d \phi_0, \phi_d \rangle = \sum_{d \in \bZ} c_d \langle F_d \psi_0, \psi_d \rangle.
+\end{equation}
+
+\section{Uniform Spectral Bound Across All \texorpdfstring{$K$}{K}-Types}\label{sec:spectral}
+
+In this section we handle Regime~1, where $L \ge (\log t)^{-\eta}$ and $k \in \bZ$ is arbitrary. When we expand $F_d$ spectrally in $L^2(X, m)$, we write $\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d,0} m(F)$ as a sum and integral of triple-product periods $I_k(\sigma) = \langle \psi_k \overline{\psi_{k+d}}, \sigma \rangle$ that are weighted by spectral coefficients of $F_d$. In Lemma~\ref{lem:triple} we bound $I_k(\sigma)$ uniformly in $k$ by Nelson's triple-product bound~\cite{Nel25} and weak subconvexity~\cite{ST19}, and in Proposition~\ref{prop:spectral} we sum that bound over the spectrum.
+
+\begin{lemma}[Uniform spectral triple-product bound]\label{lem:triple}
+Let $\pi \subset L^2(X, m)$ be generated by a level-one Hecke--Maass cusp form $\phi$ of spectral parameter $t \ge 3$. Put $L := L(1, \ad\,\phi)$ and $\delta_0 := \frac{1}{432 \cdot 10^{17}}$ (so $\delta_0 > 2 \cdot 10^{-20}$). Fix $d \in \bZ$, and let $\sigma$ be a nonconstant level-one automorphic test eigenfunction of weight $-2d$ with Casimir eigenvalue $\mu$, normalized as one of:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
+\item a unit $L^2(X, m)$ vector in the representation of a level-one Hecke--Maass cusp form with spectral parameter $r_\sigma \ge 0$, parity $\varepsilon_\sigma \in \{0, 1\}$, and $\mu = \frac{1}{4} + r_\sigma^2$;
+\item a unit $L^2(X, m)$ vector in the representation of a level-one holomorphic (lowest weight $2\ell$) or antiholomorphic (highest weight $-2\ell$) Hecke cusp form ($\ell \ge 6$, $\ell \le |d|$) with $\mu = \ell(1-\ell) \le -30$;
+\item the Eisenstein eigenfunction $\cE_{-2d}(\cdot, \frac{1}{2} + ir) := \sqrt{\pi/3}\, E_{-2d}^{\mathrm{cl}}(\cdot, \frac{1}{2} + ir)$ ($r \in \bR$, $\mu = \frac{1}{4} + r^2$), where $E_{-2d}^{\mathrm{cl}}$ is the classical level-one weight-$-2d$ Eisenstein series normalized for hyperbolic area $d\mu$ as in~\cite[\S\S 3.2--3.3, eqs.~(13)--(14)]{BHM24} (compare~\cite[Proposition~4.1]{DFI02} for primitive level $D \ge 3$).
+\end{enumerate}
+Then for every $k \in \bZ$, the period $I_k(\sigma) := \langle \psi_k \overline{\psi_{k+d}}, \sigma \rangle = \int_X \psi_k \overline{\psi_{k+d}} \overline{\sigma}\,dm$ satisfies
+\begin{equation}\label{eq:triple-bound}
+|I_k(\sigma)| \ll (1 + |\mu|)^2 L^{-1} (\log t)^{-\delta_0},
+\end{equation}
+with an absolute implied constant independent of $k$, $d$, $t$, and $\sigma$.
+\end{lemma}
+
+\begin{proof}
+Since $\diag(-1, 1) \in \PGL_2(\bZ)$, the inclusion $\PSL_2(\bR) \hookrightarrow \PGL_2(\bR)$ identifies $X$ with the quotient $\PGL_2(\bZ) \backslash \PGL_2(\bR)$ and preserves probability Haar measure. Since $\pi$ and $\sigma$ are unramified at every finite place, $\psi_k$, $\psi_{k+d}$, and $\overline{\sigma}$ give factorizable vectors on $[\PGL_2]$ that are unramified outside $S = \{\infty\}$ (unit vectors in cases~(a)--(b), and proportional to the unit induced Eisenstein section in case~(c)), with $\dim K_{\PGL}\overline{\sigma} \le 2$ since $\diag(-1, 1)$ exchanges weights $\pm 2d$. We apply Nelson's $K$-uniform bound~\cite[Theorem~6, eq.~(9)]{Nel25}: we absorb $c^{|S|+1}\dim(K_{\PGL}\overline{\sigma}) \ll 1$, note that $\overline{\sigma}$ has the same standard $L$-function as $\sigma$ at level one, and use~\cite[\S 4.4.2]{MV10} for Eisenstein $r \neq 0$ (at $r = 0$ the scattering factor is $\varphi_{-2d}(\frac{1}{2}) = -1$, so $\cE_{-2d}(\cdot, \frac{1}{2}) \equiv 0$). Uniformly in $k, d \in \bZ$ we obtain
+\begin{equation}\label{eq:nelson-ub}
+|I_k(\sigma)|^2 \ll \frac{L(\frac{1}{2}, \pi \times \tilde{\pi} \times \sigma)}{C(\pi \times \tilde{\pi})^{1/2}\, L(1, \ad\,\pi)^2\, L^*(1, \ad\,\sigma)},
+\end{equation}
+where $L^*(1, \ad\,\sigma)$ is $L(1, \ad\,\sigma)$ for cuspidal $\sigma$ and the normalized residue proportional to $|\zeta(1 + 2ir)|^2$ for Eisenstein $\sigma$ ($r \neq 0$). Since $\pi \times \tilde{\pi} = \bone \boxplus \ad\,\pi$, we have
+\begin{equation}\label{eq:L-factor}
+L\Big(\frac{1}{2}, \pi \times \tilde{\pi} \times \sigma\Big) = L\Big(\frac{1}{2}, \sigma\Big)\, L\Big(\frac{1}{2}, \ad\,\pi \times \sigma\Big),
+\end{equation}
+with $C(\pi \times \tilde{\pi})^{1/2} \asymp t$ and $\ad\,\pi = \Sym^2 \pi$ cuspidal on $\GL_3$~\cite[Theorem~9.3]{GJ78}. In all three cases below, weak subconvexity~\cite[Corollary~2.7]{ST19} cancels $t \asymp C(\pi \times \tilde{\pi})^{1/2}$ in~\eqref{eq:nelson-ub} and saves $(\log t)^{-2\delta_0}$, while convexity for $L(\frac{1}{2}, \sigma)$ and the lower bound $L^*(1, \ad\,\sigma)^{-1} \ll (1 + |\mu|)^{1/4}$~\cite{GHL94,HL94} cost at most $(1 + |\mu|)^{3/4}$.
+
+\emph{Case~(a): Maass cusp form $\sigma$ ($\mu = \frac{1}{4} + r_\sigma^2$).}
+The archimedean parameters $(0, \pm 2it)$ of $\ad\,\pi$ and $(\varepsilon_\sigma \pm ir_\sigma)$ of $\sigma$ give
+\begin{equation}\label{eq:cond-maass}
+C(\ad\,\pi \times \sigma) \asymp (1 + r_\sigma)^2 (1 + |2t + r_\sigma|)^2 (1 + |2t - r_\sigma|)^2,
+\end{equation}
+which (checking $r_\sigma \le t$ and $r_\sigma > t$ separately) obeys the two-sided conductor bound
+\begin{equation}\label{eq:cond-maass-range}
+t^4 \ll C(\ad\,\pi \times \sigma) \ll t^4 (1 + r_\sigma)^6 \asymp t^4 (1 + |\mu|)^3.
+\end{equation}
+By~\cite[Corollary~2.7 and Example~3]{ST19} with $m_1 = 3, m_2 = 2$ ($10^{17} m_1^3 m_2^3 = 1/(2\delta_0)$),
+\begin{equation}\label{eq:st-maass}
+\Big|L\Big(\frac{1}{2}, \ad\,\pi \times \sigma\Big)\Big| \ll \frac{C(\ad\,\pi \times \sigma)^{1/4}}{(\log C(\ad\,\pi \times \sigma))^{2\delta_0}} \ll \frac{t (1 + |\mu|)^{3/4}}{(\log t)^{2\delta_0}}.
+\end{equation}
+Combining~\eqref{eq:st-maass} with $|L(\frac{1}{2}, \sigma)| \ll (1 + |\mu|)^{1/2}$ and $L(1, \ad\,\sigma)^{-1} \ll (1 + |\mu|)^{1/4}$ in~\eqref{eq:nelson-ub} yields~\eqref{eq:triple-bound}.
+
+\emph{Case~(b): Holomorphic or antiholomorphic cusp form $\sigma$ ($\ell \ge 6$, $\mu = \ell(1-\ell)$).}
+The shifts $\ell \pm \frac{1}{2}$ and $\ell \pm \frac{1}{2} \pm 2it$ give
+\begin{equation}\label{eq:cond-holo}
+C(\ad\,\pi \times \sigma) \asymp \ell^2 (\ell + t)^4, \qquad t^4 \ll C(\ad\,\pi \times \sigma) \ll \ell^6 t^4 \asymp (1 + |\mu|)^3 t^4,
+\end{equation}
+so~\cite[Corollary~2.7 and Example~3]{ST19}, convexity $|L(\frac{1}{2}, \sigma)| \ll (1+|\mu|)^{1/2}$, and $L(1, \ad\,\sigma)^{-1} \ll (1+|\mu|)^{1/4}$ again yield~\eqref{eq:triple-bound}.
+
+\emph{Case~(c): Eisenstein series $\sigma = \cE_{-2d}(\cdot, \frac{1}{2} + ir)$ ($r \in \bR$, $\mu = \frac{1}{4} + r^2$).}
+Here $L(\frac{1}{2}, \pi \times \tilde{\pi} \times \sigma) = |\zeta(\frac{1}{2} + ir)|^2 |L(\frac{1}{2} + ir, \ad\,\pi)|^2$, with
+\begin{equation}\label{eq:cond-eis}
+C(\ad\,\pi \otimes |\cdot|^{ir}) \asymp (1 + |r|)(1 + |2t + r|)(1 + |2t - r|), \qquad t^2 \ll C(\ad\,\pi \otimes |\cdot|^{ir}) \ll t^2 (1 + |\mu|)^{3/2}.
+\end{equation}
+Applying~\cite[Corollary~2.7]{ST19} to $(\ad\,\pi) \otimes |\cdot|^{ir} \in \mathcal{A}(3)$ (exponent $16\delta_0 > \delta_0$, as in~\cite[eq.~(2.13)]{Tho26}) gives
+\begin{equation}\label{eq:st-eis}
+\Big|L\Big(\frac{1}{2} + ir, \ad\,\pi\Big)\Big|^2 \ll \frac{C(\ad\,\pi \otimes |\cdot|^{ir})^{1/2}}{(\log C(\ad\,\pi \otimes |\cdot|^{ir}))^{2\delta_0}} \ll \frac{t (1 + |\mu|)^{3/4}}{(\log t)^{2\delta_0}},
+\end{equation}
+and inserting~\eqref{eq:st-eis} with $|\zeta(\frac{1}{2}+ir)|^2 \ll (1+|\mu|)^{1/2}$ and $|\zeta(1+2ir)|^{-2} \ll (1+|\mu|)^{1/4}$ into~\eqref{eq:nelson-ub} proves~\eqref{eq:triple-bound}.
+\end{proof}
+
+\begin{proposition}[Spectral bound for matrix coefficients across all $k$]\label{prop:spectral}
+For every compact $K_0 \subset X$, every $F \in C_c^\infty(X)$ supported in $K_0$, and all integers $k, d \in \bZ$,
+\begin{equation}\label{eq:spec-matrix}
+\big|\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d, 0}\, m(F)\big| \ll_{K_0} (1 + |d|)^{-2} \|F\|_{C^{10}(K_0)} L^{-1} (\log t)^{-\delta_0}.
+\end{equation}
+In particular, whenever $L \ge (\log t)^{-\eta}$ with $\eta := 10^{-20}$,
+\begin{equation}\label{eq:spec-op}
+\|P_\pi M_F P_\pi - m(F) P_\pi\|_{\op} \ll_{K_0} \|F\|_{C^{10}(K_0)} (\log t)^{-\eta}.
+\end{equation}
+\end{proposition}
+
+\noindent
+\emph{Proof in Appendix~\ref{app:kirillov}} (expanding $F_d$ by Parseval's identity in $L^2(X, m)$, integrating $(1+\Omega^2)^2$ by parts against $F_d$, and applying Lemma~\ref{lem:triple}).
+
+\section{Uniform Casimir Recurrence for Arbitrarily Large \texorpdfstring{$K$}{K}-Types}\label{sec:casimir}
+
+In this section we treat Regime~2 ($|k| > t^2$, all $L$), where we do not need shifted convolutions at all. From the Casimir operator we derive an exact three-term recurrence in the weight index $k$ whose coefficient is $b_k \approx k^2 + t^2$. When $|k| \gg t$ the spectral parameter $t$ is negligible at leading order, so that the recurrence approximates the Euler equation $(k^2 I')' + \mu I = 0$ up to an $O(t^2/k^2)$ error, and we deduce that any bounded solution decays at least as $(t/|k|)^{1/8}$ independently of $L$. The cutoff $|k| > t^2$ is a convenient overlap, since Proposition~\ref{prop:large-k} already gives power saving when $|k| \gg t$, and for $|k| \le t^2$ all Kirillov frequencies lie inside the sieve window $[t^{1/5}, t^3]$ of~\cite{Tho26}.
+
+\begin{lemma}[Exact Casimir three-term recurrence]\label{lem:casimir-rec}
+For any $d \in \bZ$ and any spectral test vector $\sigma$ of weight $-2d$ and Casimir eigenvalue $\mu$ as in Lemma~\ref{lem:triple}, the periods $I_k = I_k(\sigma) = \langle \psi_k \overline{\psi_{k+d}}, \sigma \rangle$ obey for every $k \in \bZ$
+\begin{equation}\label{eq:casimir-rec}
+b_k I_{k+1} + b_{k-1} I_{k-1} = \big[2k(k+d) + 2\lambda - \mu\big] I_k,
+\end{equation}
+where $b_k := a_k a_{k+d} = \sqrt{((k+\frac{1}{2})^2 + t^2)((k+d+\frac{1}{2})^2 + t^2)}$ and $\lambda = \frac{1}{4} + t^2$. Moreover, the reflected sequence $\tilde{I}_{k'} := I_{-k'-d}$ satisfies the identical recurrence~\eqref{eq:casimir-rec} in $k'$.
+\end{lemma}
+
+\begin{proof}
+Since $R$ and $D$ in~\eqref{eq:RD-def} are derivations obeying $\overline{Rf} = D\overline{f}$ and $\overline{Df} = R\overline{f}$, \eqref{eq:psi-k} gives $R(\overline{\psi_{k+d}}) = -a_{k+d-1}\overline{\psi_{k+d-1}}$ and $D(\overline{\psi_{k+d}}) = a_{k+d}\overline{\psi_{k+d+1}}$. By the product rule, $R(\psi_k \overline{\psi_{k+d}}) = a_k \psi_{k+1}\overline{\psi_{k+d}} - a_{k+d-1}\psi_k\overline{\psi_{k+d-1}}$, whence
+\[
+-DR(\psi_k \overline{\psi_{k+d}}) = (a_k^2 + a_{k+d-1}^2)\psi_k\overline{\psi_{k+d}} - b_k \psi_{k+1}\overline{\psi_{k+d+1}} - b_{k-1}\psi_{k-1}\overline{\psi_{k+d-1}}.
+\]
+Because $\psi_k \overline{\psi_{k+d}}$ has weight $-2d$, \eqref{eq:casimir-factor} gives $\Omega(\psi_k \overline{\psi_{k+d}}) = -DR(\psi_k \overline{\psi_{k+d}}) - d(d-1)\psi_k\overline{\psi_{k+d}}$, and $a_k^2 + a_{k+d-1}^2 - d(d-1) = 2k(k+d) + 2\lambda$. Since $\psi_k \overline{\psi_{k+d}}$ decays super-polynomially in the cusp while $\sigma$ has at most polynomial growth, integrating $\Omega$ by parts yields $\mu I_k = \langle \Omega(\psi_k \overline{\psi_{k+d}}), \sigma \rangle$, giving~\eqref{eq:casimir-rec}. Reflection symmetry follows from $a_{-m} = a_{m-1}$, so $b_{-k'-d} = b_{k'-1}$ and $k'(k'+d) = k(k+d)$.
+\end{proof}
+
+\begin{proposition}[Uniform decay for large $K$-types with linear-in-$t$ threshold]\label{prop:large-k}
+Put $U := 2 + |\mu| + |d|$ and assume $t \ge 3$. For every spectral test vector $\sigma$ as in Lemma~\ref{lem:triple} and every nonzero $k \in \bZ$,
+\begin{equation}\label{eq:large-k}
+|I_k(\sigma)| \ll U^5 (\log t) \Big(\frac{t}{|k|}\Big)^{1/8},
+\end{equation}
+with an absolute implied constant independent of $k$, $d$, $t$, $\sigma$, and $L$.
+\end{proposition}
+
+\noindent
+\emph{Idea and reference to full proof.}
+From Lemma~\ref{lem:triple} and $L^{-1} \ll \log t$ we get the uniform starting bound $|I_k| \ll M := U^2 \log t$, and by reflection symmetry we may restrict to $k \ge N := \lceil C_0 t U^4 \rceil$. Here we rewrite~\eqref{eq:casimir-rec} in second-difference form $b_k(I_{k+1}-I_k) - b_{k-1}(I_k-I_{k-1}) = -(\mu+e_k)I_k$, where $0 \le e_k \le 2d^2 t^2/k^2$. When $\mu \ge \frac{1}{4}$, the normalized vector $V_k = (I_k, \frac{b_{k-1}}{k}(I_k-I_{k-1}))^T$ satisfies $V_{k+1} = (I + A_0/k + E_k)V_k$, where the eigenvalues of $A_0 = \begin{psmallmatrix} 0 & 1 \\ -\mu & -1 \end{psmallmatrix}$ have real part $-\frac{1}{2}$, and by an adapted Lyapunov norm that contracts by $(1 - \frac{1}{8k})$ per step we deduce $(N/k)^{1/8}$ decay (Figure~\ref{fig:casimir}). For discrete-series tests ($\mu \le -30$), $|I_k|$ is discrete subharmonic, so we compare it with $k^{\pm 1/4}$ and get $(N/k)^{1/4}$; full details are in Appendix~\ref{app:kirillov}.
+
+\begin{figure}[t!]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, xscale=1.18, yscale=0.88]
+\definecolor{colLyap}{RGB}{217,119,6}
+\definecolor{colBar}{RGB}{29,78,216}
+\definecolor{colNum}{RGB}{21,128,61}
+\definecolor{colWkb}{RGB}{100,116,139}
+
+\node[anchor=west, font=\footnotesize\bfseries] at (0, 3.84)
+  {Casimir recurrence~\eqref{eq:casimir-rec} envelope ($t=10$, $\mu=4.25$, $N=50$) vs.\ reference decay slopes};
+\draw[line width=0.65pt, black!85] (0,0) rectangle (11.4,3.6);
+\foreach \lbl/\yy in {{10^{-2}}/1.003, {10^{-1}}/2.184, {1}/3.364} {
+  \draw[black!14, line width=0.45pt] (0,\yy) -- (11.4,\yy);
+  \draw[black!75, line width=0.5pt] (0,\yy) -- (-0.09,\yy);
+  \node[anchor=east, font=\scriptsize] at (-0.12,\yy) {$\lbl$};
+}
+\foreach \yy in {0.413, 1.593, 2.774} {
+  \draw[black!7, line width=0.35pt] (0,\yy) -- (11.4,\yy);
+  \draw[black!55, line width=0.4pt] (0,\yy) -- (-0.05,\yy);
+}
+\foreach \kv/\xx in {0/0.000, 1/2.850, 2/5.700, 3/8.550, 4/11.400} {
+  \draw[black!10, line width=0.4pt] (\xx,0) -- (\xx,3.6);
+  \draw[black!75, line width=0.5pt] (\xx,0) -- (\xx,-0.09);
+  \node[anchor=north, font=\scriptsize] at (\xx,-0.10) {$10^{\kv}$};
+}
+\node[anchor=north, font=\scriptsize] at (5.70, -0.44) {Normalized weight ratio $k / N$};
+\node[rotate=90, anchor=south, font=\scriptsize] at (-1.05, 1.80) {$|I_k| / |I_N|$};
+
+\draw[colLyap, line width=1.40pt, dashed] (0.000,3.364) -- (11.400,2.774);
+\draw[colBar, line width=1.25pt, dash dot] (0.000,3.364) -- (11.400,2.184);
+\draw[colWkb, line width=1.00pt, densely dotted] (0.000,3.364) -- (11.400,1.003);
+\draw[colNum, line width=1.35pt] (0.000,3.364) -- (0.285,3.337) -- (0.570,3.194) -- (0.855,2.858) -- (1.140,2.650) -- (1.425,2.908) -- (1.710,2.973) -- (1.995,2.973) -- (2.280,2.920) -- (2.565,2.748) -- (2.850,2.376) -- (3.135,2.313) -- (3.420,2.530) -- (3.705,2.570) -- (3.990,2.569) -- (4.275,2.495) -- (4.560,2.298) -- (4.845,1.864) -- (5.130,1.972) -- (5.415,2.144) -- (5.700,2.167) -- (5.985,2.161) -- (6.270,2.068) -- (6.555,1.842) -- (6.840,1.323) -- (7.125,1.617) -- (7.410,1.753) -- (7.695,1.765) -- (7.980,1.750) -- (8.265,1.636) -- (8.550,1.379) -- (8.835,0.863) -- (9.120,1.254) -- (9.405,1.358) -- (9.690,1.362) -- (9.975,1.335) -- (10.260,1.200) -- (10.545,0.906) -- (10.830,0.574) -- (11.115,0.883) -- (11.400,0.940);
+
+\node[draw=black!45, line width=0.45pt, fill=white, fill opacity=0.96, text opacity=1, rounded corners=2pt, inner sep=3.2pt, anchor=south west, font=\tiny] at (0.20, 0.14) {\begin{tabular}{@{}l@{\;}l@{}}
+    {\color{colLyap}\rule[0.45ex]{0.5em}{1.40pt}\hspace{0.16em}\rule[0.45ex]{0.5em}{1.40pt}\hspace{0.16em}\rule[0.45ex]{0.16em}{1.40pt}} & Case~1 slope $(N/k)^{1/8}$ (eq.~\eqref{eq:lyap-final}) \\[1pt]
+    {\color{colBar}\rule[0.45ex]{0.52em}{1.25pt}\hspace{0.14em}\rule[0.45ex]{0.14em}{1.25pt}\hspace{0.14em}\rule[0.45ex]{0.52em}{1.25pt}} & Case~2 slope $(N/k)^{1/4}$ ($\mu \le -30$, eq.~\eqref{eq:barrier}) \\[1pt]
+    {\color{colNum}\rule[0.45ex]{1.4em}{1.35pt}} & Recurrence~\eqref{eq:casimir-rec} ($t=10,\mu=4.25$) \\[1pt]
+    {\color{colWkb}\rule[0.45ex]{0.2em}{1.0pt}\hspace{0.14em}\rule[0.45ex]{0.2em}{1.0pt}\hspace{0.14em}\rule[0.45ex]{0.2em}{1.0pt}\hspace{0.14em}\rule[0.45ex]{0.2em}{1.0pt}} & WKB slope $(N/k)^{1/2}$
+  \end{tabular}};
+\end{tikzpicture}
+\caption{Illustration of the Casimir recurrence~\eqref{eq:casimir-rec} at $N=50$ ($t=10$, $d=0$, $\mu=4.25$, $I_{50}=1$, $I_{51}=0.992$; local-maximum envelope over $[0.88k, 1.12k]$), compared against the proved Case~1 Lyapunov slope $(N/k)^{1/8}$~\eqref{eq:lyap-final}, the Case~2 slope $(N/k)^{1/4}$ ($\mu \le -30$, \eqref{eq:barrier}), and the WKB slope $(N/k)^{1/2}$.}
+\label{fig:casimir}
+\end{figure}
+
+\begin{corollary}[Power saving for $|k| > t^2$]\label{cor:large-k}
+For every compact $K_0 \subset X$, every $F \in C_c^\infty(X)$ supported in $K_0$, every $d \in \bZ$, and every $k \in \bZ$ with $|k| > t^2$,
+\begin{equation}\label{eq:large-k-cor}
+\big|\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d, 0}\, m(F)\big| \ll_{K_0} (1 + |d|)^{-2} \|F\|_{C^{30}(K_0)} (\log t)\, t^{-1/8},
+\end{equation}
+with an implied constant independent of $L$.
+\end{corollary}
+
+\noindent
+\emph{Proof in Appendix~\ref{app:kirillov}} (inserting~\eqref{eq:large-k} into Parseval's expansion with $(1+\Omega^2)^4 F_d$).
+
+\section{Killing the Diagonal via Unipotent-Frame Unfolding on \texorpdfstring{$\PSL_2(\bR)$}{PSL2(R)}}\label{sec:unfolding}
+
+In Sections~\ref{sec:unfolding}--\ref{sec:escape} we treat Regime~3 ($L < (\log t)^{-\eta}$, $|k| \le t^2$). To convert matrix coefficients into shifted-convolution sums ($h \neq 0$) with no $h = 0$ diagonal term, we lift any mean-zero $F \in C_c^\infty(X)$ to a Poincar\'e series $P\beta$ on $\Gamma_\infty \backslash G$ whose horizontal average $\int_0^1 \beta(n(x)a(y)k(\theta))\,dx$ is identically zero. Since both $\Gamma$-periodization and horizontal integration commute with right-$K$ Fourier projection, we work on the three-dimensional group $G$ and incur no loss in $k$.
+
+For $\beta \in C_c^\infty(\Gamma_\infty \backslash G)$, its Poincar\'e series
+\begin{equation}\label{eq:poincare}
+(P\beta)(g) := \sum_{\gamma \in \Gamma_\infty \backslash \Gamma} \beta(\gamma g)
+\end{equation}
+is locally finite and lies in $C_c^\infty(X)$. When we unfold~\eqref{eq:poincare}, we get for every smooth $\Phi$ on $X$
+\begin{equation}\label{eq:unfold}
+\int_X (P\beta)(g)\,\Phi(g)\,dm(g) = \frac{3}{\pi}\int_0^\infty \int_0^1 \left(\frac{1}{\pi}\int_0^\pi \beta(n(x)a(y)k(\theta))\,\Phi(n(x)a(y)k(\theta))\,d\theta\right) \frac{dx\,dy}{y^2}.
+\end{equation}
+For $d, h \in \bZ$ we define the right-$K$ and horizontal Fourier modes of $\beta$ by
+\begin{equation}\label{eq:beta-modes}
+\beta^{(d)}(x,y) := \frac{1}{\pi}\int_0^\pi \beta(n(x)a(y)k(\theta))\,e^{-2id\theta}\,d\theta,
+\qquad
+\beta_h^{(d)}(y) := \int_0^1 \beta^{(d)}(x,y)\,e(-hx)\,dx.
+\end{equation}
+
+\begin{proposition}[Zero-horizontal-mean Poincar\'e lifting on $X$]\label{prop:lift}
+Let $K_0 \subset X$ be compact. There exist constants $0 < c_{K_0} < C_{K_0}$ depending only on $K_0$ and a linear map sending each $F \in C_c^\infty(X)$ with $\supp(F) \subseteq K_0$ and $m(F) = 0$ to $\beta \in C_c^\infty(\Gamma_\infty \backslash G)$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item $\supp(\beta) \subseteq \{n(x)a(y)k(\theta) : c_{K_0} \le y \le C_{K_0}\}$;
+\item $P\beta = F$ on $X$;
+\item $\int_0^1 \beta(n(x)a(y)k(\theta))\,dx = 0$ identically for all $y > 0$ and $\theta \in \bR/\pi\bZ$ (in particular, $\beta_0^{(d)}(y) \equiv 0$ for all $d \in \bZ$);
+\item for all integers $r_1, r_2 \ge 0$ and all $d, h \in \bZ$,
+\begin{equation}\label{eq:beta-decay}
+\|\beta_h^{(d)}\|_\infty \ll_{K_0, r_1, r_2} (1 + |h|)^{-r_1} (1 + |d|)^{-r_2}\, \|F\|_{C^{r_1 + r_2 + 2}(K_0)}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Using a finite evenly covered open cover of $K_0$ and a fixed partition of unity, we lift $F$ linearly to a function $f \in C_c^\infty(G)$ supported in a fixed compact set $K_1 \subset G$. It satisfies
+\begin{equation}\label{eq:lift-f}
+\sum_{\gamma \in \Gamma} f(\gamma g) = F(g) \quad (g \in G), \qquad \int_G f(g)\,dg = m(F) = 0,
+\end{equation}
+and every fixed-order $C^r$-norm of $f$ is bounded linearly by $\|F\|_{C^r(K_0)}$.
+
+\emph{Step~1 (Marginal splitting into a Haar divergence).}
+We integrate out $x$, then $y$, then $\theta$ against fixed unit-integral bumps on $\bR$ and $\bR_{>0}$ (explicit primitives are in Appendix~\ref{app:kirillov}). This represents $f$ linearly as a compactly supported Haar divergence $f = \divop_{dg}(W)$ on a fixed compact box $K_2 \subset G$, where $\|W\|_{C^r(K_2)} \ll_{K_0, r} \|F\|_{C^r(K_0)}$.
+
+\emph{Step~2 (Right-invariant unipotent frame and Weyl conjugation).}
+Since $\{E, E_-, H\}$ spans $\fsl_2(\bR)$, the right-invariant fields $\{L_E, L_{E_-}, L_H\}$ form a global divergence-free frame on $G$. We write $W = u_1 L_E + u_2 L_{E_-} + u_3 L_H$ with $u_j \in C_c^\infty(K_2)$, so $f = L_E u_1 + L_{E_-} u_2 + L_H u_3$. Since left translations reverse Lie brackets ($[L_Z, L_Y] = -L_{[Z, Y]}$), the relation $[E, E_-] = H$ gives $L_H = L_{E_-} L_E - L_E L_{E_-}$. Hence we collapse $f$ into two unipotent derivatives:
+\begin{equation}\label{eq:two-unip}
+f = L_E \Psi_+ + L_{E_-} \Psi_-, \qquad \Psi_+ := u_1 - L_{E_-} u_3, \quad \Psi_- := u_2 + L_E u_3,
+\end{equation}
+with $\Psi_\pm \in C_c^\infty(K_2)$ and $\|\Psi_\pm\|_{C^r} \ll_{K_0, r} \|F\|_{C^{r+1}(K_0)}$.
+
+Now let $w := \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \in \Gamma$ and $(\Psi_- \circ \ell_w)(g) := \Psi_-(wg)$. Direct multiplication gives $w E_- w^{-1} = -E$, so
+\begin{equation}\label{eq:weyl-conj}
+(L_{E_-}\Psi_-)(wg) = \left.\frac{d}{ds}\right|_{s=0} \Psi_-(\exp(sE_-)\,wg) = \left.\frac{d}{ds}\right|_{s=0} \Psi_-(w\exp(-sE)\,g) = -L_E(\Psi_- \circ \ell_w)(g).
+\end{equation}
+Since $\exp(sE)n(x)a(y)k(\theta) = n(x+s)a(y)k(\theta)$, we have $L_E = \partial_x$ identically in Iwasawa coordinates. Setting
+\begin{equation}\label{eq:Q-def}
+Q(g) := L_E\big(\Psi_+ - \Psi_- \circ \ell_w\big)(g) = \partial_x\big(\Psi_+ - \Psi_- \circ \ell_w\big)(g) \in C_c^\infty(K_2 \cup w^{-1}K_2)
+\end{equation}
+and reindexing the second $\Gamma$-sum by $\gamma \mapsto w^{-1}\gamma$ yields $\sum_{\gamma \in \Gamma} Q(\gamma g) = \sum_{\gamma \in \Gamma} f(\gamma g) = F(g)$. Thus $\beta(g) := \sum_{n_1 \in \bZ} Q(n(n_1)g) \in C_c^\infty(\Gamma_\infty \backslash G)$ satisfies $P\beta = F$, has support in a fixed strip $c_{K_0} \le y \le C_{K_0}$, and obeys
+\begin{equation}\label{eq:beta-zero-mean}
+\int_0^1 \beta(n(x)a(y)k(\theta))\,dx = \int_{-\infty}^\infty \partial_x\big(\Psi_+ - \Psi_- \circ \ell_w\big)(n(x)a(y)k(\theta))\,dx = 0
+\end{equation}
+identically. Integrating by parts $r_1$ times in $x$ and $r_2$ times in $\theta$ gives~\eqref{eq:beta-decay}.
+\end{proof}
+
+\section{Uniform Kirillov--Whittaker Strip Estimates and Unfolded Shifted Sums}\label{sec:kirillov}
+
+Here we track how the angular index $k$ enters the unfolded shifted-convolution argument of~\cite{Tho26}. In the Kirillov model each $K$-type $\psi_k$ has a Fourier expansion~\eqref{eq:psik-fourier} whose radial profile $U_k(v)$ is uniform in $k \in \bZ$ in two ways. Its Plancherel $L^2$-norm~\eqref{eq:plancherel-Uk} is independent of $k$, and its mass is concentrated near $|v| \asymp T := t + |k|$, with rapid decay above $T$ and a stationary-phase bound $(V_*/T)^{1/6}$ below $T$ since the second derivative $\Phi_v''$ of the phase vanishes at two points. When $Y \in [(\log t)^{-3/2}, (\log t)^{3/2}]$ as we need in \S\ref{sec:escape} and $|k| \le t^2$, every contributing dyadic block $N \asymp (t+|k|)/Y$ lies inside $[t^{1/5}, t^3]$, so we can apply the shifted-convolution sieve of~\cite{Tho26} uniformly across $|k| \le t^2$.
+
+\begin{lemma}[Kirillov representation and exact $k$-independent Plancherel norm]\label{lem:kirillov}
+For $s = \frac{1}{2} + it$ ($t > 0$) and $k \in \bZ$, define
+\begin{equation}\label{eq:gk-Jk}
+\begin{aligned}
+g_k(x) &:= (1 + x^2)^{-s} \left(\frac{x - i}{x + i}\right)^k \quad (x \in \bR), \\
+J_k(v) &:= |v|^{1-s} \widehat{g_k}(v), \qquad \widehat{g_k}(v) := \lim_{R\to\infty}\int_{-\infty}^\infty \chi_R(x)\,g_k(x)\,e(-vx)\,dx \quad (v \in \bR^\times),
+\end{aligned}
+\end{equation}
+where $\chi_R(x) := \chi(x/R)$ with $\chi \in C_c^\infty(\bR)$ equal to $1$ on $[-1, 1]$ and supported in $[-2, 2]$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item For every $k \in \bZ$ and $v \in \bR^\times$,
+\begin{equation}\label{eq:Jk-shift}
+(v\partial_v - 2\pi v + k)\,J_k(v) = (s + k)\,J_{k+1}(v),
+\qquad
+(v\partial_v + 2\pi v - k)\,J_k(v) = (s - k)\,J_{k-1}(v).
+\end{equation}
+\item Every real-phased $K$-type $\psi_k$ ($k \in \bZ$) has the Fourier expansion
+\begin{equation}\label{eq:psik-fourier}
+\psi_k(n(x)a(y)k(\theta)) = e^{2ik\theta} \sum_{n \in \bZ\setminus\{0\}} \frac{\lambda_\phi(|n|)}{\sqrt{|n|}}\, U_k(ny)\,e(nx),
+\end{equation}
+where $U_k(v) = c_k\, C_\phi\, \sgn(v)^{\varpi_\phi}\, J_k(v)$ with unit-modulus $c_k$, parity $\varpi_\phi \in \{0, 1\}$, and $|C_\phi|^2 = \frac{\pi}{6 L(1, \ad\,\phi)}$.
+\item Reflecting unitarity of the Kirillov model, $U_k$ satisfies the exact $k$-independent Plancherel identity
+\begin{equation}\label{eq:plancherel-Uk}
+\int_{\bR^\times} |U_k(v)|^2\,\frac{dv}{|v|} = \frac{\pi^2}{6 L(1, \ad\,\phi)} \qquad (\forall\,k \in \bZ).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\noindent
+\emph{Proof in Appendix~\ref{app:kirillov}.}
+
+\begin{lemma}[Uniform high-frequency and low-frequency Kirillov--Whittaker bounds]\label{lem:kirillov-tails}
+Let $t \ge 3$, $k \in \bZ$, and $T := t + |k|$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=*]
+\item \emph{(High-frequency tail.)} For every integer $j \ge 1$ and every $V > 0$,
+\begin{equation}\label{eq:high-freq}
+\int_{|v| \ge V} |U_k(v)|^2\,\frac{dv}{|v|} \ll_j \frac{1}{L(1, \ad\,\phi)} \left(\frac{1 + T}{V}\right)^{2j}.
+\end{equation}
+\item \emph{(Low-frequency bound.)} For every $0 < V \le T$, setting $V_* := \max(1, V)$,
+\begin{equation}\label{eq:low-freq}
+\int_{|v| \le V} |U_k(v)|^2\,\frac{dv}{|v|} \ll \frac{1}{L(1, \ad\,\phi)} \left(\frac{V_*}{T}\right)^{1/6}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\noindent
+\emph{Proof in Appendix~\ref{app:kirillov}.}
+
+For $|k| \le t^2$ we define the maximal normalized dyadic shifted-convolution sum on $[t^{1/5}, t^3]$, which covers frequencies $N \asymp (t+|k|)/Y$ with $Y \in [(\log t)^{-3/2}, (\log t)^{3/2}]$ and nonzero shifts $|h| \le (\log t)^2$, by
+\begin{equation}\label{eq:Z-def}
+Z := \max_{\substack{t^{1/5} \le N \le t^3 \\ N = 2^{n_0}}} \max_{0 < |h| \le (\log t)^2} \frac{1}{N L(1, \ad\,\phi)} \sum_{\substack{N < n \le 2N \\ n + h > 0}} |\lambda_\phi(n)\,\lambda_\phi(n + h)|.
+\end{equation}
+
+\begin{proposition}[Uniform unfolded shifted-sum estimate for $|k| \le t^2$, extending~{\cite[Lemma~4.4]{Tho26}}]\label{prop:unfolded-sum}
+Fix $0 < a < b$. For $t$ sufficiently large in terms of $a, b$, every $Y \in [(\log t)^{-3/2}, (\log t)^{3/2}]$, every $|k| \le t^2$, and every $d \in \bZ$, if $\beta \in C_c^\infty(\Gamma_\infty \backslash G)$ is supported in $aY \le y \le bY$ and obeys $\beta_0^{(d)}(y) \equiv 0$, then
+\begin{equation}\label{eq:unfolded-sum}
+\big|\langle (P\beta)\,\psi_k, \psi_{k+d} \rangle\big| \ll_{a, b} \frac{Z + (\log t)^{-3}}{Y} \sum_{0 < |h| \le (\log t)^2} \|\beta_h^{(d)}\|_\infty + (1 + Y^{-1}) \sum_{|h| > (\log t)^2} \|\beta_h^{(d)}\|_\infty.
+\end{equation}
+\end{proposition}
+
+\noindent
+\emph{Proof in Appendix~\ref{app:kirillov}} (unfolding~\eqref{eq:unfold}, separating $|n| \le 2t^{1/5}$, $t^{1/5} \le N \le t^3$, and $N > t^3$, and summing normalized Plancherel band weights to $O_{a,b}(1)$ via~\eqref{eq:plancherel-Uk}).
+
+\section{Elementary Smooth-Pair Selberg Sieve and Shifted-Convolution Input}\label{sec:sieve}
+
+When $L(1, \ad\,\phi)$ is small, the sum $\sum_{p \le z} |\lambda_\phi(p)|^2/p$ is smaller than $\log\log t$ by the Euler product, so we save a power of $\log t$ in the shifted-convolution sums $Z$ of~\eqref{eq:Z-def}. Below we record a self-contained smooth-pair Selberg upper sieve that we reuse for discrete series in \S\ref{subsec:holo-sieve}, and we record the shifted-convolution bound from~\cite[Proposition~3.4]{Tho26}, where we get the exponent $\kappa - (1 - (1+\kappa)^{-3})/3 < 2\kappa^2$ from the linear tangent bound to the convex sieve saving function $G(x) = x - \frac{4}{3}x^{3/4} + \frac{1}{3}$ at slope $\kappa$.
+
+\begin{lemma}[Self-contained elementary Selberg upper sieve for smooth pairs]\label{lem:sieve}
+Let $N$ be sufficiently large, let $1 \le |h| \le (\log N)^3$, and put
+\begin{equation}\label{eq:sieve-params}
+\mathcal{J}_N := \log\log N, \qquad R_N := \frac{128 \mathcal{J}_N}{\log \mathcal{J}_N}, \qquad z := N^{1/R_N}.
+\end{equation}
+For $n_1 \ge 1$, let $a(n_1)$ denote the largest $z$-smooth divisor of $n_1$. Given $z$-smooth positive integers $a, c \le N^{1/8}$, let $C_z(a, c)$ count integers $N < n \le 2N$ with $a(n) = a$ and $a(n + h) = c$. If $(a, c) \nmid h$, then $C_z(a, c) = 0$. If $(a, c) \mid h$, then with an absolute implied constant,
+\begin{equation}\label{eq:sieve-bound}
+C_z(a, c) \ll \frac{N}{[a, c]} \prod_{\substack{p \le z \\ p \nmid 2ach}} \Big(1 - \frac{2}{p}\Big).
+\end{equation}
+\end{lemma}
+
+\noindent
+\emph{Proof in Appendix~\ref{app:sieve}.}
+
+\begin{proposition}[Shifted-convolution bound for Hecke--Maass forms]\label{prop:maass-shifted}
+Let $Z$ be as in~\eqref{eq:Z-def}. For $t$ sufficiently large, every $0 < \kappa \le \frac{1}{3}$, and every $\varepsilon > 0$,
+\begin{equation}\label{eq:Z-bound}
+Z \ll_\varepsilon L(1, \ad\,\phi)^\kappa (\log t)^{\kappa - \frac{1 - (1+\kappa)^{-3}}{3} + \varepsilon} + (\log t)^{-2},
+\end{equation}
+uniformly in $\kappa \in (0, \frac{1}{3}]$.
+\end{proposition}
+
+\noindent
+\emph{Proof in Appendix~\ref{app:sieve}.}
+
+\section{Diagonal Escape-of-Mass Control and Proof of \texorpdfstring{Theorem~\ref{thm:maass-op}}{Theorem 1.1}}\label{sec:escape}
+
+Off-diagonal modes $F_d$ ($d \neq 0$) have mean zero automatically, so we unfold them directly by Proposition~\ref{prop:lift}. For the diagonal mode $d = 0$, we subtract a multiple of a fixed smooth right-$K$-invariant compactly supported bump $v_0 \ge 0$ (supported in $X_{\le 8} := \{z \in \cF : \operatorname{Im} z \le 8\} \times K$, with $m(v_0) > 0$, which we construct explicitly in Appendix~\ref{app:sieve}). This reduces equidistribution to showing that $\alpha_k := \langle v_0, |\psi_k|^2 \rangle / m(v_0) \to 1$ uniformly in $|k| \le t^2$, which settles quantitative non-escape of mass uniformly across moderate $K$-types.
+
+\begin{lemma}[Uniform cusp escape bound for moderate $K$-types]\label{lem:cusp-escape}
+For $t$ sufficiently large, every $D \ge 1$, and every integer $k$ with $|k| \le t^2$,
+\begin{equation}\label{eq:cusp-escape}
+\frac{3}{\pi}\int_{y \ge 2D} \int_0^1 |\psi_k(n(x)a(y))|^2\,\frac{dx\,dy}{y^2} \ll \frac{\log t}{D}.
+\end{equation}
+\end{lemma}
+
+\noindent
+\emph{Proof in Appendix~\ref{app:sieve}} (by Parseval in $x$, where $L(1, \ad\,\phi)$ cancels identically via~\eqref{eq:plancherel-Uk} on $1 \le |n| \le t^3$).
+
+\begin{lemma}[Compact anchor normalization via dyadic telescoping, following~{\cite[\S 4.3, Lemma~4.5, Proposition~4.1]{Tho26}}]\label{lem:anchor}
+For the fixed right-$K$-invariant anchor $v_0 \in C_c^\infty(X_{\le 8})$ of Appendix~\ref{app:sieve}, set
+\begin{equation}\label{eq:alphak-def}
+\alpha_k := \frac{\langle v_0, |\psi_k|^2 \rangle}{m(v_0)}.
+\end{equation}
+Then for $t$ sufficiently large and every integer $k$ with $|k| \le t^2$,
+\begin{equation}\label{eq:alphak-bound}
+|1 - \alpha_k| \ll (\log\log t)\big(Z + (\log t)^{-1/2}\big).
+\end{equation}
+\end{lemma}
+
+\noindent
+\emph{Proof in Appendix~\ref{app:sieve}} (telescoping dyadic vertical shells up to height $D \asymp (\log t)^{3/2}$ via Proposition~\ref{prop:unfolded-sum} and Lemma~\ref{lem:cusp-escape}).
+
+\begin{proposition}[Small-adjoint arithmetic bound for all $|k| \le t^2$]\label{prop:small-L}
+Fix compact $K_0 \subset X$, an integer $r \ge 2$, and $\varepsilon > 0$. For $t$ sufficiently large in terms of $K_0$, every $F \in C_c^\infty(X)$ supported in $K_0$, every $|k| \le t^2$, every $d \in \bZ$, and every $0 < \kappa \le \frac{1}{3}$,
+\begin{equation}\label{eq:small-L}
+\big|\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d,0}\, m(F)\big| \ll_{K_0, r, \varepsilon} (1 + |d|)^{-r}\, \|F\|_{C^{r+4}(K_0)} \Big(L^\kappa (\log t)^{2\kappa^2 + \varepsilon} + (\log t)^{-1/2 + \varepsilon}\Big).
+\end{equation}
+\end{proposition}
+
+\noindent
+\emph{Proof in Appendix~\ref{app:sieve}.}
+
+\begin{proof}[Proof of Theorem~\ref{thm:maass-op}]
+Fix compact $K_0 \subset X$ and $F \in C_c^\infty(X)$ supported in $K_0$. For each $d \in \bZ$, the operator $T_d := P_\pi (M_{F_d} - \delta_{d,0} m(F)) P_\pi$ sends $\psi_k$ to $(\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d,0} m(F))\psi_{k+d}$, giving $\|T_d\|_{\op} = \sup_{k \in \bZ} |\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d,0} m(F)|$ and
+\begin{equation}\label{eq:op-sum}
+\|P_\pi M_F P_\pi - m(F) P_\pi\|_{\op} \le \sum_{d \in \bZ} \sup_{k \in \bZ} \big|\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d,0}\, m(F)\big|.
+\end{equation}
+Set $\eta := 10^{-20}$ (so $2\eta < \delta_0 = \frac{1}{432 \cdot 10^{17}}$) and $M_0 := 30$:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Case~1 ($L \ge (\log t)^{-\eta}$):} By Proposition~\ref{prop:spectral}, every $k, d \in \bZ$ satisfies
+\[
+\big|\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d,0}\, m(F)\big| \ll_{K_0} (1+|d|)^{-2} \|F\|_{C^{10}(K_0)} (\log t)^{-\eta}.
+\]
+\item \emph{Case~2 ($L < (\log t)^{-\eta}$):} For $|k| > t^2$, Corollary~\ref{cor:large-k} gives $\ll_{K_0} (1+|d|)^{-2} \|F\|_{C^{30}(K_0)} (\log t) t^{-1/8}$. For $|k| \le t^2$ and $t$ sufficiently large in terms of $K_0$, Proposition~\ref{prop:small-L} with $r = 2$, $\kappa := \eta/4$, and $\varepsilon := \eta^2 / 40$ yields (see Figure~\ref{fig:exponents} in Appendix~\ref{app:params})
+\begin{equation}\label{eq:eta-balance}
+L^\kappa (\log t)^{2\kappa^2 + \varepsilon} < (\log t)^{-\eta\kappa + 2\kappa^2 + \varepsilon} = (\log t)^{-\eta^2/10} = (\log t)^{-10^{-41}}.
+\end{equation}
+For sufficiently large $t$, both $(\log t)^{-1/2 + \varepsilon}$ and $(\log t) t^{-1/8}$ are smaller than $(\log t)^{-10^{-41}}$.
+\end{itemize}
+Summing $(1+|d|)^{-2}$ over $d \in \bZ$ in~\eqref{eq:op-sum} proves~\eqref{eq:maass-op} with $c = 10^{-41}$ and $M_0 = 30$ for sufficiently large $t$, while the trivial bound $\|P_\pi M_F P_\pi - m(F) P_\pi\|_{\op} \le 2 \|F\|_\infty$ covers any bounded initial range of $t \ge 3$.
+\end{proof}
+
+\section{Microlocal Lifts and Shrinking Phase-Space Balls}\label{sec:wigner}
+
+Now we deduce the two main applications of Theorem~\ref{thm:maass-op}. When we sum the modewise operator-norm bound over $d \in \bZ$, we get effective equidistribution of Wigner distributions and all bounded-weight microlocal lifts (Theorem~\ref{thm:wigner}). By sandwiching geodesic ball indicators between smooth radial cutoffs, we obtain the relative-error shrinking-ball bound of Corollary~\ref{cor:balls}.
+
+\subsection{Phases and Summation (Proof of \texorpdfstring{Theorem~\ref{thm:wigner}}{Theorem 1.2})}\label{subsec:wigner-pf}
+
+Under the normalization~\eqref{eq:phi-k}--\eqref{eq:psi-k} matching~\cite[\S 1.6]{Nel25} and~\cite[\S 3.1]{BHM24}, the canonical basis $\{\phi_k\}$ and real-phased basis $\{\psi_k\}$ are related by $\psi_k = c_k \phi_k$ with $|c_k| = 1$. For fixed compact $K_0 \subset X$ and $J := M_0 + 2 = 32$, applying Theorem~\ref{thm:maass-op} to each right-$K$ mode $F_d$ (supported in $K_0 K$) and integrating twice by parts in $\theta$ yields for all $t \ge 3$
+\begin{equation}\label{eq:mode-sum}
+\sum_{d \in \bZ} \sup_{k \in \bZ} \big|\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d,0}\, m(F)\big| \ll_{K_0} \|F\|_{C^J(K_0)} (\log t)^{-c}.
+\end{equation}
+(Alternatively, for large $t$ one may read~\eqref{eq:mode-sum} directly at order $M_0 = 30$ from Propositions~\ref{prop:spectral}, \ref{prop:small-L}, and Corollary~\ref{cor:large-k}, covering any bounded initial range of $t \ge 3$ by the trivial modewise bound $|\langle F_d \psi_k, \psi_{k+d}\rangle - \delta_{d,0} m(F)| \le \|F_d\|_\infty + \delta_{d,0}\|F\|_\infty \ll (1+|d|)^{-2}\|F\|_{C^2(K_0)}$.)
+
+For any $m_0 \in \bZ$ and any bounded sequence $(\xi_d)_{d \in \bZ}$ with $|\xi_d| \le 1$, put
+\begin{equation}\label{eq:Wm0-def}
+\cW_{m_0, \xi}(F) := \sum_{d \in \bZ} \xi_d \langle F \phi_{m_0}, \phi_{m_0 + d} \rangle = \sum_{d \in \bZ} \xi_d \overline{c_{m_0}} c_{m_0 + d} \langle F_d \psi_{m_0}, \psi_{m_0 + d} \rangle.
+\end{equation}
+Right-$K$ orthogonality restricts the $d$-th term to $F_d$, and $\overline{c_{m_0}} c_{m_0 + d}$ has modulus $1$ (with value $1$ at $d = 0$) because the inner product is linear in its first slot. By~\eqref{eq:mode-sum}, the series~\eqref{eq:Wm0-def} converges absolutely and satisfies
+\begin{equation}\label{eq:Wm0-bound}
+|\cW_{m_0, \xi}(F) - \xi_0 m(F)| \le \sum_{d \in \bZ} |\xi_d|\,\big|\langle F_d \psi_{m_0}, \psi_{m_0 + d} \rangle - \delta_{d,0}\, m(F)\big| \ll_{K_0} \|F\|_{C^J(K_0)} (\log t)^{-c}
+\end{equation}
+uniformly in $m_0$ and $\xi$. Setting $m_0 = 0$ and $\xi_d \equiv 1$, \eqref{eq:Wm0-def} coincides on $K$-finite observables with the Wigner functional of~\cite[\S 1.6]{Nel25}, hence on all $F \in C_c^\infty(X)$ by Fourier truncation, and reduces to $\int_X F |\phi_0|^2\,dm$ on right-$K$-invariant $F$. This proves Theorem~\ref{thm:wigner}. Note also that for any unit state $v = \sum_{j \in \bZ} u_j \psi_j \in \pi$ ($\sum_j |u_j|^2 = 1$), the absolute weights along each $d$-th diagonal obey $\sum_j |u_j \overline{u_{j+d}}| \le 1$, so~\eqref{eq:mode-sum} directly bounds the positive state $|v|^2 dm$, including all finite sums of $K$-types and arbitrary infinite superpositions.
+
+\subsection{Proof of \texorpdfstring{Corollary~\ref{cor:balls}}{Corollary 1.3}}\label{subsec:balls-pf}
+
+Fix a smooth Riemannian metric on $X$ and a compact set of centers $K_0 \subset X$. Choose $r_0 = r_0(K_0) \in (0, \frac{1}{4}]$ small enough that for every $x \in K_0$ and $0 < r \le r_0$, the geodesic ball $B(x, 2r)$ lies in a uniform normal coordinate chart whose closure stays inside a common compact set $K_0' \subset X$. Because $m$ has smooth positive density in these three-dimensional charts, $m(B(x, r)) \asymp_{K_0} r^3$.
+
+If $(\log t)^{-b} > r_0$, then the radius interval $[(\log t)^{-b}, r_0]$ is empty and~\eqref{eq:balls-op} holds vacuously. We therefore assume $(\log t)^{-b} \le r_0$, so $\epsilon := (\log t)^{-b} \le \frac{1}{4} < \frac{1}{2}$. Fix smooth radial cutoffs $0 \le F_- \le \bone_{B(x, r)} \le F_+ \le 1$ supported in $B(x, 2r) \subseteq K_0'$ whose transition layers lie between radii $(1 - \epsilon)r$ and $(1 + \epsilon)r$. By scaling a fixed one-variable smooth cutoff, we obtain
+\begin{equation}\label{eq:radial-cutoffs}
+\|F_\pm\|_{C^J(K_0')} \ll_{K_0} (\epsilon r)^{-J}, \qquad m(F_+ - F_-) \ll_{K_0} \epsilon r^3.
+\end{equation}
+For every unit vector $\psi \in \pi$, positivity of $|\psi|^2$ gives $\langle M_{F_-} \psi, \psi \rangle \le \langle M_{\bone_B} \psi, \psi \rangle \le \langle M_{F_+} \psi, \psi \rangle$. We apply Theorem~\ref{thm:maass-op} to $F_-$ and $F_+$ (using $J = 32 \ge M_0 = 30$). Since $P_\pi M_{\bone_B} P_\pi - m(B) P_\pi$ is self-adjoint, its operator norm is the supremum of $|\langle (M_{\bone_B} - m(B))\psi, \psi \rangle|$ over unit $\psi \in \pi$. Dividing by $m(B) \asymp_{K_0} r^3$, we obtain the relative-error bound
+\begin{equation}\label{eq:balls-balance}
+\frac{\|P_\pi M_{\bone_B} P_\pi - m(B) P_\pi\|_{\op}}{m(B)} \ll_{K_0} \epsilon + (\log t)^{-c} \epsilon^{-J} r^{-J - 3}.
+\end{equation}
+We set $b := c / (2J + 4)$ and $\epsilon := (\log t)^{-b}$. Every $r \ge (\log t)^{-b}$ then obeys $(\log t)^{-c} \epsilon^{-J} r^{-J-3} \le (\log t)^{-c + (2J+3)b} = (\log t)^{-b}$, which proves~\eqref{eq:balls-op}. Smooth shrinking cutoffs for the non-positive Wigner functional $\cW_\phi$ follow in the same way from~\eqref{eq:mode-sum} and~\eqref{eq:radial-cutoffs}.
+
+\section{Holomorphic and Antiholomorphic Discrete Series (Proof of \texorpdfstring{Theorem~\ref{thm:holo}}{Theorem 1.4})}\label{sec:holo}
+
+The three-regime structure of Theorem~\ref{thm:maass-op} carries over directly to level-one holomorphic and antiholomorphic discrete series. In Regime~1 we use Nelson's bound and weak subconvexity, in Regime~2 we use the same Casimir recurrence for $k > \ell^2$, and in Regime~3 we unfold via Proposition~\ref{prop:lift} into a small-adjoint sieve on $[\ell^{1/5}, \ell^3]$. Three details change: generalized Laguerre polynomials replace Kirillov--Whittaker profiles, Deligne's Ramanujan bound~\cite{Del74} simplifies the small-$L$ sieve, and opposite-sign cross terms between $\pi_\ell^+$ and $\pi_\ell^-$ decay right away since $|d| \ge 2\ell$. Let $f$ be a level-one holomorphic Hecke cusp form of even weight $2\ell$ ($\ell \ge 6$), let $\pi_\ell^+$ be the closed $G$-span of its unit lift proportional to $y^\ell f(z) e^{2i\ell\theta}$, and set $\pi_\ell^- := \overline{\pi_\ell^+}$. First we work in $\pi_\ell^+$ with $\lambda := \ell(1 - \ell)$ and $L := L(1, \ad\,f)$, while we collect the detailed verifications in Appendix~\ref{app:holo-tech}.
+
+\subsection{Spectral Estimate and High-Weight Casimir Recurrence}\label{subsec:holo-casimir}
+
+The orthonormal weight-$2k$ basis vectors $\psi_k \in \pi_\ell^+$ ($k \ge \ell$) obey (\cite[\S\S 3.1--3.3]{BHM24})
+\begin{equation}\label{eq:holo-RD}
+a_k := \sqrt{(k + \ell)(k - \ell + 1)}, \qquad R\psi_k = a_k \psi_{k+1}, \qquad D\psi_k = -a_{k-1} \psi_{k-1} \qquad (k \ge \ell),
+\end{equation}
+with $D\psi_\ell = 0$ ($a_{\ell-1} = 0$). Under $X \cong \PGL_2(\bZ)\backslash\PGL_2(\bR)$, $\psi_k, \psi_{k+d} \in \pi_\ell^+$ are factorizable unit vectors for the representation $\Pi_f$, where $\ad\,f = \Sym^2 f$ is cuspidal on $\GL_3$~\cite[Theorem~9.3]{GJ78} (since level-one $f$ is non-dihedral), $C(f \times \tilde{f}) \asymp \ell^2$, and the archimedean parameters $\ad\,f_\infty = \sgn \oplus \rho_{4\ell-2}$~\cite[eq.~(2.1)]{HS10} and $\rho_a \otimes \rho_b = \rho_{a+b} \oplus \rho_{|a-b|}$ yield the analytic conductors (for Maass test $\sigma_r$ and holomorphic/antiholomorphic test $\sigma_h^{\mathrm{hol}}$ of lowest weight $2h$, $h \ge 6$)
+\begin{equation}\label{eq:holo-conds}
+\begin{aligned}
+C(\ad\,f \otimes |\cdot|^{ir}) &\asymp (1 + |r|)(\ell + |r|)^2, \\
+C(\ad\,f \times \sigma_r) &\asymp (1 + |r|)^2 (\ell + |r|)^4, \\
+C(\ad\,f \times \sigma_h^{\mathrm{hol}}) &\asymp h^2 (1 + 2\ell + h)^2 (1 + |2\ell - h|)^2.
+\end{aligned}
+\end{equation}
+Even near $h \approx 2\ell$, $h(1 + |2\ell - h|) \gg \ell$, so $\ell^4 \ll C \ll \ell^4(1+|\mu|)^3$ in the degree-six cases and $\ell^2 \ll C \ll \ell^2(1+|\mu|)^{3/2}$ for Eisenstein tests. With $U := 2 + |\mu| + |d|$ and $\delta := 2 \cdot 10^{-20} < \delta_0$, Nelson~\cite[Theorem~6]{Nel25} and Soundararajan--Thorner~\cite[Corollary~2.7]{ST19} yield
+\begin{equation}\label{eq:holo-triple}
+|I_k(\sigma)| = \big|\langle \psi_k \overline{\psi_{k+d}}, \sigma \rangle\big| \ll U^2 L^{-1} (\log \ell)^{-\delta} \qquad (k, k+d \ge \ell),
+\end{equation}
+covering Regime~1 ($L \ge (\log\ell)^{-\eta}$, $\eta = 10^{-20}$) with saving $(\log\ell)^{-\eta}$ via Proposition~\ref{prop:spectral}. Since $L^{-1} \ll (\log \ell)(\log\log \ell)^3$~\cite{GHL94,HL94} and the Casimir recurrence~\eqref{eq:casimir-rec} holds for $k, k+d > \ell$, the Lyapunov/maximum-principle argument from threshold $N_0 := \lceil C_0 \ell U^4 \rceil$ (Appendix~\ref{subsec:app-holo-casimir}) gives Regime~2 ($k > \ell^2$):
+\begin{equation}\label{eq:holo-large-k}
+|I_k(\sigma)| \ll U^5 \ell^{-1/8} (\log \ell)(\log\log \ell)^3.
+\end{equation}
+
+\subsection{Generalized Laguerre Fourier Profiles and Moment Bounds}\label{subsec:laguerre}
+
+For $k = \ell + j$ ($j \ge 0$), put $\alpha := 2\ell - 1$ and $x_v := 4\pi v$ ($v > 0$). At $\theta = 0$, the Fourier expansion of $\psi_k$ in terms of normalized Hecke eigenvalues $\lambda_f(n)$ ($\lambda_f(1) = 1$) is
+\begin{equation}\label{eq:holo-fourier}
+\begin{aligned}
+\psi_k(n(x)a(y)) &= \sum_{n \ge 1} \frac{\lambda_f(n)}{\sqrt{n}}\,U_k(ny)\,e(nx), \\
+U_k(v) &:= \frac{\pi}{\sqrt{6L}} \left(\frac{j!}{\Gamma(j + \alpha + 1)}\right)^{1/2} x_v^\ell e^{-x_v/2} L_j^\alpha(x_v) \qquad (v > 0),
+\end{aligned}
+\end{equation}
+with $h_j^\alpha := \Gamma(j + \alpha + 1)/j!$ and probability measure (Figure~\ref{fig:laguerre}, Table~\ref{tab:laguerre})
+\begin{equation}\label{eq:lag-measure}
+d\nu_j(x) := \frac{x^\alpha e^{-x} (L_j^\alpha(x))^2}{h_j^\alpha}\,dx \qquad (x > 0).
+\end{equation}
+Then $\int_0^\infty |U_k(v)|^2\,\frac{dv}{v} = \frac{\pi^2}{6L}$ is independent of $k$, and Appendix~\ref{subsec:app-lag} proves the exact inverse moment, uniform positive moments, and Markov tails
+\begin{equation}\label{eq:lag-moments}
+\int_0^\infty x^{-1}\,d\nu_j(x) = \frac{1}{\alpha}, \qquad \int_0^\infty x^r\,d\nu_j(x) \ll_r (k + 1)^r \qquad (r = 0, 1, 2, \dots),
+\end{equation}
+\begin{equation}\label{eq:lag-markov}
+\nu_j\{x \le Y\} \le \frac{Y}{\alpha}, \qquad \nu_j\{x \ge Y\} \ll_r \left(\frac{k + 1}{Y}\right)^r \qquad (Y > 0,\; r \ge 1).
+\end{equation}
+
+\subsection{Shifted-Convolution Sieve in the Small-Adjoint Range}\label{subsec:holo-sieve}
+
+Assume $\ell$ is sufficiently large (bounded $\ell$ is trivial) and $L < (\log \ell)^{-\eta}$. Using~\cite[Lemma~2]{HS10}, Deligne's bound $|\lambda_f(p^a)| \le a + 1$~\cite[Th\'eor\`eme~8.2]{Del74}, and Lemma~\ref{lem:sieve} with $\mathcal{J}_N, R_N, z$ from~\eqref{eq:sieve-params}, Appendix~\ref{subsec:app-holo-sieve} proves for all $\ell^{1/5} \le N \le \ell^3$ and $1 \le |h| \le (\log \ell)^2$:
+\begin{equation}\label{eq:holo-shifted}
+\frac{1}{N L} \sum_{N < n \le 2N} |\lambda_f(n)\,\lambda_f(n + h)| \ll (\log \ell)^{-\eta^2/5},
+\end{equation}
+together with the prime and Euler-product bounds ($z \le v \le 3N$, absolute $C > 0$)
+\begin{equation}\label{eq:HS-prime}
+\sum_{p \le v} \frac{|\lambda_f(p)|^2 - 1}{p} \le \log L + O(\log \mathcal{J}_N), \qquad \sum_{n \le \ell^3} \frac{|\lambda_f(n)|^2}{n} \ll L (\log \ell)(\log\log \ell)^C.
+\end{equation}
+
+\subsection{Completion of the Proof of \texorpdfstring{Theorem~\ref{thm:holo}}{Theorem 1.4}}\label{subsec:holo-finish}
+
+For $L < (\log \ell)^{-\eta}$, $\ell \le k \le \ell^2$, $k + d \ge \ell$, and $\beta \in C_c^\infty(\Gamma_\infty \backslash G)$ supported in $aY \le y \le bY$ ($(\log \ell)^{-3/2} \le Y \le (\log \ell)^{3/2}$) with $\beta_0^{(d)} \equiv 0$, Appendix~\ref{subsec:app-holo-finish} verifies the unfolded and cusp-escape bounds (for $D \asymp (\log \ell)^{3/2}$)
+\begin{equation}\label{eq:holo-unfolded}
+\big|\langle (P\beta)\,\psi_k, \psi_{k+d} \rangle\big| \ll_{a, b} \frac{(\log \ell)^{-\eta^2/5}}{Y} \sum_{0 < |h| \le (\log \ell)^2} \|\beta_h^{(d)}\|_\infty + (1 + Y^{-1}) \sum_{|h| > (\log \ell)^2} \|\beta_h^{(d)}\|_\infty,
+\end{equation}
+\begin{equation}\label{eq:holo-cusp}
+\int_{y > 2D} |\psi_k|^2\,dm \ll \frac{\log \ell}{D}\,(\log\log \ell)^C \ll (\log \ell)^{-1/2} (\log\log \ell)^C.
+\end{equation}
+By dyadic telescoping as in Lemma~\ref{lem:anchor}, $|1 - \alpha_k| \ll (\log \ell)^{-\eta^2/5}\log\log\ell + (\log\ell)^{-1/2}(\log\log\ell)^{C+1}$. Since $\eta^2/5 = 2\cdot 10^{-41} > c = 10^{-41}$, we combine~\eqref{eq:holo-triple}, \eqref{eq:holo-large-k}, and~\eqref{eq:holo-unfolded} in~\eqref{eq:op-sum} to prove~\eqref{eq:holo-op} on $\pi_\ell^+$, and complex conjugation gives $\pi_\ell^-$. Since $\pi_\ell^+$ lives on weights $k \ge \ell$ and $\pi_\ell^-$ on $k \le -\ell$, every cross-term involves only modes $|d| \ge 2\ell$. Integrating twice by parts in $\theta$, we find
+\begin{equation}\label{eq:cross-sign}
+\|P_{\pi_\ell^-} M_F P_{\pi_\ell^+}\|_{\op} \le \sum_{|d| \ge 2\ell} \|F_d\|_\infty \ll_{K_0} \ell^{-1} \|F\|_{C^2(K_0)}
+\end{equation}
+(and symmetrically for the adjoint), which finishes~\eqref{eq:holo-op} on $\pi_\ell^+ \oplus \pi_\ell^-$. From the radial cutoff sandwich of \S\ref{subsec:balls-pf} we then get~\eqref{eq:holo-balls}.
+
+\section{Discussion}\label{sec:discussion}
+
+In Theorems~\ref{thm:maass-op}, \ref{thm:wigner}, and~\ref{thm:holo} and Corollary~\ref{cor:balls} we prove unconditional effective arithmetic QUE across the full modular unit tangent bundle $X = \PSL_2(\bZ)\backslash\PSL_2(\bR)$ and all $K$-types of level-one cuspidal Hecke representations. What is genuinely new here is full $k$-uniformity in the small-adjoint regime. We control the holomorphic discrete-series spectral components ($|d| \ge 6$) and all components (including Eisenstein) uniformly at large weights $|k| \gtrsim t$, from which we get the operator-norm bounds right away by summing weighted shifts. Our main tools are the Casimir three-term recurrence (\S\ref{sec:casimir}), zero-horizontal-mean unipotent-frame lifting (\S\ref{sec:unfolding}), and $k$-independent Kirillov/Laguerre Plancherel identities (\S\S\ref{sec:kirillov}, \ref{subsec:laguerre}). The numerical exponent $c = 10^{-41}$ is set by the weak-subconvexity threshold $\delta_0$ of~\cite{ST19} paired with the shifted-convolution saving available on the wide window $[t^{1/5}, t^3]$ of~\cite{Tho26}. If one pairs stronger weak-subconvexity exponents (such as those used on $Y$ in~\cite{Hua26}) with wide-range shifted-convolution estimates, the logarithmic exponent across $X$ would improve directly. We close with three open questions.
+
+\medskip\noindent
+\textbf{Open Question 10.1 (Unconditional power-saving phase-space rates).}
+
+\noindent
+Our logarithmic exponent $c = 10^{-41}$ sits at the boundary between weak subconvexity~\cite{ST19} and sieve bounds for shifted convolutions. Unconditional subconvexity for both the degree-six $\GL_3 \times \GL_2$ Rankin--Selberg $L$-functions $L(\frac{1}{2}, \ad\,\pi \times \sigma)$ (cuspidal tests) and the degree-three $\GL_3$ $L$-functions $L(\frac{1}{2} + ir, \ad\,\pi)$ (Eisenstein tests) would upgrade Theorems~\ref{thm:maass-op}, \ref{thm:wigner}, and~\ref{thm:holo} and Corollary~\ref{cor:balls} directly to power savings in $t$ and $\ell$ via~\cite{BHM24,Nel25}.
+
+\medskip\noindent
+\textbf{Open Question 10.2 (Congruence levels and compact arithmetic quotients).}
+
+\noindent
+Does the proof of Theorems~\ref{thm:maass-op} and~\ref{thm:holo} extend to arbitrary congruence subgroups $\Gamma_0(N)$ uniformly in level and spectral parameter? That extension requires level-uniform spectral and shifted-convolution inputs. On cocompact quaternion lattices in $\PSL_2(\bR)$ there is no cusp, so we need a substitute for the unipotent-frame cusp unfolding of \S\ref{sec:unfolding}.
+
+\medskip\noindent
+\textbf{Open Question 10.3 (Higher-rank phase-space operator-norm QUE).}
+
+\noindent
+On higher-rank quotients $\SL_n(\bZ)\backslash\SL_n(\bR)$ ($n \ge 3$), it is still open even under subconvexity how to extend uniform $K$-type Casimir recurrences and unipotent divergence lifting to the full phase space.
+
+\appendix
+\section{Choice of Parameters and Generalized Laguerre Moments}\label{app:params}
+
+For convenience of reference across \S\S\ref{sec:intro}--\ref{sec:holo}, we record the exact absolute exponents fixed throughout the proof:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item Weak-subconvexity exponent (Lemma~\ref{lem:triple}): $\delta_0 = (432 \cdot 10^{17})^{-1}$.
+\item Adjoint-value split threshold (Proposition~\ref{prop:spectral}): $\eta = 10^{-20}$ ($\delta_0 - \eta > \eta$).
+\item Sieve tangent parameters: $\kappa = \eta/4$, $\varepsilon = \eta^2/40$ for Maass forms (net exponent $-\eta\kappa + 2\kappa^2 + \varepsilon = -\eta^2/10 = -10^{-41}$); $\kappa = \eta/2$ for discrete series, where $-\eta\kappa + \kappa^2 + o(1) = -\eta^2/4 + o(1) \le -\eta^2/5 = -2 \cdot 10^{-41}$ for large $\ell$ (with slack $\eta^2/20$ absorbing the $o(1)$ terms in \S\ref{subsec:app-holo-sieve}).
+\item Derivative orders and shrinking-ball exponent: $M_0 = 30$, $J = M_0 + 2 = 32$, $c = 10^{-41}$, and $b = c/(2J + 4) = 10^{-41}/68$.
+\end{itemize}
+
+\begin{figure}[htb!]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, xscale=1.18, yscale=0.88]
+\definecolor{lineBlue}{RGB}{29,78,216}
+\definecolor{lineGreen}{RGB}{21,128,61}
+\definecolor{lineAmber}{RGB}{217,119,6}
+
+\node[anchor=west, font=\footnotesize\bfseries] at (0, 3.84)
+  {Shifted-convolution saving exponent (in units of $\eta^2 = 10^{-40}$) vs.\ $u = \kappa/\eta$};
+\draw[line width=0.65pt, black!85] (0,0) rectangle (11.4,3.6);
+
+\foreach \yv/\yy in {{0.00}/0.383, {0.10}/1.149, {0.20}/1.915, {0.30}/2.681, {0.40}/3.447} {
+  \draw[black!12, line width=0.4pt] (0,\yy) -- (11.4,\yy);
+  \draw[black!75, line width=0.5pt] (0,\yy) -- (-0.09,\yy);
+  \node[anchor=east, font=\scriptsize] at (-0.12,\yy) {$\yv$};
+}
+\draw[black!45, line width=0.5pt] (0,0.383) -- (11.4,0.383);
+
+\foreach \uv/\xx in {0.0/0.000, 0.1/1.629, 0.2/3.257, 0.3/4.886, 0.4/6.514, 0.5/8.143, 0.6/9.771, 0.7/11.400} {
+  \draw[black!10, line width=0.4pt] (\xx,0) -- (\xx,3.6);
+  \draw[black!75, line width=0.5pt] (\xx,0) -- (\xx,-0.09);
+  \node[anchor=north, font=\scriptsize] at (\xx,-0.10) {\uv};
+}
+\node[anchor=north, font=\scriptsize] at (5.70, -0.44) {Normalized sieve tangent parameter $u = \kappa/\eta$};
+\node[rotate=90, anchor=south, font=\scriptsize] at (-0.90, 1.80) {Saving $/ \eta^2$};
+
+\draw[lineGreen, line width=1.35pt] (0.000,0.383) -- (0.326,0.533) -- (0.651,0.677) -- (0.977,0.815) -- (1.303,0.947) -- (1.629,1.072) -- (1.954,1.192) -- (2.280,1.305) -- (2.606,1.412) -- (2.931,1.514) -- (3.257,1.609) -- (3.583,1.697) -- (3.909,1.780) -- (4.234,1.857) -- (4.560,1.927) -- (4.886,1.991) -- (5.211,2.050) -- (5.537,2.102) -- (5.863,2.148) -- (6.189,2.188) -- (6.514,2.221) -- (6.840,2.249) -- (7.166,2.270) -- (7.491,2.286) -- (7.817,2.295) -- (8.143,2.298) -- (8.469,2.295) -- (8.794,2.286) -- (9.120,2.270) -- (9.446,2.249) -- (9.771,2.221) -- (10.097,2.188) -- (10.423,2.148) -- (10.749,2.102) -- (11.074,2.050) -- (11.400,1.991);
+\draw[lineBlue, line width=1.25pt, dashed] (0.000,0.383) -- (0.326,0.530) -- (0.651,0.665) -- (0.977,0.787) -- (1.303,0.898) -- (1.629,0.996) -- (1.954,1.082) -- (2.280,1.155) -- (2.606,1.216) -- (2.931,1.265) -- (3.257,1.302) -- (3.583,1.327) -- (3.909,1.339) -- (4.234,1.339) -- (4.560,1.327) -- (4.886,1.302) -- (5.211,1.265) -- (5.537,1.216) -- (5.863,1.155) -- (6.189,1.082) -- (6.514,0.996) -- (6.840,0.898) -- (7.166,0.787) -- (7.491,0.665) -- (7.817,0.530) -- (8.143,0.383) -- (8.469,0.224) -- (8.794,0.052);
+\draw[lineAmber, line width=1.40pt] (0.000,0.191) -- (0.326,0.339) -- (0.651,0.473) -- (0.977,0.596) -- (1.303,0.706) -- (1.629,0.804) -- (1.954,0.890) -- (2.280,0.964) -- (2.606,1.025) -- (2.931,1.074) -- (3.257,1.111) -- (3.583,1.135) -- (3.909,1.147) -- (4.234,1.147) -- (4.560,1.135) -- (4.886,1.111) -- (5.211,1.074) -- (5.537,1.025) -- (5.863,0.964) -- (6.189,0.890) -- (6.514,0.804) -- (6.840,0.706) -- (7.166,0.596) -- (7.491,0.473) -- (7.817,0.339) -- (8.143,0.191) -- (8.469,0.032);
+
+\fill[lineAmber] (4.071, 1.149) circle (2.6pt);
+\draw[lineAmber, densely dotted, line width=0.7pt] (4.071, 0.383) -- (4.071, 1.149);
+\node[anchor=west, font=\tiny\bfseries, text=lineAmber!80!black, fill=white, inner sep=1pt] at (4.20, 0.72) {$\kappa = \eta/4$: $c = 10^{-41}$};
+
+\fill[lineGreen] (8.143, 2.298) circle (2.6pt);
+\draw[lineGreen, densely dotted, line width=0.7pt] (8.143, 0.383) -- (8.143, 2.298);
+\node[anchor=south, font=\tiny\bfseries, text=lineGreen!85!black, fill=white, inner sep=1.2pt] at (8.143, 2.48) {$\kappa = \eta/2$: $0.25\eta^2$ (net $2\cdot 10^{-41}$)};
+
+\node[draw=black!45, line width=0.45pt, fill=white, fill opacity=0.96, text opacity=1, rounded corners=2pt, inner sep=3.2pt, anchor=north west, font=\tiny] at (0.20, 3.48) {\begin{tabular}{@{}l@{\;}l@{}}
+    {\color{lineGreen}\rule[0.45ex]{1.4em}{1.35pt}} & Discrete series $u - u^2$ (\S\ref{subsec:holo-sieve}) \\[1pt]
+    {\color{lineBlue}\rule[0.45ex]{0.5em}{1.25pt}\hspace{0.16em}\rule[0.45ex]{0.5em}{1.25pt}\hspace{0.16em}\rule[0.45ex]{0.16em}{1.25pt}} & Maass raw $u - 2u^2$ (eq.~\eqref{eq:kappa-quad}) \\[1pt]
+    {\color{lineAmber}\rule[0.45ex]{1.4em}{1.40pt}} & Maass net $u - 2u^2 - \frac{1}{40}$ (eq.~\eqref{eq:eta-balance})
+  \end{tabular}};
+\end{tikzpicture}
+\caption{Exact normalized shifted-convolution saving exponents in units of $\eta^2 = 10^{-40}$ versus $u = \kappa/\eta$: the Maass net curve $u - 2u^2 - \frac{1}{40}$ peaks at $0.10\,\eta^2 = 10^{-41}$ at $u = \frac{1}{4}$, while the discrete-series raw curve $u - u^2$ peaks at $0.25\,\eta^2$ (net $2 \cdot 10^{-41}$ after $o(\mathcal{J}_N)$) at $u = \frac{1}{2}$.}
+\label{fig:exponents}
+\end{figure}
+
+Table~\ref{tab:laguerre} tabulates the exact moments of the generalized Laguerre probability measures $d\nu_j(x)$ of~\eqref{eq:lag-measure} at minimal level-one discrete-series weight $2\ell = 12$ ($\alpha = 2\ell - 1 = 11$), computed directly from~\eqref{eq:lag-moments} and~\eqref{eq:lag-rec}: $\mathbb{E}[x^{-1}] = 1/\alpha$, $\mathbb{E}[x] = 2j + \alpha + 1$, and $\operatorname{Var}(x) = (j+1)(j+\alpha+1) + j(j+\alpha)$.
+
+\begin{table}[htb!]
+\centering
+\caption{Exact moments of the generalized Laguerre probability distributions $d\nu_j(x)$~\eqref{eq:lag-measure} for $\ell = 6$ ($\alpha = 11$) across weights $k = \ell + j$ ($0 \le j \le 6$).}
+\label{tab:laguerre}
+\scriptsize
+\setlength{\tabcolsep}{6.0pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Raising index $j = k - \ell$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ \\
+\midrule
+Weight index $k = \ell + j$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ \\
+Inverse moment $\int_0^\infty x^{-1}\,d\nu_j(x)$ & $1/11$ & $1/11$ & $1/11$ & $1/11$ & $1/11$ & $1/11$ & $1/11$ \\
+Mean $\mathbb{E}[x] = 2j + \alpha + 1$ & $12$ & $14$ & $16$ & $18$ & $20$ & $22$ & $24$ \\
+Variance $\operatorname{Var}(x)$ & $12$ & $38$ & $68$ & $102$ & $140$ & $182$ & $228$ \\
+Second moment $\mathbb{E}[x^2]$ & $156$ & $234$ & $324$ & $426$ & $540$ & $666$ & $804$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\section{Proofs of the Spectral Tail and Kirillov--Whittaker Strip Estimates}\label{app:kirillov}
+
+\begin{proof}[Proof of Proposition~\ref{prop:spectral}]
+Since $F_d \in C_c^\infty(X)$ has weight $2d$ and support in $K_0 K$, its conjugate $\overline{F_d}$ has weight $-2d$ and lies in $C_c^\infty(X) \subset L^2(X, m)$. By the level-one weighted spectral resolution~\cite[\S\S 3.2--3.3, eqs.~(13)--(14)]{BHM24} paired with smooth Fourier inversion and identification of continuous spectral coefficients on compactly supported tests~\cite[Theorem~1.3 and Lemma~3.24]{Wu17} (compare~\cite[Propositions~4.1--4.3]{DFI02} for primitive level $D \ge 3$), we apply Parseval's identity in $L^2(X, m)$. Using $\langle \cdot, \cdot \rangle_{dm} = \frac{3}{\pi}\langle \cdot, \cdot \rangle_{d\mu}$ and $\cE_{-2d} = \sqrt{\pi/3}\,E_{-2d}^{\mathrm{cl}}$ preserves the continuous Plancherel measure $\frac{dr}{4\pi}$, and we obtain
+\begin{equation}\label{eq:parseval-spec}
+\begin{aligned}
+\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d,0}\, m(F) &= \sum_{\sigma \text{ Maass}} \langle F_d, \overline{\sigma} \rangle I_k(\sigma) + \sum_{\sigma \text{ hol/anti}} \langle F_d, \overline{\sigma} \rangle I_k(\sigma) \\
+&\quad + \frac{1}{4\pi}\int_{-\infty}^\infty \langle F_d, \overline{\cE_{-2d}(\tfrac{1}{2}+ir)} \rangle I_k(r)\,dr.
+\end{aligned}
+\end{equation}
+Here the first sum runs over an orthonormal basis of level-one Hecke--Maass cusp forms of weight $-2d$, which automatically have definite parity by strong multiplicity one. The second sum runs over level-one holomorphic ($-d \ge \ell \ge 6$) or antiholomorphic ($d \ge \ell \ge 6$) discrete-series unit vectors of weight $-2d$. We write $I_k(r) := I_k(\cE_{-2d}(\cdot, \frac{1}{2}+ir))$; truncating at cusp height $Y_0 \to \infty$ identifies $I_k(r)$ with the continuous spectral transform of $\overline{\psi_k}\psi_{k+d}$, since $\overline{\psi_k}\psi_{k+d}$ decays super-polynomially while $\cE_{-2d}$ has polynomial growth. At $d = 0$, the constant function $1$ contributes $\langle F_0, 1 \rangle \langle \psi_k \overline{\psi_k}, 1 \rangle = m(F)$, whereas $\langle F_d, 1 \rangle = 0$ for $d \neq 0$.
+
+On any test eigenfunction $\sigma$ of weight $-2d$ and Casimir eigenvalue $\mu \in \bR$, the symmetric eighth-order operator $(1 + \Omega^2)^2$ acts by $(1 + \mu^2)^2 \ge \frac{1}{4}(1 + |\mu|)^4$ (this holds also for $\mu \le -30$). Integrating by parts, we have
+\begin{equation}\label{eq:ibp-casimir}
+(1 + |\mu|)^4 |\langle F_d, \overline{\sigma} \rangle| \le 4 \big|\langle (1 + \Omega^2)^2 F_d, \overline{\sigma} \rangle\big|.
+\end{equation}
+The weight-$0$ spectrum transfers directly to every even weight $2m$ (see~\cite[\S\S 3.1--3.3]{BHM24}; compare~\cite[(4.51)--(4.52)]{DFI02} for primitive level $D \ge 3$). Indeed, on weight-$2m$ cusp eigenfunctions with Casimir eigenvalue $\mu$, integration by parts yields $R^* = -D$, so by~\eqref{eq:casimir-factor} we have $\|R f\|_2^2 = (\mu + m(m+1))\|f\|_2^2$ and $\|D f\|_2^2 = (\mu + m(m-1))\|f\|_2^2$. For $\mu \ge \frac{1}{4}$, both $-DR$ and $-RD$ are positive scalars, so $R$ and $D$ induce bijective isometries (up to scalars) across all even weights. At $\mu = \ell(1-\ell)$ ($\ell \ge 6$), the raising multiplier is $(m+\ell)(m-\ell+1)$ with lowering vanishing at $m = \ell$, and conjugation passes to negative weights. We apply Cauchy--Schwarz, Parseval's identity for $(1 + \Omega^2)^2 F_d$, the weight-$0$ Weyl bound $\#\{\sigma \text{ Maass} : \mu \le T\} \ll T$ (\cite[\S 5.2, p.~18]{Tho26}, \cite[\S 10]{BHM24}) transferred to weight $-2d$, and $\dim S_{2\ell}(\Gamma) \ll \ell$ to obtain
+\begin{equation}\label{eq:spectral-tail}
+\begin{aligned}
+\sum_{\sigma \text{ disc.}} (1 + |\mu|)^2 |\langle F_d, \overline{\sigma} \rangle| &+ \frac{1}{4\pi}\int_{-\infty}^\infty (1 + \tfrac{1}{4} + r^2)^2 |\langle F_d, \overline{\cE_{-2d}(\tfrac{1}{2}+ir)} \rangle|\,dr \\
+&\ll \|(1 + \Omega^2)^2 F_d\|_{L^2(X,m)} \ll_{K_0} \|F_d\|_{C^8(K_0 K)}.
+\end{aligned}
+\end{equation}
+Integrating twice by parts in $\theta$, we find $\|F_d\|_{C^8(K_0 K)} \ll_{K_0} (1 + |d|)^{-2} \|F\|_{C^{10}(K_0)}$. We combine~\eqref{eq:parseval-spec}, \eqref{eq:triple-bound}, and~\eqref{eq:spectral-tail} to prove~\eqref{eq:spec-matrix}. Since $T_d := P_\pi(M_{F_d} - \delta_{d,0} m(F)) P_\pi$ is a weighted shift with $\|T_d\|_{\op} = \sup_{k \in \bZ} |\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d,0} m(F)|$, we sum over $d \in \bZ$ and use $\delta_0 - \eta > \eta$ to establish~\eqref{eq:spec-op}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:large-k}]
+Lemma~\ref{lem:triple} and the lower bound $L^{-1} \ll \log t$ (\cite{GHL94,HL94}, \cite[Lemma~2.3]{Tho26}) give the uniform bound
+\begin{equation}\label{eq:Ik-M}
+|I_k(\sigma)| \ll M := U^2 \log t \qquad (\forall\,k \in \bZ).
+\end{equation}
+Set $N := \lceil C_0 t U^4 \rceil$ for a sufficiently large absolute constant $C_0 \ge 100$. On $1 \le |k| < N$, \eqref{eq:Ik-M} already implies $|I_k| \ll M \le M (N/|k|)^{1/8} \ll U^{5/2}(\log t)(t/|k|)^{1/8} \le U^5(\log t)(t/|k|)^{1/8}$. By Lemma~\ref{lem:casimir-rec}, the reflected sequence $\tilde{I}_{k'} = I_{-k'-d}$ obeys both~\eqref{eq:casimir-rec} and~\eqref{eq:Ik-M}. When $k \le -N$ (so $|k| > 2|d|$ since $N \ge 100 U^4$), we have $k' = -k - d \ge \frac{1}{2}|k|$: if $k' \ge N$ then the $k' \ge N$ bound for $\tilde{I}$ implies~\eqref{eq:large-k} via $(t/k')^{1/8} \le 2^{1/8}(t/|k|)^{1/8}$, while if $\frac{1}{2}|k| \le k' < N$ then~\eqref{eq:Ik-M} yields $|I_k| = |\tilde{I}_{k'}| \ll M(2N/|k|)^{1/8} \ll U^5(\log t)(t/|k|)^{1/8}$. Thus it suffices to treat $k \ge N$.
+
+Write~\eqref{eq:casimir-rec} in second-difference form:
+\begin{equation}\label{eq:second-diff}
+b_k(I_{k+1} - I_k) - b_{k-1}(I_k - I_{k-1}) = -(e_k + \mu) I_k,
+\end{equation}
+where $e_k := b_k + b_{k-1} - 2k(k+d) - 2\lambda$. With $u := k + \frac{1}{2}$, the identity
+\begin{equation}\label{eq:bk-id}
+b_k^2 = (u^2 + t^2)((u+d)^2 + t^2) = \big(u(u+d) + t^2\big)^2 + d^2 t^2
+\end{equation}
+shows for all $k \ge N$ (where $u(u+d) + t^2 \ge \frac{1}{2}k^2$) that
+\begin{equation}\label{eq:ek-bound}
+0 \le b_k - \big(u(u+d) + t^2\big) \le \frac{d^2 t^2}{k^2}, \qquad 0 \le e_k \le \frac{2 d^2 t^2}{k^2} \le \frac{2 t^2 U^2}{k^2},
+\end{equation}
+so $|\mu + e_k| \ll U$. We also have $b_k = k^2 + O(U k + t^2)$, $b_k - b_{k-1} = 2k + d + O(t^2 U^2/k^2)$, and $b_k + b_{k-1} = 2k^2 + O(Uk + t^2)$.
+
+\emph{Case~1: Continuous and Maass spectrum ($\mu \ge \frac{1}{4}$).}
+Define $W_k := \frac{b_{k-1}}{k}(I_k - I_{k-1})$ and $V_k := (I_k, W_k)^T \in \bC^2$. Then~\eqref{eq:second-diff} becomes
+\begin{equation}\label{eq:VW-step}
+W_{k+1} = \frac{k W_k - (\mu + e_k) I_k}{k+1}, \qquad I_{k+1} = I_k + \frac{k W_k - (\mu + e_k) I_k}{b_k}.
+\end{equation}
+To control $|W_N|$ without losing a factor of $N$, sum $(j+1)W_{j+1} - j W_j = -(\mu + e_j)I_j$ over $N \le j \le r$ ($N \le r < 2N$). Using $|\mu + e_j| \ll U$ and $|I_j| \ll M$,
+\begin{equation}\label{eq:Wm-tel}
+(r+1)W_{r+1} = N W_N + O(N U M) \qquad (N \le r < 2N).
+\end{equation}
+Substituting $r W_r - (\mu + e_r)I_r = N W_N + O(N U M)$ into the second relation of~\eqref{eq:VW-step} and telescoping over $N \le r < 2N$ gives
+\begin{equation}\label{eq:I2N-tel}
+I_{2N} - I_N = (N W_N) \sum_{r=N}^{2N-1} \frac{1}{b_r} + O(U M),
+\end{equation}
+because $b_r \asymp N^2$ implies $\sum_{r=N}^{2N-1} b_r^{-1} \asymp N^{-1}$. Since $|I_{2N} - I_N| \ll M \ll U M$, dividing by $N \sum_{r=N}^{2N-1} b_r^{-1} \asymp 1$ gives $|W_N| \ll U M$.
+
+In matrix form, $b_k / k^2 = 1 + O(U/k + t^2/k^2)$ and $|\mu + e_k| \ll U$ turn~\eqref{eq:VW-step} into
+\begin{equation}\label{eq:V-matrix}
+V_{k+1} = \Big(I + \frac{A_0}{k} + E_k\Big) V_k, \qquad A_0 := \begin{pmatrix} 0 & 1 \\ -\mu & -1 \end{pmatrix}, \qquad \|E_k\|_2 \ll \frac{U^2}{k^2} + \frac{t^2 U^2}{k^3}
+\end{equation}
+for all $k \ge N$. Since $(A_0 + \frac{1}{2}I)^2 = -(\mu - \frac{1}{4})I$ with $\mu \ge \frac{1}{4}$, direct exponentiation (using $|\sin(sv)/v| \le s$, with value $s$ at the double root $\mu = \frac{1}{4}$) yields $\|e^{s A_0}\|_2 \ll U (1+s) e^{-s/2}$ for $s \ge 0$. Introduce the adapted Lyapunov norm
+\begin{equation}\label{eq:lyap-norm}
+\|V\|_* := \sup_{s \ge 0} e^{s/4} \|e^{s A_0} V\|_2,
+\end{equation}
+which obeys $\|V\|_2 \le \|V\|_* \ll U \|V\|_2$ and $\|e^{A_0/k} V\|_* \le e^{-1/(4k)} \|V\|_*$. Since $\|A_0\|_2 \ll U$, the step error $R_k := I + A_0/k - e^{A_0/k} + E_k$ satisfies $\|R_k\|_* \ll U \|R_k\|_2 \ll U^3/k^2 + t^2 U^3/k^3$. Taking the absolute constant $C_0$ large enough forces
+\begin{equation}\label{eq:Rk-small}
+\|R_k\|_* \le \frac{1}{16 k} \qquad (k \ge N = \lceil C_0 t U^4 \rceil).
+\end{equation}
+Since $e^{-1/(4k)} \le 1 - \frac{3}{16k}$, we obtain $\|V_{k+1}\|_* \le (1 - \frac{1}{8k})\|V_k\|_*$ for every $k \ge N$. Using $\|V_N\|_* \ll U(|I_N| + |W_N|) \ll U^2 M$ and telescoping yields
+\begin{equation}\label{eq:lyap-final}
+|I_k| \le \|V_k\|_* \ll U^2 M \Big(\frac{N}{k}\Big)^{1/8} \ll U^{9/2} (\log t) \Big(\frac{t}{k}\Big)^{1/8} \le U^5 (\log t) \Big(\frac{t}{k}\Big)^{1/8} \qquad (k \ge N).
+\end{equation}
+
+\emph{Case~2: Discrete series ($\mu = \ell(1-\ell) \le -30$).}
+Now $|\mu| - e_k \ge 29$ for all $k \ge N$, so~\eqref{eq:second-diff} implies the discrete subharmonic inequality
+\begin{equation}\label{eq:subharm}
+b_k(|I_{k+1}| - |I_k|) + b_{k-1}(|I_{k-1}| - |I_k|) \ge (|\mu| - e_k)|I_k|.
+\end{equation}
+For $f_k = k^\alpha$ with $\alpha \in \{-\frac{1}{4}, +\frac{1}{4}\}$, Taylor expansion yields
+\begin{equation}\label{eq:barrier}
+\frac{b_k(f_{k+1} - f_k) + b_{k-1}(f_{k-1} - f_k)}{f_k} = \alpha(\alpha + 1) + O\!\left(\frac{U}{k} + \frac{t^2 U^2}{k^2}\right) < 29 \le |\mu| - e_k \qquad (k \ge N).
+\end{equation}
+Comparing $|I_k|$ against the strict discrete supersolution $M_k := |I_N|(k/N)^{-1/4} + \varepsilon k^{1/4}$ (using $|I_k| \ll M$ as $k \to \infty$) and letting $\varepsilon \downarrow 0$, we find $|I_k| \le |I_N|(k/N)^{-1/4} \ll M(N/k)^{1/4}$, which is $\ll U^3 (\log t)(t/k)^{1/4} \ll U^5 (\log t)(t/k)^{1/8}$.
+\end{proof}
+
+\begin{proof}[Step~1 of Proposition~\ref{prop:lift} (explicit marginal splitting)]
+Put $q(x,y,\theta) := y^{-2} f(n(x)a(y)k(\theta))$ on $\bR \times \bR_{>0} \times (\bR/\pi\bZ)$; then $q$ is smooth, supported in $K_1$, and has $\iiint q\,d\theta\,dy\,dx = 0$. Fix smooth unit-integral bumps $\eta_1 \in C_c^\infty(\bR)$ and $\eta_2 \in C_c^\infty(\bR_{>0})$, and set
+\begin{equation}\label{eq:marg-1}
+m_1(y,\theta) := \int_{-\infty}^\infty q(u,y,\theta)\,du, \qquad A_1(x,y,\theta) := \int_{-\infty}^x \big(q(u,y,\theta) - \eta_1(u)\,m_1(y,\theta)\big)\,du,
+\end{equation}
+\begin{equation}\label{eq:marg-2}
+m_2(\theta) := \int_0^\infty m_1(v,\theta)\,dv, \qquad A_2(x,y,\theta) := \eta_1(x) \int_0^y \big(m_1(v,\theta) - \eta_2(v)\,m_2(\theta)\big)\,dv.
+\end{equation}
+Since $\int_0^\pi m_2(\theta)\,d\theta = 0$, $M_2(\theta) := \int_0^\theta m_2(\vartheta)\,d\vartheta$ is smooth and $\pi$-periodic; setting $A_3(x,y,\theta) := \eta_1(x)\eta_2(y)M_2(\theta)$ on a fixed compact box $K_2 \subset G$ yields
+\begin{equation}\label{eq:coord-div}
+\partial_x A_1 + \partial_y A_2 + \partial_\theta A_3 = (q - \eta_1 m_1) + \eta_1(m_1 - \eta_2 m_2) + \eta_1\eta_2 m_2 = q = y^{-2} f.
+\end{equation}
+For $W := y^2 (A_1 \partial_x + A_2 \partial_y + A_3 \partial_\theta)$, integration by parts with~\eqref{eq:haar} gives $f = \divop_{dg}(W)$ with $\|A_j\|_{C^r(K_2)} \ll_{K_0, r} \|F\|_{C^r(K_0)}$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:large-k}]
+We substitute~\eqref{eq:large-k} into~\eqref{eq:parseval-spec}, noting that $(t/|k|)^{1/8} \le t^{-1/8}$ whenever $|k| > t^2$. We split $U^5 = U^{-2} \cdot U^7$ and apply Cauchy--Schwarz with $\sum_{\sigma} U^{-4} + \frac{1}{4\pi}\int_{\bR} U^{-4}\,dr \ll 1$, which follows from the weight-$0$ Weyl bound of~\cite[\S 5.2, p.~18]{Tho26} and~\cite[\S 10]{BHM24} transferred to weight $-2d$ as in Proposition~\ref{prop:spectral}, together with $\dim S_{2\ell}(\Gamma) \ll \ell$. Using $U^7 \ll (1 + |d|)^7 + (1 + \mu^2)^4$ and Parseval's identity, we bound the spectral sum of $U^5 |\langle F_d, \overline{\sigma} \rangle|$ by a constant times
+\begin{equation}\label{eq:large-k-parseval}
+(1 + |d|)^7 \|F_d\|_{L^2(X, m)} + \|(1 + \Omega^2)^4 F_d\|_{L^2(X, m)} \ll_{K_0} (1 + |d|)^7 \|F_d\|_{L^2(X, m)} + \|F_d\|_{C^{16}(K_0 K)}.
+\end{equation}
+Integrating $9$ times by parts in $\theta$ on the first term and twice on the second, we obtain $(1 + |d|)^{-2} \|F\|_{C^{18}(K_0)} \le (1 + |d|)^{-2} \|F\|_{C^{30}(K_0)}$, which proves~\eqref{eq:large-k-cor}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:kirillov}]
+For~(1), we have $g_k \in L^2(\bR)$ and $g_k'(x) = O_{k,t}((1+|x|)^{-2}) \in L^1(\bR)$. Fix $\chi \in C_c^\infty(\bR)$ with $\chi \equiv 1$ on $[-1, 1]$ and $\supp(\chi) \subseteq [-2, 2]$, and set $\chi_R(x) := \chi(x/R)$. After one integration by parts, we see that $\widehat{g_k}(v) = \lim_{R\to\infty} \int_{-\infty}^\infty \chi_R(x) g_k(x) e(-vx)\,dx$ converges locally uniformly on $\bR^\times$. We write $g_k(x) = (x - i)^{k-s}(x + i)^{-k-s}$. Since $v\partial_v(|v|^{1-s}) = (1-s)|v|^{1-s}$ on $\bR^\times$ and $(-2\pi i v x - 2\pi v) e(-vx) = (x - i)\frac{d}{dx}(e(-vx))$, we integrate by parts on the truncated integral to obtain
+\begin{equation}\label{eq:trunc-ibp}
+\int_{-\infty}^\infty \chi_R(x)(x - i)\,g_k(x)\,\frac{d}{dx}\big(e(-vx)\big)\,dx = -\int_{-\infty}^\infty \chi_R(x)\,\frac{d}{dx}\big((x - i)\,g_k(x)\big)\,e(-vx)\,dx - E_R(v),
+\end{equation}
+where $E_R(v) := \int_{-\infty}^\infty \chi_R'(x)(x-i)g_k(x)\,e(-vx)\,dx$. We integrate $E_R(v)$ by parts once more using $e(-vx) = (-2\pi i v)^{-1}\frac{d}{dx}(e(-vx))$ and obtain $|E_R(v)| \ll_{k, t} (|v| R)^{-1} \to 0$ locally uniformly on $\bR^\times$. Letting $R \to \infty$ (which also establishes locally uniform convergence of $\widehat{g_k}'$, and by iteration smoothness and rapid decay as $|v| \to \infty$ for fixed $k, t$), we substitute
+\begin{equation}\label{eq:gk-deriv}
+\frac{d}{dx}\big((x - i)\,g_k(x)\big) = (k + 1 - s)\,g_k(x) - (k + s)\,g_{k+1}(x)
+\end{equation}
+into~\eqref{eq:trunc-ibp} to obtain $(v\partial_v - 2\pi v + k) J_k(v) = [(1 - s + k) - (k + 1 - s)] J_k(v) + (s + k) J_{k+1}(v) = (s + k) J_{k+1}(v)$. The lowering identity in~\eqref{eq:Jk-shift} follows in the same way from $(2\pi v - 2\pi i v x) e(-vx) = (x + i)\frac{d}{dx}(e(-vx))$ and $\frac{d}{dx}((x+i)g_k(x)) = (k - s)g_{k-1}(x) + (1 - s - k)g_k(x)$.
+
+For~(2), we compare our $L^2(X, m)$-unit lift $\psi_0$ with the $L^2(Y, d\mu)$-unit form $\phi^{\mathrm{Tho}}$ of~\cite[eq.~(2.2)]{Tho26}, where $\mu(Y) = \pi/3$. Then $\psi_0 = \sqrt{\pi/3}\,\phi^{\mathrm{Tho}}$, so~\eqref{eq:psik-fourier} holds at $k = 0$ with
+\[
+U_0(v) = 2\rho\sqrt{\pi/3}\,\sgn(v)^{\varpi_\phi}\,|v|^{1/2} K_{it}(2\pi |v|), \qquad |\rho|^2 = \frac{\cosh(\pi t)}{2 L(1, \ad\,\phi)}
+\]
+by~\cite[\S 4.2]{Tho26}. By Basset's Fourier integral for $(1+x^2)^{-s}$, evaluated for $\Re s > \frac{1}{2}$ via the Gaussian representation and analytically continued to $\Re s = \frac{1}{2}$ away from $v = 0$ via the same integration by parts, we have $\widehat{g_0}(v) = \frac{2\sqrt{\pi}}{\Gamma(\frac{1}{2}+it)}(\pi |v|)^{it} K_{it}(2\pi |v|)$. Hence $U_0(v) = C_\phi\,\sgn(v)^{\varpi_\phi}\,J_0(v)$, where
+\begin{equation}\label{eq:Cphi-sq}
+|C_\phi|^2 = \frac{4|\rho|^2 (\pi/3)}{4\pi / |\Gamma(\frac{1}{2}+it)|^2} = \frac{\pi}{6 L(1, \ad\,\phi)}
+\end{equation}
+because $|\Gamma(\frac{1}{2}+it)|^2 = \pi/\cosh(\pi t)$. By~\eqref{eq:RD-def}, $R$ acts on $e^{2ik\theta} e(nx) U_k(ny)$ by $v\partial_v - 2\pi v + k$ ($v = ny$) and $D$ acts by $v\partial_v + 2\pi v - k$. Differentiating~\eqref{eq:psik-fourier} termwise (justified by rapid decay of $J_k(v)$) and applying~\eqref{eq:Jk-shift} with $c_k(s-k) = \frac{s+k-1}{a_{k-1}}(s-k)c_{k-1} = -a_{k-1}c_{k-1}$, we establish~(2) by induction on $k \ge 0$ and $k \le 0$.
+
+For~(3), since $|c_k| = 1$, $\big||v|^{1-s}\big|^2/|v| = 1$, and $|g_k(x)| = (1+x^2)^{-1/2}$ is independent of $k$, we apply Plancherel's theorem and~\eqref{eq:Cphi-sq} to obtain
+\begin{equation}\label{eq:planch-proof}
+\int_{\bR^\times} |U_k(v)|^2\,\frac{dv}{|v|} = |C_\phi|^2 \int_{-\infty}^\infty |\widehat{g_k}(v)|^2\,dv = |C_\phi|^2 \int_{-\infty}^\infty \frac{dx}{1+x^2} = \frac{\pi^2}{6 L(1, \ad\,\phi)}. \qedhere
+\end{equation}
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:kirillov-tails}]
+By Lemma~\ref{lem:kirillov}, we have $\int_E |U_k(v)|^2\,\frac{dv}{|v|} = \frac{\pi}{6 L(1,\ad\,\phi)} \int_E |\widehat{g_k}(v)|^2\,dv$ for every measurable set $E \subseteq \bR^\times$.
+
+For~(1), differentiating $g_k'(x) = \frac{-2sx + 2ik}{1+x^2} g_k(x)$ inductively yields $|g_k^{(j)}(x)| \ll_j (1 + T)^j (1 + x^2)^{-1/2}$, so $\|g_k^{(j)}\|_{L^2(\bR)} \ll_j (1 + T)^j$. By Plancherel's theorem, we obtain
+\begin{equation}\label{eq:high-freq-pf}
+\int_{|v| \ge V} |\widehat{g_k}(v)|^2\,dv \le (2\pi V)^{-2j}\,\|g_k^{(j)}\|_{L^2(\bR)}^2 \ll_j \left(\frac{1 + T}{V}\right)^{2j},
+\end{equation}
+which proves~\eqref{eq:high-freq}.
+
+For~(2), it suffices to bound $\int_{|v| \le V_*} |\widehat{g_k}(v)|^2\,dv$. We set $M := (T / V_*)^{1/6}$. If $M < 10$, then~\eqref{eq:low-freq} follows immediately from~\eqref{eq:plancherel-Uk}. Assume $M \ge 10$, and write $g_k(x) e(-vx) = (-1)^k (1 + x^2)^{-1/2} e^{i\Phi_v(x)}$, where
+\begin{equation}\label{eq:phase}
+\begin{aligned}
+\Phi_v(x) &:= 2k\arctan x - t\log(1 + x^2) - 2\pi v x, \\
+\Phi_v'(x) &= \frac{2(k - tx)}{1 + x^2} - 2\pi v,
+\qquad
+\Phi_v''(x) = \frac{2(t x^2 - 2kx - t)}{(1 + x^2)^2}.
+\end{aligned}
+\end{equation}
+We partition $\bR$ into $I_{\mathrm{tail}} := \{|x| > M\}$, $I_{\mathrm{stat}} := \{|x| \le M : |k - tx| < T / M^2\}$, and $I_{\mathrm{osc}} := [-M, M] \setminus I_{\mathrm{stat}}$, and we split $g_k = g_{\mathrm{tail}} + g_{\mathrm{stat}} + g_{\mathrm{osc}}$:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item On $I_{\mathrm{tail}}$, Plancherel's theorem yields $\int_{|v| \le V_*} |\widehat{g_{\mathrm{tail}}}(v)|^2\,dv \le \int_{|x| > M} \frac{dx}{1+x^2} \le \frac{2}{M}$.
+\item On $I_{\mathrm{stat}}$, if $t \le \frac{T}{2M}$ then $|k| = T - t \ge T(1 - \frac{1}{2M})$ while $|tx| \le \frac{T}{2}$ on $[-M, M]$, so $|k - tx| \ge \frac{T}{4} > \frac{T}{M^2}$ and $I_{\mathrm{stat}} = \emptyset$. If $t > \frac{T}{2M}$, then $|I_{\mathrm{stat}}| \le \frac{2T/M^2}{t} < \frac{4}{M}$. Thus $\|g_{\mathrm{stat}}\|_{L^2}^2 \le \frac{4}{M}$ uniformly in $k, t$.
+\item On $I_{\mathrm{osc}}$ with $|v| \le V_*$, we have $|\frac{2(k-tx)}{1+x^2}| \ge \frac{T}{M^4}$ while $2\pi |v| \le \frac{2\pi T}{M^6} \le \frac{T}{2M^4}$ because $M \ge 10$, so $|\Phi_v'(x)| \ge \frac{T}{2M^4} =: \lambda_0$. Since $I_{\mathrm{osc}}$ has at most two components and the quadratic numerator of $\Phi_v''(x)$ has at most two real roots, $I_{\mathrm{osc}}$ splits into at most $5$ compact subintervals $J = [a_J, b_J]$ on which $\Phi_v'$ is monotonic. With $w(x) = (1+x^2)^{-1/2}$ ($\int_{\bR} |w'| = 2$), we integrate by parts on each $J$ to get
+\begin{equation}\label{eq:stat-ibp}
+\left|\int_{a_J}^{b_J} w(x)\,e^{i\Phi_v(x)}\,dx\right| \le \frac{2}{\lambda_0} + \frac{2}{\lambda_0} + \left|\frac{1}{\Phi_v'(b_J)} - \frac{1}{\Phi_v'(a_J)}\right| \le \frac{6}{\lambda_0}.
+\end{equation}
+Summing over at most $5$ subintervals, we find $|\widehat{g_{\mathrm{osc}}}(v)| \le \frac{30}{\lambda_0} = \frac{60 M^4}{T}$, and hence
+\begin{equation}\label{eq:osc-L2}
+\int_{|v| \le V_*} |\widehat{g_{\mathrm{osc}}}(v)|^2\,dv \le 2 V_* \left(\frac{60 M^4}{T}\right)^2 = \frac{7200}{V_* M^4} \le \frac{7200}{M}.
+\end{equation}
+\end{itemize}
+We combine the three pieces via $|a+b+c|^2 \le 3(|a|^2+|b|^2+|c|^2)$ to obtain~\eqref{eq:low-freq}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:unfolded-sum}]
+By~\eqref{eq:unfold} and $K$-mode orthogonality, we have
+\begin{equation}\label{eq:unfold-strip}
+\langle (P\beta)\,\psi_k, \psi_{k+d} \rangle = \frac{3}{\pi} \int_{aY}^{bY} \int_0^1 \beta^{(d)}(x,y)\,\psi_k(n(x)a(y))\,\overline{\psi_{k+d}(n(x)a(y))}\,\frac{dx\,dy}{y^2}.
+\end{equation}
+We expand $\beta^{(d)}(x,y) = \sum_{h \neq 0} \beta_h^{(d)}(y) e(hx)$. For $|h| > (\log t)^2$, we apply Cauchy--Schwarz in~\eqref{eq:unfold-strip} together with the strip-covering bound $\#\{\gamma \in \Gamma_\infty \backslash \Gamma : \operatorname{Im}(\gamma z) \ge aY\} \ll 1 + (aY)^{-1}$ (\cite[\S 2.2]{Tho26}) and $\|\psi_m\|_{L^2(X,m)} = 1$; this produces the second sum in~\eqref{eq:unfolded-sum}.
+
+For each $0 < |h| \le (\log t)^2$, we substitute~\eqref{eq:psik-fourier} into~\eqref{eq:unfold-strip}, use that level-one Hecke--Maass eigenvalues $\lambda_\phi(|m|)$ are real, and integrate over $x \in [0, 1]$ to obtain
+\begin{equation}\label{eq:shift-int}
+\frac{3}{\pi}\sum_{n \in \bZ\setminus\{0,-h\}} \frac{\lambda_\phi(|n|)\,\lambda_\phi(|n+h|)}{\sqrt{|n(n+h)|}} \int_{aY}^{bY} \beta_h^{(d)}(y)\,U_k(ny)\,\overline{U_{k+d}((n+h)y)}\,\frac{dy}{y^2},
+\end{equation}
+where $\frac{dy}{y^2} \le (aY)^{-1}\frac{dy}{y}$. Taking absolute values, we split $n \in \bZ\setminus\{0, -h\}$ into three ranges:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item \emph{Range~1 ($0 < |n| \le N_0 := 2t^{1/5}$, $n + h \neq 0$):} On $aY \le y \le bY$, we have $|ny| \le V := b N_0 Y \le 2b t^{1/5}(\log t)^{3/2} \le t \le T$ for large $t$, with $V_* = \max(1, V) \ll_b t^{1/5} \max(1, Y)$. By Cauchy--Schwarz in $\frac{dy}{y}$, Lemma~\ref{lem:kirillov-tails}(2) at $V$ on $U_k$, and~\eqref{eq:plancherel-Uk} on $U_{k+d}$, we obtain
+\[
+\int_{aY}^{bY} |U_k(ny)\,U_{k+d}((n+h)y)|\,\frac{dy}{y} \ll_b L^{-1} t^{-1/15} (\max(1, Y))^{1/12}.
+\]
+By $|\lambda_\phi(m)| \ll m^{1/8}$ (\cite[eq.~(4.10)]{Tho26}) and Cauchy--Schwarz, the coefficient sum over $0 < |n| \le N_0$ with $n+h \neq 0$ is $O(N_0^{1/4}) = O(t^{1/20})$. Since $L^{-1} \ll \log t$ (\cite{GHL94,HL94}), Range~1 contributes at most $O_{a,b}\bigl(Y^{-1}\|\beta_h^{(d)}\|_\infty t^{-1/60}(\log t)^{9/8}\bigr)$, and hence $O_{a,b}\bigl(Y^{-1}\|\beta_h^{(d)}\|_\infty (\log t)^{-3}\bigr)$.
+\item \emph{Range~2 (Dyadic blocks $N < |n| \le 2N$ with $t^{1/5} \le N \le t^3$):} Here $|h| \le (\log t)^2 < N/2$, so $\frac{1}{2}N < |n+h| < 3N$. We define the normalized band weights
+\begin{equation}\label{eq:band-weights}
+w_k(N; Y) := \frac{6 L}{\pi^2} \int_{aNY \le |v| \le 2bNY} |U_k(v)|^2\,\frac{dv}{|v|},
+\qquad
+\widetilde{w}_{k+d}(N; Y) := \frac{6 L}{\pi^2} \int_{\frac{a}{2}NY \le |v| \le 3bNY} |U_{k+d}(v)|^2\,\frac{dv}{|v|}.
+\end{equation}
+By Cauchy--Schwarz in $\frac{dy}{y}$, each block contributes $O_{a,b}(Y^{-1}\|\beta_h^{(d)}\|_\infty Z \sqrt{w_k(N; Y)\widetilde{w}_{k+d}(N; Y)})$, where we treat $n > 0$ with $h$ and $n < 0$ with $-h$. By Cauchy--Schwarz over dyadic $N = 2^{n_0}$, finite overlap, and~\eqref{eq:plancherel-Uk}, we have $\sum_{N = 2^{n_0}} \sqrt{w_k(N;Y)\widetilde{w}_{k+d}(N;Y)} \ll_{a,b} 1$ uniformly in $k, d, t, Y$, so Range~2 contributes $O_{a,b}(Y^{-1}\|\beta_h^{(d)}\|_\infty Z)$.
+\item \emph{Range~3 (Dyadic blocks $N < |n| \le 2N$ with $N > t^3$):} We use $|\lambda_\phi(m_1)| \ll m_1^{1/8}$, Cauchy--Schwarz in $\frac{dy}{y}$, \eqref{eq:high-freq} with $j = 4$ on $U_k$ (since $1 + t + |k| \ll t^2$), and~\eqref{eq:plancherel-Uk} on $U_{k+d}$ to bound Range~3 by
+\begin{equation}\label{eq:range3}
+O_{a,b}\!\left(\frac{\|\beta_h^{(d)}\|_\infty}{Y L} \sum_{\substack{N > t^3 \\ N = 2^{n_0}}} N^{1/4} \left(\frac{t^2}{NY}\right)^4\right) \ll_{a,b} \frac{\|\beta_h^{(d)}\|_\infty}{Y}\,\log t \cdot t^{-13/4} Y^{-4} \ll_{a,b} \frac{\|\beta_h^{(d)}\|_\infty}{Y}\,(\log t)^{-3}.
+\end{equation}
+\end{itemize}
+We sum Ranges~1--3 over $0 < |h| \le (\log t)^2$ to prove~\eqref{eq:unfolded-sum}.
+\end{proof}
+
+\section{Proofs of the Smooth-Pair Selberg Sieve, Cusp Escape, and Dyadic Anchor Normalization}\label{app:sieve}
+
+\begin{proof}[Proof of Lemma~\ref{lem:sieve}]
+When $(a, c) \mid h$, the congruences $a \mid n$ and $c \mid n + h$ specify a single residue class $n = n_0 + [a, c] m$ with $m$ in an interval $I$ of length $V := N / [a, c] \ge N^{3/4}$. We set $\cP := \{p \le z : p \nmid 2ach\}$ and $P(\cP) := \prod_{p \in \cP} p$. Each prime $p \in \cP$ removes two distinct residue classes modulo $p$ for $m$.
+
+For squarefree $d \mid P(\cP)$, we define $\rho(d) := 2^{\omega(d)}$, $g(d) := \rho(d)/d$, and $h_*(d) := \prod_{p \mid d} \frac{2}{p-2}$, so that $1/g(e) = \sum_{r \mid e} 1/h_*(r)$. We set $Q := V^{1/3} \ge N^{1/4}$, $S := \sum_{r \le Q,\, r \mid P(\cP)} h_*(r)$, and take the Selberg weights
+\begin{equation}\label{eq:selberg-weights}
+\lambda_d := \frac{\mu(d) h_*(d)}{g(d) S} \sum_{\substack{m \le Q/d \\ (m, d) = 1,\, m \mid P(\cP)}} h_*(m) \qquad (d \le Q,\; d \mid P(\cP)).
+\end{equation}
+Then $\lambda_1 = 1$. Since $h_*(d)/g(d) = \prod_{p \mid d}(1 + h_*(p)) = \sum_{e \mid d} h_*(e)$, every pair $(e, m)$ with $e \mid d$, $m \mid P(\cP)$, $m \le Q/d$, and $(m, d) = 1$ yields a distinct squarefree divisor $r = em \le Q$ of $P(\cP)$, because $e = \gcd(em, d)$ and $m = r/e$ are uniquely recovered. Therefore
+\[
+|\lambda_d| = \frac{1}{S} \sum_{\substack{m \le Q/d \\ (m, d)=1,\, m \mid P(\cP)}} \sum_{e \mid d} h_*(em) \le \frac{1}{S} \sum_{\substack{r \le Q \\ r \mid P(\cP)}} h_*(r) = 1.
+\]
+We write $d \mid \forb(m)$ when $m$ falls in one of the $\rho(d)$ forbidden classes modulo $d$. Expanding the square, we have
+\begin{equation}\label{eq:selberg-quad}
+C_z(a, c) \le \sum_{m \in I} \Big(\sum_{\substack{d \le Q \\ d \mid \forb(m)}} \lambda_d\Big)^2 = \sum_{\substack{d_1, d_2 \le Q \\ d_1, d_2 \mid P(\cP)}} \lambda_{d_1}\lambda_{d_2} \big(V g([d_1, d_2]) + O(\rho([d_1, d_2]))\big).
+\end{equation}
+Using $g([d_1, d_2]) = g(d_1)g(d_2)\sum_{r \mid (d_1, d_2)} 1/h_*(r)$ and M\"obius inversion, we compute
+\[
+u_r := \sum_{\substack{d \le Q,\, d \mid P(\cP) \\ r \mid d}} \lambda_d g(d) = \frac{\mu(r) h_*(r)}{S} \qquad (r \le Q,\; r \mid P(\cP)),
+\]
+so the main term equals $V/S$. Since $|\lambda_d| \le 1$ and $\rho([d_1, d_2]) \le \tau(d_1)\tau(d_2)$, we bound the error term by $O((\sum_{d \le Q} \tau(d))^2) = O(Q^2 \log^2 Q) = O(V^{2/3} \log^2 V)$. Let $W := \prod_{p \in \cP} (1 + h_*(p))$; since $\frac{h_*(p)}{1+h_*(p)} = \frac{2}{p}$, we have $W = \prod_{p \in \cP} (1 - 2/p)^{-1}$. By Rankin's trick,
+\begin{equation}\label{eq:rankin-W}
+W - S = \sum_{\substack{r > Q \\ r \mid P(\cP)}} h_*(r) \le \frac{W}{\log Q} \sum_{p \in \cP} \frac{2 \log p}{p} \ll W \frac{\log z}{\log Q} \ll \frac{W}{R_N} \le \frac{W}{2}
+\end{equation}
+for large $N$. Thus $S \ge W/2$, and because $W \ll \log^2 V$, the error $O(V^{2/3}\log^2 V)$ is $o(V/W)$, which proves~\eqref{eq:sieve-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:maass-shifted}]
+For sufficiently large $t$, every pair $(N, h)$ in~\eqref{eq:Z-def} satisfies $t^{1/5} \le N \le t^3$ and $1 \le |h| \le (\log t)^2 \le (\log N)^3$, so it lies inside~\cite[eq.~(3.1)]{Tho26}. Put $G(x) := x - \frac{4}{3} x^{3/4} + \frac{1}{3}$ and
+\[
+x_N := \frac{1}{\log\log N}\sum_{p \le z} \frac{|\lambda_\phi(p)|^2}{p} \ge 0.
+\]
+By~\cite[Proposition~3.4]{Tho26}, where Lemma~\ref{lem:sieve} supplies~\cite[Lemma~3.3]{Tho26} self-containedly, we bound each normalized shifted sum in~\eqref{eq:Z-def} by
+\[
+O_\varepsilon\!\left((\log N)^{-G(x_N) + \varepsilon} + (\log N)^{-2}\right).
+\]
+We apply the elementary tangent bound $3G(x) \ge 1 - (1+\kappa)^{-3} - 3\kappa x$ for $x \ge 0$ (equality holds at $x = (1+\kappa)^{-4}$) together with the bound of~\cite[eq.~(2.19)]{Tho26},
+\[
+\sum_{p \le z} \frac{|\lambda_\phi(p)|^2}{p} \le \log\log t + \log L(1, \ad\,\phi) + O(\log\log\log t).
+\]
+As on~\cite[pp.~16--17]{Tho26}, this converts $(\log N)^{-G(x_N)}$ into $L(1, \ad\,\phi)^\kappa (\log t)^{\kappa - \frac{1 - (1+\kappa)^{-3}}{3} + o(1)}$ uniformly for $\kappa \in (0, \frac{1}{3}]$, and we obtain~\eqref{eq:Z-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cusp-escape}]
+We apply Parseval's identity in $x \in [0, 1]$ to~\eqref{eq:psik-fourier}, use $\frac{1}{y} \le \frac{1}{2D}$ on $y \ge 2D$, and change variables to $v = ny$ to obtain
+\begin{equation}\label{eq:cusp-parseval}
+\frac{3}{\pi}\int_{y \ge 2D} \int_0^1 |\psi_k(n(x)a(y))|^2\,\frac{dx\,dy}{y^2} \le \frac{3}{2\pi D} \sum_{n \in \bZ\setminus\{0\}} \frac{|\lambda_\phi(|n|)|^2}{|n|} \int_{|v| \ge 2|n|D} |U_k(v)|^2\,\frac{dv}{|v|}.
+\end{equation}
+We split the sum at $N_1 := t^3$. For $1 \le |n| \le t^3$, we extend the $v$-integral to $\bR^\times$ and apply~\eqref{eq:plancherel-Uk} to get $\frac{\pi}{2 D L} \sum_{1 \le n \le t^3} \frac{|\lambda_\phi(n)|^2}{n}$. Using multiplicativity of $\lambda_\phi$, the prime-power Euler-product bound of~\cite[eqs.~(2.9) and~(3.3)]{Tho26} (via Kim--Sarnak), and~\cite[Lemma~2.3, eq.~(2.19)]{Tho26} at $Y = t^3$ with Mertens' theorem---where $\log(t^3) \ge (\log t)/6$ ensures that~\cite[eq.~(2.19)]{Tho26} holds with an $O(1)$ error, so no $(\log\log t)^C$ factor arises (unlike~\eqref{eq:HS-prime})---we have
+\begin{equation}\label{eq:L-cancel}
+\sum_{1 \le n \le t^3} \frac{|\lambda_\phi(n)|^2}{n} \le \prod_{p \le t^3} \left(1 + \sum_{j \ge 1} \frac{|\lambda_\phi(p^j)|^2}{p^j}\right) \ll \exp\!\left(\sum_{p \le t^3} \frac{|\lambda_\phi(p)|^2}{p}\right) \ll L\,\log t.
+\end{equation}
+Here $L = L(1, \ad\,\phi)$ cancels identically, so this range contributes $O(\log t / D)$. For $|n| > t^3$, we apply~\eqref{eq:high-freq} with $j = 4$ (using $1 + t + |k| \ll t^2$ and $2|n|D \ge |n|$), $|\lambda_\phi(|n|)|^2/|n| \ll |n|^{-3/4}$, and $L^{-1} \ll \log t$ to find
+\begin{equation}\label{eq:cusp-tail}
+\frac{3}{2\pi D} \sum_{|n| > t^3} \frac{|\lambda_\phi(|n|)|^2}{|n|} \int_{|v| \ge 2|n|D} |U_k(v)|^2\,\frac{dv}{|v|} \ll \frac{\log t}{D} \sum_{n > t^3} n^{-3/4}\left(\frac{t^2}{n}\right)^8 \ll \frac{\log t}{D}\,t^{-29/4} \ll \frac{1}{D}.
+\end{equation}
+We add the two ranges to prove~\eqref{eq:cusp-escape}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:anchor}]
+Fix a smooth cutoff $\chi \in C^\infty((0, \infty); [0, 1])$ with $\chi \equiv 1$ on $(0, 2]$ and $\chi \equiv 0$ on $[4, \infty)$, and set $\chi_1(y) := \chi(y/2) - \chi(y)$ (supported in $[2, 8]$). On the standard fundamental domain $\cF = \{|x| \le \frac{1}{2},\, |z| \ge 1\}$, define $C_1(z) := \chi(\operatorname{Im} z)$, $v_j(z) := \sum_{\gamma \in \Gamma_\infty\backslash\Gamma} \chi_1(\operatorname{Im}(\gamma z)/2^j)$ ($j \ge 0$), and $C_D := C_1 + \sum_{j=0}^{n_0-1} v_j$ for $D = 2^{n_0}$ (matching~\cite[eq.~(4.12)]{Tho26}), pulled back to right-$K$-invariant functions on $X$. Then $v_0 \ge 0$ is smooth, supported in $X_{\le 8}$, with $m(v_0) > 0$, so $0 \le \alpha_k \ll 1$ and $\langle v_0, |\psi_k|^2 - \alpha_k \rangle = 0$. For $t$ sufficiently large, pick $n_0 \ge 1$ with $D := 2^{n_0} \in [\frac{1}{2}(\log t)^{3/2}, (\log t)^{3/2}]$, so $n_0 = O(\log\log t)$.
+
+For each $1 \le j \le n_0$, we set $q := 2^{j-1} \le D/2 < (\log t)^{3/2}$ and $F_{\mathrm{base}}(x, y) := \alpha(x)(\chi_1(y/2) - \frac{1}{2}\chi_1(y))$, where $\alpha \in C_c^\infty(\bR)$ obeys $\sum_{n \in \bZ} \alpha(x + n) = 1$, as in~\cite[\S 4.3]{Tho26}. Summing residue classes modulo $q$, we see that the $\Gamma$-periodization of $q^{-1} F_{\mathrm{base}}(x/q, y/q)$ equals $v_j - \frac{1}{2}v_{j-1}$ on $Y$ and hence on $X$. Before scaling by $q$, we apply the fixed compact decomposition $F_{\mathrm{base}} = P_+ + P_- \circ w$ of~\cite[Lemma~4.2]{Tho26} (or Step~2 of Proposition~\ref{prop:lift} averaged over $K$), where $P_+, P_- \in C_c^\infty(\bH)$ both have zero horizontal average. We reindex the second term via $w(z/q) = q\,w(z)$ with $w \in \Gamma$ (as in~\cite[eq.~(4.13)]{Tho26}, purely algebraic for every integer $q \ge 1$) to write $v_j - \frac{1}{2}v_{j-1} = P\beta^+ + P\beta^-$. With $\widehat{P}_\pm(\xi, y) := \int_{\bR} P_\pm(u, y) e(-\xi u)\,du$, the functions $\beta^+, \beta^- \in C_c^\infty(\Gamma_\infty \backslash G)$ are right-$K$-invariant ($d = 0$), have zero $h = 0$ modes, live at heights $y \asymp q$ and $y \asymp 1/q$, and satisfy
+\begin{equation}\label{eq:beta-pm}
+\beta_h^{+, (0)}(y) = \widehat{P}_+(qh, y/q),
+\qquad
+\beta_h^{-, (0)}(y) = q^{-2}\,\widehat{P}_-(h/q, qy),
+\qquad
+|\widehat{P}_\pm(\xi, y)| \ll (1 + |\xi|)^{-2}.
+\end{equation}
+Since both $Y = q$ and $Y = 1/q$ lie in $[(\log t)^{-3/2}, (\log t)^{3/2}]$, we apply Proposition~\ref{prop:unfolded-sum} with $d = 0$:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item For $P\beta^+$ ($Y = q$): $\frac{1}{q}\sum_{h \neq 0} (1 + q|h|)^{-2} \ll q^{-3} \le 1$, and $(1 + q^{-1})\sum_{|h| > (\log t)^2} (1 + q|h|)^{-2} \ll (\log t)^{-2}$.
+\item For $P\beta^-$ ($Y = 1/q$): $q \sum_{h \neq 0} q^{-2}(1 + |h|/q)^{-2} \ll q \cdot q^{-1} = 1$, and $(1 + q)\sum_{|h| > (\log t)^2} q^{-2}(1 + |h|/q)^{-2} \ll \frac{q}{(\log t)^2} \le (\log t)^{-1/2}$.
+\end{itemize}
+Thus $|\langle v_j - \frac{1}{2}v_{j-1}, |\psi_k|^2 - \alpha_k \rangle| = |\langle v_j - \frac{1}{2}v_{j-1}, |\psi_k|^2 \rangle| \ll Z + (\log t)^{-1/2}$ for $1 \le j \le n_0$. Iterating from $j = 0$ and summing $\sum_{r \ge 0} 2^{-r} = 2$, we obtain $|\langle v_j, |\psi_k|^2 - \alpha_k \rangle| \ll Z + (\log t)^{-1/2}$ for $0 \le j \le n_0$. Likewise, $C_1 - \frac{m(C_1)}{m(v_0)} v_0$ has mean zero and support in $X_{\le 8}$, so by Propositions~\ref{prop:lift} and~\ref{prop:unfolded-sum} we have $|\langle C_1, |\psi_k|^2 - \alpha_k \rangle| \ll Z + (\log t)^{-2}$. We sum $C_D = C_1 + \sum_{j=0}^{n_0-1} v_j$ to find
+\begin{equation}\label{eq:CD-bound}
+\big|\langle C_D, |\psi_k|^2 - \alpha_k \rangle\big| \ll (1 + n_0)\big(Z + (\log t)^{-1/2}\big) \ll (\log\log t)\big(Z + (\log t)^{-1/2}\big).
+\end{equation}
+On $\cF$, every $\gamma \notin \Gamma_\infty$ obeys $\operatorname{Im}(\gamma z) \le 2/\sqrt{3} < 2$, so only the identity coset contributes to $v_j$ on $\cF$ and $C_D(z) = \chi(\operatorname{Im} z / D) \in [0, 1]$ on $\cF$. Hence $0 \le 1 - C_D \le \bone_{y \ge 2D}$, and by Lemma~\ref{lem:cusp-escape} and $\alpha_k \ll 1$ we obtain
+\begin{equation}\label{eq:1-CD}
+\big|\langle 1 - C_D, |\psi_k|^2 - \alpha_k \rangle\big| \le \frac{3}{\pi}\int_{y \ge 2D}\int_0^1 |\psi_k(n(x)a(y))|^2\,\frac{dx\,dy}{y^2} + \alpha_k\, m(\{y \ge 2D\}) \ll \frac{\log t}{D} \ll (\log t)^{-1/2}.
+\end{equation}
+Since $\langle 1, |\psi_k|^2 - \alpha_k \rangle = 1 - \alpha_k$, the triangle inequality proves~\eqref{eq:alphak-bound}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:small-L}]
+Set $F^\circ := F - \frac{m(F)}{m(v_0)} v_0$. Then $F^\circ \in C_c^\infty(X)$ has mean zero and support in $K_0' := K_0 \cup X_{\le 8}$, with $\|F^\circ\|_{C^m(K_0')} \ll_{K_0, m} \|F\|_{C^m(K_0)}$. Because $v_0$ is right-$K$-invariant, every $d \in \bZ$ satisfies
+\begin{equation}\label{eq:F-split}
+\langle F_d \psi_k, \psi_{k+d} \rangle - \delta_{d,0}\, m(F) = \langle (F^\circ)_d \psi_k, \psi_{k+d} \rangle + \delta_{d,0}\, m(F)\,(\alpha_k - 1).
+\end{equation}
+We apply Proposition~\ref{prop:lift} to $F^\circ$ (with $r_1 = 2$, $r_2 = r$ in~\eqref{eq:beta-decay}) and Proposition~\ref{prop:unfolded-sum} at $Y = 1$ to obtain $|\langle (F^\circ)_d \psi_k, \psi_{k+d} \rangle| \ll_{K_0, r} (1+|d|)^{-r} \|F\|_{C^{r+4}(K_0)} (Z + (\log t)^{-2})$. Combining this bound with Lemma~\ref{lem:anchor} in~\eqref{eq:F-split}, we insert Proposition~\ref{prop:maass-shifted} (with $\varepsilon/2$ in place of $\varepsilon$) alongside the elementary inequality
+\begin{equation}\label{eq:kappa-quad}
+\kappa - \frac{1 - (1 + \kappa)^{-3}}{3} = 2\kappa^2\,\frac{1 + \frac{4}{3}\kappa + \frac{1}{2}\kappa^2}{1 + 3\kappa + 3\kappa^2 + \kappa^3} < 2\kappa^2 \qquad (\kappa > 0)
+\end{equation}
+and $\log\log t \ll_\varepsilon (\log t)^{\varepsilon/2}$, which proves~\eqref{eq:small-L}.
+\end{proof}
+
+\section{Proofs for the Holomorphic Discrete Series}\label{app:holo-tech}
+
+\subsection{Proof of \texorpdfstring{\eqref{eq:holo-large-k}}{(9.4)}}\label{subsec:app-holo-casimir}
+
+Writing $u := k + \frac{1}{2}$ and $v := \ell - \frac{1}{2}$, we have $b_k^2 = (u(u+d) - v^2)^2 - d^2 v^2$. Set $N_0 := \lceil C_0 \ell U^4 \rceil$ and $M := U^2 (\log \ell)(\log\log \ell)^3$. For $k \ge N_0$, this gives $b_k = k^2 + O(Uk + \ell^2)$ and $e_k := b_k + b_{k-1} - 2k(k+d) - 2\lambda \le 0$ with $|e_k| \ll \ell^2 U^2 / k^2$. Setting $J_k := b_{k-1}(I_k - I_{k-1})$, we obtain $J_{k+1} - J_k = -(\mu + e_k)I_k = O(UM)$ for $k \ge N_0$, and summing $I_{k+1} - I_k = J_{k+1}/b_k$ from $N_0$ to $2N_0 - 1$ yields $|J_{N_0}| \ll N_0 U M$ since $\sum_{k=N_0}^{2N_0-1} b_k^{-1} \asymp N_0^{-1}$. When $\mu \ge \frac{1}{4}$, the step on $(I_k, J_k/k)^T$ differs from $\exp(A_0/k)$ by $O(U^2/k^2 + \ell^2 U^2/k^3)$ in Euclidean norm, hence by at most $\frac{1}{16k}$ in $\|\cdot\|_*$ from~\eqref{eq:lyap-norm} for large $C_0$. When $\mu \le -30$, the barriers $k^{\pm 1/4}$ satisfy $|\mu| - e_k \ge |\mu| - |e_k| \ge 29 > \alpha(\alpha+1) + O(U/k + \ell^2 U^2/k^2)$, so the discrete maximum principle applies. Thus $|I_k(\sigma)| \ll U^2 M (N_0 / k)^{1/8}$ for $k \ge N_0$ (and trivially on $\ell \le k < N_0$ by~\eqref{eq:holo-triple}), which gives~\eqref{eq:holo-large-k} for $k > \ell^2$.
+
+\subsection{Proof of \texorpdfstring{\eqref{eq:holo-fourier} and~\eqref{eq:lag-moments}}{(9.5) and (9.7)}}\label{subsec:app-lag}
+
+Recall the explicit formula for the degree-$j$ generalized Laguerre polynomial:
+\begin{equation}\label{eq:laguerre-def}
+L_j^\alpha(x) = \frac{x^{-\alpha} e^x}{j!} \frac{d^j}{dx^j}\big(e^{-x} x^{j+\alpha}\big) = \sum_{i=0}^j \binom{j + \alpha}{j - i} \frac{(-x)^i}{i!}.
+\end{equation}
+At $j = 0$, \eqref{eq:holo-fourier} follows from~\cite[eq.~(23)]{BHM24} after we multiply the hyperbolic-area unit vector by $\sqrt{\pi/3}$ and fix the phase. On the $n$-th Fourier mode, $R$ acts as $x\partial_x - \frac{x}{2} + k$ with $x = 4\pi ny$. Conjugating out $x^\ell e^{-x/2}$, we are left with $x\partial_x + 2\ell + j - x$, which sends $L_j^\alpha$ to $(j+1)L_{j+1}^\alpha$ by comparing coefficients in~\eqref{eq:laguerre-def}. We divide by $a_k = \sqrt{(j+1)(j+\alpha+1)}$ to prove~\eqref{eq:holo-fourier} for every $j \ge 0$.
+
+Integrating~\eqref{eq:laguerre-def} by parts $j$ times (all boundary terms vanish since $\alpha \ge 11$), we verify orthogonality with respect to $x^\alpha e^{-x}\,dx$ and squared norm $h_j^\alpha := \Gamma(j + \alpha + 1)/j!$. Because $x_v^{2\ell} \frac{dv}{v} = x_v^\alpha dx_v$, we obtain the exact $k$-independent normalization $\int_0^\infty |U_k(v)|^2\,\frac{dv}{v} = \frac{\pi^2}{6L}$.
+
+For the inverse moment in~\eqref{eq:lag-moments}, \eqref{eq:laguerre-def} and Pascal's identity give $L_j^\alpha = \sum_{i=0}^j L_i^{\alpha - 1}$. Using orthogonality at parameter $\alpha - 1$ and the hockey-stick identity $\sum_{i=0}^j h_i^{\alpha - 1} = \Gamma(\alpha)\sum_{i=0}^j \binom{i+\alpha-1}{i} = \Gamma(\alpha)\binom{j+\alpha}{j} = h_j^\alpha / \alpha$, we obtain $\int_0^\infty x^{-1}\,d\nu_j(x) = \frac{1}{h_j^\alpha}\sum_{i=0}^j h_i^{\alpha-1} = \frac{1}{\alpha}$ (Figure~\ref{fig:laguerre}). For positive moments, comparing coefficients in~\eqref{eq:laguerre-def} yields the three-term recurrence
+\begin{equation}\label{eq:lag-rec}
+x L_i^\alpha = -(i+1) L_{i+1}^\alpha + (2i + \alpha + 1) L_i^\alpha - (i + \alpha) L_{i-1}^\alpha \qquad (L_{-1}^\alpha := 0).
+\end{equation}
+Each multiplication by $x$ via~\eqref{eq:lag-rec} shifts indices by at most $1$ with factors $O(j + \alpha + 1) = O(k + 1)$. After $m$ steps from $L_j^\alpha$, only indices within $m$ of $j$ appear and every coefficient is $O_m\big((k + 1)^m\big)$; since the $m$-th moment is the coefficient of $L_j^\alpha$ in $x^m L_j^\alpha$, we obtain~\eqref{eq:lag-moments}, and Markov's inequality yields~\eqref{eq:lag-markov}.
+
+\begin{figure}[htb!]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, xscale=1.18, yscale=0.88]
+\definecolor{colL0}{RGB}{29,78,216}
+\definecolor{colL2}{RGB}{217,119,6}
+\definecolor{colL6}{RGB}{21,128,61}
+
+\node[anchor=west, font=\footnotesize\bfseries] at (0, 3.84)
+  {Exact generalized Laguerre densities $d\nu_j(x)/dx$~\eqref{eq:lag-measure} ($\ell=6$, $\alpha = 11$, all with $\int x^{-1}d\nu_j = \frac{1}{11}$)};
+\draw[line width=0.65pt, black!85] (0,0) rectangle (11.4,3.6);
+\foreach \dv/\yy in {0.00/0.000, 0.04/1.029, 0.08/2.057, 0.12/3.086} {
+  \draw[black!12, line width=0.4pt] (0,\yy) -- (11.4,\yy);
+  \draw[black!75, line width=0.5pt] (0,\yy) -- (-0.09,\yy);
+  \node[anchor=east, font=\scriptsize] at (-0.12,\yy) {$\dv$};
+}
+\foreach \xv/\xx in {0/0.000, 10/2.533, 20/5.067, 30/7.600, 40/10.133} {
+  \draw[black!10, line width=0.4pt] (\xx,0) -- (\xx,3.6);
+  \draw[black!75, line width=0.5pt] (\xx,0) -- (\xx,-0.09);
+  \node[anchor=north, font=\scriptsize] at (\xx,-0.10) {\xv};
+}
+\node[anchor=north, font=\scriptsize] at (5.70, -0.44) {Rescaled Fourier variable $x = 4\pi n y$};
+\node[rotate=90, anchor=south, font=\scriptsize] at (-0.90, 1.80) {Density $d\nu_j/dx$};
+
+\draw[colL0, line width=1.35pt] (0.000,0.000) -- (0.127,0.000) -- (0.253,0.000) -- (0.380,0.000) -- (0.507,0.000) -- (0.633,0.001) -- (0.760,0.006) -- (0.887,0.019) -- (1.013,0.049) -- (1.140,0.110) -- (1.267,0.212) -- (1.393,0.367) -- (1.520,0.579) -- (1.647,0.848) -- (1.773,1.162) -- (1.900,1.505) -- (2.027,1.856) -- (2.153,2.193) -- (2.280,2.495) -- (2.407,2.743) -- (2.533,2.925) -- (2.660,3.034) -- (2.787,3.070) -- (2.913,3.036) -- (3.040,2.941) -- (3.167,2.795) -- (3.293,2.610) -- (3.420,2.397) -- (3.547,2.169) -- (3.673,1.936) -- (3.800,1.705) -- (3.927,1.483) -- (4.053,1.275) -- (4.180,1.085) -- (4.307,0.914) -- (4.433,0.763) -- (4.560,0.631) -- (4.687,0.517) -- (4.813,0.420) -- (4.940,0.339) -- (5.067,0.272) -- (5.193,0.216) -- (5.320,0.171) -- (5.447,0.134) -- (5.573,0.105) -- (5.700,0.082) -- (5.827,0.063) -- (5.953,0.048) -- (6.080,0.037) -- (6.207,0.028) -- (6.333,0.021) -- (6.460,0.016) -- (6.587,0.012) -- (6.713,0.009) -- (6.840,0.007) -- (6.967,0.005) -- (7.093,0.004) -- (7.220,0.003) -- (7.347,0.002) -- (7.473,0.001) -- (7.600,0.001) -- (7.727,0.001) -- (7.853,0.001) -- (7.980,0.000) -- (8.107,0.000) -- (8.233,0.000) -- (8.360,0.000) -- (8.487,0.000) -- (8.613,0.000) -- (8.740,0.000) -- (8.867,0.000) -- (8.993,0.000) -- (9.120,0.000) -- (9.247,0.000) -- (9.373,0.000) -- (9.500,0.000) -- (9.627,0.000) -- (9.753,0.000) -- (9.880,0.000) -- (10.007,0.000) -- (10.133,0.000) -- (10.260,0.000) -- (10.387,0.000) -- (10.513,0.000) -- (10.640,0.000) -- (10.767,0.000) -- (10.893,0.000) -- (11.020,0.000) -- (11.147,0.000) -- (11.273,0.000) -- (11.400,0.000);
+\draw[colL2, line width=1.25pt, dashed] (0.000,0.000) -- (0.127,0.000) -- (0.253,0.000) -- (0.380,0.001) -- (0.507,0.007) -- (0.633,0.038) -- (0.760,0.138) -- (0.887,0.359) -- (1.013,0.733) -- (1.140,1.234) -- (1.267,1.767) -- (1.393,2.199) -- (1.520,2.406) -- (1.647,2.324) -- (1.773,1.969) -- (1.900,1.435) -- (2.027,0.857) -- (2.153,0.370) -- (2.280,0.072) -- (2.407,0.005) -- (2.533,0.150) -- (2.660,0.443) -- (2.787,0.797) -- (2.913,1.125) -- (3.040,1.357) -- (3.167,1.456) -- (3.293,1.414) -- (3.420,1.249) -- (3.547,1.001) -- (3.673,0.717) -- (3.800,0.443) -- (3.927,0.217) -- (4.053,0.065) -- (4.180,0.002) -- (4.307,0.026) -- (4.433,0.128) -- (4.560,0.291) -- (4.687,0.493) -- (4.813,0.713) -- (4.940,0.931) -- (5.067,1.130) -- (5.193,1.297) -- (5.320,1.426) -- (5.447,1.513) -- (5.573,1.556) -- (5.700,1.560) -- (5.827,1.528) -- (5.953,1.467) -- (6.080,1.383) -- (6.207,1.283) -- (6.333,1.173) -- (6.460,1.058) -- (6.587,0.942) -- (6.713,0.830) -- (6.840,0.722) -- (6.967,0.623) -- (7.093,0.532) -- (7.220,0.451) -- (7.347,0.378) -- (7.473,0.315) -- (7.600,0.261) -- (7.727,0.214) -- (7.853,0.175) -- (7.980,0.142) -- (8.107,0.114) -- (8.233,0.091) -- (8.360,0.073) -- (8.487,0.058) -- (8.613,0.045) -- (8.740,0.036) -- (8.867,0.028) -- (8.993,0.022) -- (9.120,0.017) -- (9.247,0.013) -- (9.373,0.010) -- (9.500,0.008) -- (9.627,0.006) -- (9.753,0.004) -- (9.880,0.003) -- (10.007,0.003) -- (10.133,0.002) -- (10.260,0.001) -- (10.387,0.001) -- (10.513,0.001) -- (10.640,0.001) -- (10.767,0.000) -- (10.893,0.000) -- (11.020,0.000) -- (11.147,0.000) -- (11.273,0.000) -- (11.400,0.000);
+\draw[colL6, line width=1.15pt, dash dot] (0.000,0.000) -- (0.127,0.000) -- (0.253,0.001) -- (0.380,0.029) -- (0.507,0.224) -- (0.633,0.788) -- (0.760,1.636) -- (0.887,2.240) -- (1.013,2.084) -- (1.140,1.238) -- (1.267,0.336) -- (1.393,0.001) -- (1.520,0.337) -- (1.647,0.926) -- (1.773,1.247) -- (1.900,1.073) -- (2.027,0.577) -- (2.153,0.129) -- (2.280,0.007) -- (2.407,0.238) -- (2.533,0.628) -- (2.660,0.920) -- (2.787,0.952) -- (2.913,0.725) -- (3.040,0.380) -- (3.167,0.096) -- (3.293,0.001) -- (3.420,0.117) -- (3.547,0.372) -- (3.673,0.642) -- (3.800,0.813) -- (3.927,0.823) -- (4.053,0.680) -- (4.180,0.446) -- (4.307,0.208) -- (4.433,0.044) -- (4.560,0.002) -- (4.687,0.085) -- (4.813,0.258) -- (4.940,0.465) -- (5.067,0.647) -- (5.193,0.755) -- (5.320,0.768) -- (5.447,0.687) -- (5.573,0.537) -- (5.700,0.356) -- (5.827,0.186) -- (5.953,0.061) -- (6.080,0.003) -- (6.207,0.020) -- (6.333,0.103) -- (6.460,0.236) -- (6.587,0.391) -- (6.713,0.544) -- (6.840,0.669) -- (6.967,0.750) -- (7.093,0.778) -- (7.220,0.752) -- (7.347,0.679) -- (7.473,0.570) -- (7.600,0.442) -- (7.727,0.310) -- (7.853,0.190) -- (7.980,0.093) -- (8.107,0.028) -- (8.233,0.001) -- (8.360,0.011) -- (8.487,0.057) -- (8.613,0.134) -- (8.740,0.233) -- (8.867,0.347) -- (8.993,0.469) -- (9.120,0.589) -- (9.247,0.703) -- (9.373,0.803) -- (9.500,0.887) -- (9.627,0.952) -- (9.753,0.996) -- (9.880,1.020) -- (10.007,1.024) -- (10.133,1.011) -- (10.260,0.983) -- (10.387,0.942) -- (10.513,0.891) -- (10.640,0.833) -- (10.767,0.770) -- (10.893,0.705) -- (11.020,0.639) -- (11.147,0.574) -- (11.273,0.511) -- (11.400,0.451);
+
+\node[draw=black!45, line width=0.45pt, fill=white, fill opacity=0.96, text opacity=1, rounded corners=2pt, inner sep=3.5pt, anchor=north east, font=\tiny] at (11.20, 3.48) {\begin{tabular}{@{}l@{\;}l@{}}
+    {\color{colL0}\rule[0.45ex]{1.4em}{1.35pt}} & $j=0$ ($k=6$): $\mathbb{E}[x]=12$ \\[1pt]
+    {\color{colL2}\rule[0.45ex]{0.5em}{1.25pt}\hspace{0.16em}\rule[0.45ex]{0.5em}{1.25pt}\hspace{0.16em}\rule[0.45ex]{0.16em}{1.25pt}} & $j=2$ ($k=8$): $\mathbb{E}[x]=16$ \\[1pt]
+    {\color{colL6}\rule[0.45ex]{0.52em}{1.15pt}\hspace{0.14em}\rule[0.45ex]{0.14em}{1.15pt}\hspace{0.14em}\rule[0.45ex]{0.52em}{1.15pt}} & $j=6$ ($k=12$): $\mathbb{E}[x]=24$
+  \end{tabular}};
+\end{tikzpicture}
+\caption{Exact generalized Laguerre probability densities $d\nu_j(x)/dx$~\eqref{eq:lag-measure} for $\ell=6$ ($\alpha = 11$) at $j \in \{0, 2, 6\}$. Although the mean grows linearly as $\mathbb{E}[x] = 2j + \alpha + 1$, every raised weight $k = \ell + j$ preserves the exact inverse moment $\int_0^\infty x^{-1}\,d\nu_j(x) = 1/\alpha = 1/11$ (see~\eqref{eq:lag-moments} and Table~\ref{tab:laguerre}).}
+\label{fig:laguerre}
+\end{figure}
+
+\subsection{Proof of \texorpdfstring{\eqref{eq:holo-shifted} and~\eqref{eq:HS-prime}}{(9.9) and (9.10)}}\label{subsec:app-holo-sieve}
+
+Fix $\mathcal{J}_N, R_N, z$ as in~\eqref{eq:sieve-params}. By Deligne's theorem~\cite[Th\'eor\`eme 8.2]{Del74} and the Hecke relations, $|\lambda_f(p^a)| \le a + 1$ for every prime $p$ and $a \ge 0$. Applying~\cite[Lemma~2]{HS10} at weight $2\ell$ introduces an error $O(\log\log\log(2\ell)) = O(\log \mathcal{J}_N)$. We then shift the endpoint from $2\ell$ to $v \in [z, 3N]$ at cost $O(1 + \log R_N) = O(\log \mathcal{J}_N)$ via $|\lambda_f(p)| \le 2$ and Mertens' theorem; this establishes the first bound of~\eqref{eq:HS-prime}. Since prime powers $p^j$ ($j \ge 2$) contribute $O(1)$ to the logarithm of the positive Euler product, the second bound of~\eqref{eq:HS-prime} follows immediately.
+
+We set $\tau := (\log R_N)/(2\log z)$, so $\tau \le 1/8$ for large $\ell$. For $w \in \{0, \tau\}$, multiplicativity and $1 \le 3N/n_1$ give
+\begin{equation}\label{eq:holo-bad}
+\frac{1}{3N} \sum_{n_1 \le 3N} |\lambda_f(n_1)|^2 a(n_1)^w \le \prod_{p \le 3N} \sum_{i \ge 0} \frac{|\lambda_f(p^i)|^2}{p^{i(1 - w \bone_{p \le z})}} \le L \exp\big(\mathcal{J}_N + O(\log \mathcal{J}_N + \sqrt{R_N})\big),
+\end{equation}
+because $p^\tau - 1 \le (\sqrt{R_N} - 1)\frac{\log p}{\log z}$ for $p \le z$ and $\sum_{p \le z} \frac{\log p}{p} \ll \log z$. By Cauchy--Schwarz and~\eqref{eq:holo-bad}, bad indices with $a(n) > N^{1/8}$ or $a(n+h) > N^{1/8}$ contribute at most $\exp(\mathcal{J}_N - \frac{R_N \log R_N}{32} + o(\mathcal{J}_N)) \le e^{-2 \mathcal{J}_N}$ to~\eqref{eq:holo-shifted}.
+
+When $a(n), a(n+h) \le N^{1/8}$, each rough part $n_1/a(n_1)$ has at most $\log(3N)/\log z \le 2 R_N$ prime factors (with multiplicity). By $|\lambda_f(p^a)| \le a+1 \le 2^a$, removing both rough parts costs at most $2^{4 R_N} = \exp(o(\mathcal{J}_N))$. Applying Lemma~\ref{lem:sieve} to $(a(n), a(n+h))$ and summing over all $z$-smooth pairs $(a, c)$ with $(a, c) \mid h$, each prime $p \le z$ with $p \nmid 2h$ has at most one positive valuation and contributes the local factor
+\begin{equation}\label{eq:local-factor}
+1 - \frac{2}{p} + 2 \sum_{i \ge 1} \frac{|\lambda_f(p^i)|}{p^i} = 1 + \frac{2(|\lambda_f(p)| - 1)}{p} + O(p^{-2}),
+\end{equation}
+while each $p \mid 2h$ contributes at most
+\[
+\sum_{i,j \ge 0} (i+1)(j+1)\, p^{-\max(i,j)} = 1 + O(p^{-1}).
+\]
+Because $2|h| \le 2(\log \ell)^2$ has $\omega(2h) \ll \log\log \ell \asymp \mathcal{J}_N$ prime divisors, summing $O(p^{-1})$ over the $\omega(2h)$ smallest primes and restoring $p \mid 2h$ into the sum over $p \le z$ adds at most $O(\log\log(\mathcal{J}_N + 2)) = O(\log \mathcal{J}_N) = o(\mathcal{J}_N)$ to the logarithm. Thus the good contribution is at most
+\begin{equation}\label{eq:holo-good}
+\exp\!\left(-\log L + 2\sum_{p \le z} \frac{|\lambda_f(p)| - 1}{p} + o(\mathcal{J}_N)\right).
+\end{equation}
+For $x \ge 0$ and $\kappa > 0$, we have the elementary bound $2(x - 1) \le (1 + \kappa)(x^2 - 1) + \frac{\kappa^2}{1 + \kappa}$, since $(1+\kappa)x^2 - 2x + 1 - \kappa + \frac{\kappa^2}{1+\kappa} = \frac{((1+\kappa)x - 1)^2}{1+\kappa} \ge 0$. Combining this inequality with~\eqref{eq:HS-prime}, we bound the exponent in~\eqref{eq:holo-good} by $\kappa \log L + \kappa^2 \mathcal{J}_N + o(\mathcal{J}_N)$. Setting $\kappa := \eta/2$ with $L < (\log \ell)^{-\eta}$ and $\mathcal{J}_N = \log\log \ell + O(1)$, we obtain $\exp((-\frac{\eta^2}{2} + \frac{\eta^2}{4} + o(1))\log\log \ell) \ll (\log \ell)^{-\eta^2/5}$, which proves~\eqref{eq:holo-shifted}.
+
+\subsection{Proof of \texorpdfstring{\eqref{eq:holo-unfolded} and~\eqref{eq:holo-cusp}}{(9.11) and (9.12)}}\label{subsec:app-holo-finish}
+
+For~\eqref{eq:holo-unfolded}, we bound shifts $|h| > (\log \ell)^2$ just as in Proposition~\ref{prop:unfolded-sum} via strip covering and Cauchy--Schwarz. For $0 < |h| \le (\log \ell)^2$, unfolding pairs only $n, n + h > 0$ with common factor $Y^{-1} \|\beta_h^{(d)}\|_\infty$, and we split $n$ into three ranges:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item On dyadic $\ell^{1/5} \le N \le \ell^3$, we apply Cauchy--Schwarz in $\frac{dy}{y}$ to bound the profile integral by $\frac{\pi^2}{6L}$ times the geometric mean of the $\nu_{k-\ell}$ and $\nu_{k+d-\ell}$ masses on enlarged bands $x \asymp NY$. Finite overlap sums to $O_{a,b}(1)$, so by~\eqref{eq:holo-shifted} this range contributes $O_{a,b}(Y^{-1}\|\beta_h^{(d)}\|_\infty (\log \ell)^{-\eta^2/5})$.
+\item On $1 \le n \le 2 \ell^{1/5}$ with $n + h > 0$, we use~\eqref{eq:lag-markov} on the first factor and full normalization on the second to obtain $O_b(L^{-1} (Y \ell^{-4/5})^{1/2})$ for each profile integral, while $|\lambda_f(n)| \ll n^{1/8}$ gives a coefficient sum of $O(\ell^{1/20})$. Since $L^{-1} \ll (\log \ell)(\log\log \ell)^3$, this range contributes $O_{a,b}(Y^{-1}\|\beta_h^{(d)}\|_\infty L^{-1} \ell^{-7/20} Y^{1/2}) = O_{a,b}(Y^{-1}\|\beta_h^{(d)}\|_\infty (\log \ell)^{-3})$.
+\item On dyadic $N > \ell^3$, we apply~\eqref{eq:lag-markov} with $r = 8$ on the first factor and obtain a dyadic cost of
+\[
+O_{a,b}\!\left(\frac{\|\beta_h^{(d)}\|_\infty}{Y L}\,N^{1/4}\left(\frac{\ell^2}{NY}\right)^4\right),
+\]
+which sums over $N > \ell^3$ to $O_{a,b}(Y^{-1}\|\beta_h^{(d)}\|_\infty (\log \ell)^{-3})$ uniformly in $k + d$.
+\end{itemize}
+Summing over $0 < |h| \le (\log \ell)^2$, we prove~\eqref{eq:holo-unfolded}.
+
+For~\eqref{eq:holo-cusp}, take dyadic $D \asymp (\log \ell)^{3/2}$. We integrate over $x$ in the cusp and apply~\eqref{eq:holo-fourier}, \eqref{eq:HS-prime} for $n \le \ell^3$, and~\eqref{eq:lag-markov} with $r = 8$ for $n > \ell^3$ to obtain
+\[
+\begin{aligned}
+\int_{y > 2D} |\psi_k|^2\,dm &\ll \frac{1}{D L} \sum_{n \ge 1} \frac{|\lambda_f(n)|^2}{n}\,\nu_{k-\ell}\{x > 8\pi n D\} \\
+&\ll \frac{\log \ell}{D}\,(\log\log \ell)^C \ll (\log \ell)^{-1/2} (\log\log \ell)^C.
+\end{aligned}
+\]
+
+\FloatBarrier
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{BHM24}
+A.~Bisain, P.~Humphries, A.~Mandelshtam, N.~Walsh, and X.~Wang,
+\emph{Subconvexity implies effective quantum unique ergodicity for Hecke--Maa{\ss} cusp forms on $\mathrm{SL}_2(\mathbb{Z})\backslash\mathrm{SL}_2(\mathbb{R})$},
+Essential Number Theory \textbf{3} (2024), no.~1, 101--144, arXiv:2402.14050v2.
+
+\bibitem{Del74}
+P.~Deligne,
+\emph{La conjecture de Weil : I},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{43} (1974), 273--307.
+
+\bibitem{DFI02}
+W.~Duke, J.~B. Friedlander, and H.~Iwaniec,
+\emph{The subconvexity problem for Artin $L$-functions},
+Invent.\ Math.\ \textbf{149} (2002), no.~3, 489--577.
+
+\bibitem{GJ78}
+S.~Gelbart and H.~Jacquet,
+\emph{A relation between automorphic representations of $\mathrm{GL}(2)$ and $\mathrm{GL}(3)$},
+Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{11} (1978), no.~4, 471--542.
+
+\bibitem{GHL94}
+D.~Goldfeld, J.~Hoffstein, and D.~Lieman,
+\emph{Appendix: An effective zero-free region},
+Ann.\ of Math.\ (2) \textbf{140} (1994), no.~1, 177--181.
+
+\bibitem{HL94}
+J.~Hoffstein and P.~Lockhart,
+\emph{Coefficients of Maass forms and the Siegel zero},
+Ann.\ of Math.\ (2) \textbf{140} (1994), no.~1, 161--176.
+
+\bibitem{Hol10}
+R.~Holowinsky,
+\emph{Sieving for mass equidistribution},
+Ann.\ of Math.\ (2) \textbf{172} (2010), no.~2, 1499--1516.
+
+\bibitem{HS10}
+R.~Holowinsky and K.~Soundararajan,
+\emph{Mass equidistribution for Hecke eigenforms},
+Ann.\ of Math.\ (2) \textbf{172} (2010), no.~2, 1517--1528, arXiv:0809.1636v1.
+
+\bibitem{Hua26}
+B.~Huang,
+\emph{Effective quantum unique ergodicity on the modular surface},
+preprint, arXiv:2612.22318v2 (2026).
+
+\bibitem{Hum18}
+P.~Humphries,
+\emph{Equidistribution in shrinking sets and $L^4$-norm bounds for automorphic forms},
+Math.\ Ann.\ \textbf{371} (2018), no.~3--4, 1497--1543.
+
+\bibitem{LMR18}
+S.~Lester, K.~Matom\"aki, and M.~Radziwi{\l}{\l},
+\emph{Small scale distribution of zeros and mass of modular forms},
+J.\ Eur.\ Math.\ Soc.\ (JEMS) \textbf{20} (2018), no.~7, 1595--1627.
+
+\bibitem{Lin06}
+E.~Lindenstrauss,
+\emph{Invariant measures and arithmetic quantum unique ergodicity},
+Ann.\ of Math.\ (2) \textbf{163} (2006), no.~1, 165--219.
+
+\bibitem{LS95}
+W.~Luo and P.~Sarnak,
+\emph{Quantum ergodicity of eigenfunctions on $\mathrm{PSL}_2(\mathbb{Z})\backslash\mathbb{H}^2$},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{81} (1995), 207--237.
+
+\bibitem{MV10}
+P.~Michel and A.~Venkatesh,
+\emph{The subconvexity problem for $\mathrm{GL}_2$},
+Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{111} (2010), 171--271, arXiv:0903.3591v2.
+
+\bibitem{Nel25}
+P.~D. Nelson,
+\emph{Soft bounds for local triple products and the subconvexity-QUE implication for $\mathrm{GL}_2$},
+Mathematika \textbf{71} (2025), no.~4, e70053, arXiv:2505.13256v2.
+
+\bibitem{RS94}
+Z.~Rudnick and P.~Sarnak,
+\emph{The behaviour of eigenstates of arithmetic hyperbolic manifolds},
+Comm.\ Math.\ Phys.\ \textbf{161} (1994), no.~1, 195--213.
+
+\bibitem{Sar11}
+P.~Sarnak,
+\emph{Recent progress on the quantum unique ergodicity conjecture},
+Bull.\ Amer.\ Math.\ Soc.\ (N.S.) \textbf{48} (2011), no.~2, 211--228.
+
+\bibitem{Sou10}
+K.~Soundararajan,
+\emph{Quantum unique ergodicity for $\mathrm{SL}_2(\mathbb{Z})\backslash\mathbb{H}$},
+Ann.\ of Math.\ (2) \textbf{172} (2010), no.~2, 1529--1538.
+
+\bibitem{ST19}
+K.~Soundararajan and J.~Thorner, with an appendix by F.~Brumley,
+\emph{Weak subconvexity without a Ramanujan hypothesis},
+Duke Math.\ J.\ \textbf{168} (2019), no.~7, 1231--1268, arXiv:1804.03654v2.
+
+\bibitem{Tho22}
+J.~Thorner,
+\emph{Effective quantum unique ergodicity for Hecke--Maass newforms and Landau--Siegel zeros},
+Q.\ J.\ Math.\ \textbf{73} (2022), no.~3, 1089--1102.
+
+\bibitem{Tho26}
+J.~Thorner (Axiom Math),
+\emph{Effective Quantum Unique Ergodicity for $\mathrm{PSL}_2(\mathbb{Z})\backslash\mathbb{H}$},
+Hexagon preprint, hexagon:\allowbreak 2612.02139v1 (2026), 19~pp.
+
+\bibitem{Wat26}
+N.~Wattanawanichkul, with an appendix by J.~Thorner,
+\emph{Effective correlation and decorrelation for newforms, and weak subconvexity for $L$-functions},
+Math.\ Z.\ \textbf{313} (2026), no.~2, article~23 (Author Correction: \textbf{313} (2026), no.~3, article~54).
+
+\bibitem{Wu17}
+H.~Wu,
+\emph{A note on spectral analysis in automorphic representation theory for $\mathrm{GL}_2$: I},
+Int.\ J.\ Number Theory \textbf{13} (2017), no.~10, 2717--2750, arXiv:1609.08742v1.
+
+\bibitem{You16}
+M.~P. Young,
+\emph{The quantum unique ergodicity conjecture for thin sets},
+Adv.\ Math.\ \textbf{286} (2016), 958--1016.
+
+\bibitem{Zen26}
+P.~Zenz,
+\emph{Effective quantum unique ergodicity for Hecke--Maass cusp forms},
+preprint, arXiv:2612.24668 (2026).
+
+\end{thebibliography}
+
+\end{document}
