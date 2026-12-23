@@ -1,11 +1,13 @@
 # Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1.35` (December 17, 2026)  
-**Zenodo Concept DOI:** [10.5281/zenodo.25315623](https://doi.org/10.5281/zenodo.25315623)  
-**Hexagon:** [hexagon:2612.03264](https://hexagonmath.org/2612.03264)
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** v2  
+**Permanent record:** https://mathpreprints.org/AJELY.DCZDR  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25561991  
+**Zenodo (all versions):** https://doi.org/10.5281/zenodo.25315623  
+**Hexagon:** https://hexagonmath.org/2612.03264  
 
-This repository contains the frozen manuscript (`v1.35`), public LaTeX source, and Lean 4 formalization companion (`lean/`, `comparator/`, and `notes/`) for *Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space*.
+This repository contains the frozen manuscript (`v2`), public LaTeX source, and Lean 4 formalization companion (`lean/`, `comparator/`, and `notes/`) for *Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space*.
 
 ## Summary
 
@@ -13,44 +15,14 @@ We extend the unconditional logarithmic rate for arithmetic quantum unique ergod
 
 ## Repository Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/effective_phase_space_que_v1.35.pdf` | Frozen `v1.35` manuscript PDF (29 pages) |
-| `paper/effective_phase_space_que.tex` | Public LaTeX source for `v1.35` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`, `module` mode) formalization (`EffectiveQUE` library and `PrintAxioms.lean`, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file and configuration (`nanoda 0.4.32`) |
-| `notes/` | Theorem-by-theorem claim map (`CLAIM_MAP.tsv`), reading guide (`WHAT_TO_READ.md`), and frozen statement checksums (`FROZEN_STATEMENTS_SHA256SUMS`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+- `paper/effective_phase_space_que_v2.pdf` — Frozen `v2` manuscript PDF (29 pages).
+- `paper/effective_phase_space_que_v2.tex` — Standalone public LaTeX source for `v2`.
+- `lean/`, `comparator/`, `notes/` — Pure-Mathlib Lean 4 formalization (`EffectiveQUE`) and `lake comparator` challenge harness (pinned at tag [`v1.35`](https://github.com/david44hello/paper_effective-phase-space-que/tree/v1.35/lean), Apache License 2.0).
+- Earlier release: tag [`v1.35`](https://github.com/david44hello/paper_effective-phase-space-que/tree/v1.35).
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Unconditional structural engines (Targets 1–6 + supporting `Kirillov.high_frequency_tail`):** Proved unconditionally from Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) and Mathlib `v4.35.0` alone — covering Casimir three-term recurrence decay, unipotent divergence unfolding, Kirillov Whittaker strip bounds and high-frequency Fourier tail, Selberg smooth-pair sieve, Laguerre exact moments, and Hilbert weighted-shift and conductor operator-norm bounds.
-- **Conditional end-to-end assemblies (Targets 7–8) & non-vacuity witnesses:** Deduce Theorems 1.1–1.2, Corollary 1.3, and Theorem 1.4 from two explicit uniform automorphic family interfaces (`MaassPhaseSpaceFamily` and `HoloDiscreteSeriesFamily`, both constructively shown non-empty), genuinely wired through Targets 1, 4, and 6; checked with `lake comparator` using `nanoda 0.4.32`.
-- **Scope boundary:** The proved automorphic `L`-function lower bounds, triple-product and weak-subconvexity inputs, shifted-convolution inputs, spectral expansions into Casimir-recurrence periods, and smooth radial cutoff constructions remain in the paper.
-
-| Target | Module | Paper results | Scope |
-| --- | --- | --- | --- |
-| `target1_casimir_recurrence_decay` | `EffectiveQUE.CasimirRecurrence` | Lemma 3.1, Proposition 3.2, Section 9.1 | Unconditional (three standard axioms alone) |
-| `target2_unipotent_divergence_unfolding` | `EffectiveQUE.UnipotentUnfolding` | Proposition 4.1 (Steps 1–2) | Unconditional (three standard axioms alone) |
-| `target3_kirillov_whittaker_strip_bounds` | `EffectiveQUE.KirillovWhittaker` | Lemma 5.1(1),(3), Lemma 5.2(1),(2) | Unconditional (three standard axioms alone) |
-| `Kirillov.high_frequency_tail` (supporting) | `EffectiveQUE.KirillovHigh` | Lemma 5.2(1) Fourier `L²` tail | Unconditional (three standard axioms alone) |
-| `target4_selberg_smooth_pair_sieve` | `EffectiveQUE.SelbergSieve` | Lemma 6.1, Propositions 6.2 & 7.3, Section 9.3, Appendix A | Unconditional (three standard axioms alone) |
-| `target5_laguerre_exact_moments` | `EffectiveQUE.LaguerreMoments` | Section 9.2, Appendix A Table 2 | Unconditional (three standard axioms alone) |
-| `target6_hilbert_weighted_shift_and_conductors` | `EffectiveQUE.HilbertShiftConductors` | Sections 1, 2, 8.2, 9.1, 9.4 | Unconditional (three standard axioms alone) |
-| `target7_maass_phase_space_que_assembly` | `EffectiveQUE.MaassAssembly` | Theorems 1.1 & 1.2, Corollary 1.3 | Conditional on `MaassPhaseSpaceFamily` (witnessed non-empty) |
-| `target8_holo_discrete_series_que_assembly` | `EffectiveQUE.HoloAssembly` | Theorem 1.4 | Conditional on `HoloDiscreteSeriesFamily` (witnessed non-empty) |
-
-See [`notes/WHAT_TO_READ.md`](notes/WHAT_TO_READ.md) and [`notes/CLAIM_MAP.tsv`](notes/CLAIM_MAP.tsv) for full scope details and theorem-by-theorem mappings.
-
-## How to Verify
-
-From `lean/` with Lean `v4.35.0` and pinned Mathlib `v4.35.0`:
-
-```bash
-cd lean
-lake build EffectiveQUE
-lake env lean PrintAxioms.lean
-```
+Lean 4 source: https://github.com/david44hello/paper_effective-phase-space-que/tree/v1.35/lean (checked with `lake comparator` using `nanoda` 0.4.32). 6 of 8 checked statements are proved unconditionally (six standalone structural engines covering Casimir three-term recurrence identities and uniform large K-type decay of Lemma 3.1, Proposition 3.2, Corollary 3.3, and Section 9.1, unipotent divergence unfolding of Proposition 4.1 Steps 1–2, Kirillov–Whittaker strip bounds of Lemma 5.1 parts 1 and 3 and Lemma 5.2 parts 1–2, the elementary smooth-pair Selberg upper sieve and exponent balance of Lemma 6.1, Propositions 6.2 and 7.3, Section 9.3, and Appendix A, exact generalized Laguerre moments and Markov tails of Section 9.2 and Appendix A Table 2, and two-sided analytic conductor bounds and weighted-shift operator norms of Lemma 2.1, Proposition 2.2, and Sections 1, 8.2, 9.1, and 9.4), and 2 (the end-to-end phase-space QUE assemblies for Theorems 1.1–1.2 and Corollary 1.3 on Hecke–Maass representations and Theorem 1.4 on holomorphic and antiholomorphic discrete series) are proved from two explicit uniform automorphic family interfaces, shown to be satisfiable separately outside the eight compared targets, encoding cited L-function lower bounds, triple-product, weak-subconvexity, shifted-convolution, and weighted spectral Parseval inputs together with unformalized automorphic period identifications, spectral expansions into Casimir-recurrence periods, and smooth radial cutoff constructions of this paper, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The unconditional automorphic statements of Theorems 1.1–1.2, Corollary 1.3, and Theorem 1.4, the instantiation of the two family interfaces for actual level-one Hecke–Maass and holomorphic discrete-series representations on the modular unit tangent bundle, and the cited L-function, triple-product, shifted-convolution, and geometric cutoff proofs are not formalized as stated.
 
 ## License
 
