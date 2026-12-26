@@ -4,7 +4,7 @@
 
 This repository formalizes all four printed main results of *Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space* — Theorems 1.1, 1.2, and 1.4 and Corollary 1.3 — on the concrete modular phase space `X = PSL(2, ℤ) \ PSL(2, ℝ)` in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`, `module` mode), with zero custom axioms and zero open proofs outside `RegistryChallenge.lean`.
 
-The comments above the compared theorems name all hypotheses. All other comments of the library, also those at the head of a file, are short descriptions. They do not always repeat each hypothesis. What is proved is the Lean statement below the comment.
+The comments and headings summarize the results. For the full hypotheses, read the Lean declarations and the definitions of the statements they use. All four compared theorems in `EffectiveQUE/RealAssembly.lean` take `PublishedAutomorphicInputs`, even where the heading or comment omits that condition.
 
 ## Where to Start
 
