@@ -1,0 +1,211 @@
+version: v0.4
+project:
+  name: >-
+    Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full
+    Modular Phase Space
+  description: >-
+    Four compared main theorems on the concrete modular phase space X = PSL(2, Z) \ PSL(2, R)
+    equipped with normalized Liouville probability measure m, L^2(X, m), compactly supported
+    smooth observables C_c^infinity(X), level-one Hecke-Maass cusp forms, level-one holomorphic
+    Hecke cusp forms (built on Mathlib's CuspForm), Wigner distributions, and smooth Riemannian
+    geodesic balls B(x, r): (1) Theorem 1.1: operator-norm and matrix-coefficient effective
+    phase-space QUE with rate (log t)^(-10^(-41)) and C^30 seminorm across every level-one
+    Hecke-Maass cuspidal representation (t >= 3); (2) Theorem 1.2: uniform effective
+    equidistribution of bounded-weight microlocal lifts and Wigner distributions with C^32
+    seminorm; (3) Corollary 1.3: relative-error shrinking geodesic-ball equidistribution down to
+    radii r >= (log t)^(-10^(-41)/68); (4) Theorem 1.4: operator-norm effective phase-space QUE
+    and shrinking geodesic-ball equidistribution across level-one holomorphic, antiholomorphic,
+    and direct-sum discrete-series representations (ell >= 6) with rate (log ell)^(-10^(-41)) and
+    shrinking-ball exponent 10^(-41)/68. All four theorems take PublishedAutomorphicInputs as an
+    explicit typed theorem input (not custom Lean axioms).
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.NT, math.SP]
+  msc2020: [11F72, 11F11, 58J51, 37A25]
+sources:
+- title: "Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25315623"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25315623
+  relationship: formalizes
+  note: >-
+    Preprint, December 17, 2026 (Hexagon 2612.03264). The formalization covers all four printed
+    main results: Theorem 1.1, Theorem 1.2, Corollary 1.3, and Theorem 1.4, with theorem numbers
+    as in version 1 of the paper.
+- title: "Soft bounds for local triple products and the subconvexity-QUE implication for GL_2"
+  authors: [Paul D. Nelson]
+  id: "arXiv:2505.13256v2"
+  type: paper
+  location: https://arxiv.org/abs/2505.13256
+  relationship: background
+  note: >-
+    Mathematika 71 (2025), no. 4, e70053. Theorem 6, eq. (9), entered in level-one form as
+    nelson_levelOne_maass / nelson_levelOne_holo inside PublishedAutomorphicInputs (the
+    eight-line strong-approximation translation from adelic eq. (9) to level-one eq. (2.2) is a
+    short assumed deduction remaining outside Lean).
+- title: "Weak subconvexity without a Ramanujan hypothesis"
+  authors: [Kannan Soundararajan, Jesse Thorner]
+  id: "arXiv:1804.03654v2"
+  type: paper
+  location: https://arxiv.org/abs/1804.03654
+  relationship: background
+  note: >-
+    Duke Math. J. 168 (2019), no. 7, 1231-1268 (with an appendix by F. Brumley). Corollary 2.7
+    and Example 3, entered as st19_* fields inside PublishedAutomorphicInputs.
+- title: "Effective Quantum Unique Ergodicity for PSL_2(Z)\\H"
+  authors: [Jesse Thorner]
+  id: "hexagon:2612.02139v1"
+  type: paper
+  location: https://hexagonmath.org/2612.02139
+  relationship: background
+  note: >-
+    Hexagon preprint (2026). Shifted-convolution and prime-sum inputs (Prop. 3.4, Lem. 2.3 /
+    eq. (2.19), Section 4.2) entered inside PublishedAutomorphicInputs. Note that tho26_prop34
+    is entered in the normalized G(x_N) form used in Proposition 6.2 (Appendix C) and
+    RealUnfoldingBridge.lean; the short Jensen-and-Mertens reduction from Thorner's printed
+    prime sum of G to G(x_N) is a second short assumed deduction remaining outside Lean.
+- title: "Subconvexity implies effective quantum unique ergodicity for Hecke-Maass cusp forms on SL_2(Z)\\SL_2(R)"
+  authors: [A. Bisain, P. Humphries, A. Mandelshtam, N. Walsh, X. Wang]
+  id: "arXiv:2402.14050v2"
+  type: paper
+  location: https://arxiv.org/abs/2402.14050
+  relationship: background
+  note: >-
+    Essential Number Theory 3 (2024), no. 1, 101-144. Weighted spectral Parseval identity
+    eqs. (13)-(14), classical Maass/holomorphic/Eisenstein Weyl counts, cusp-form rapid decay,
+    and lowest-weight holomorphic Petersson normalization eq. (23).
+- title: "Mass equidistribution for Hecke eigenforms"
+  authors: [Roman Holowinsky, Kannan Soundararajan]
+  id: "arXiv:0809.1636v1"
+  type: paper
+  location: https://arxiv.org/abs/0809.1636
+  relationship: background
+  note: >-
+    Ann. of Math. (2) 172 (2010), no. 2, 1517-1528. Lemma 2 prime-sum bound entered as
+    hs10_lemma2 inside PublishedAutomorphicInputs.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: EffectiveQUE
+  comparator_config: comparator.json
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+summary:
+  title: >-
+    Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full
+    Modular Phase Space
+  abstract: >-
+    Machine-checked proofs of all four main results (Theorems 1.1, 1.2, and 1.4 and Corollary 1.3)
+    on the concrete modular phase space PSL(2, Z) \ PSL(2, R) given explicit published external
+    automorphic and geometric inputs (PublishedAutomorphicInputs) passed as theorem parameters,
+    together with unconditional proofs of the paper's Casimir recurrence decay, unipotent
+    divergence unfolding, Kirillov-Whittaker strip bounds, smooth-pair Selberg sieve, generalized
+    Laguerre moment identities, and Hilbert weighted-shift and conductor operator-norm engines.
+status:
+  completeness: complete
+  scope: >-
+    The four compared theorems state Theorems 1.1, 1.2, and 1.4 and Corollary 1.3 of the paper on
+    the concrete modular phase space PSL(2, Z) \ PSL(2, R), taking PublishedAutomorphicInputs as
+    an explicit typed theorem input (not custom Lean axioms). CLAIM_MAP.tsv separates the
+    unconditional structural engines and concrete phase-space facts proved without
+    PublishedAutomorphicInputs from the concrete deductions proved given
+    PublishedAutomorphicInputs. RegistryChallenge.lean has one open proof for each compared
+    theorem. No other file has open proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: Written with the help of AI.
+fidelity:
+  divergences: >-
+    All four compared theorems take PublishedAutomorphicInputs as an explicit typed hypothesis
+    (not custom Lean axioms) packaging the cited external published/posted theorems of Section 1
+    of the paper (Nelson's triple-product bound in the level-one form of Lemma 2.1,
+    Soundararajan-Thorner weak subconvexity and Gelbart-Jacquet cuspidality, Hoffstein-Lockhart
+    and Goldfeld-Hoffstein-Lieman L(1, ad) lower bounds, weighted spectral Parseval identity,
+    classical Maass/holomorphic/Eisenstein Weyl counts, cusp-form rapid decay and spectral
+    polynomial growth, classical Petersson holomorphic and Maass Fourier expansions, Deligne's
+    Ramanujan bound, Holowinsky-Soundararajan and Thorner shifted-convolution and prime-sum
+    bounds, Kim-Sarnak bound, and classical Riemannian normal-coordinate charts). Two short
+    assumed deductions of this paper's own proof remain outside Lean inside
+    PublishedAutomorphicInputs: (1) the eight-line strong-approximation translation from Nelson's
+    adelic eq. (9) to the level-one form of Lemma 2.1 (eq. (2.2)), and (2) the short
+    Jensen-and-Mertens reduction from Thorner's Proposition 3.4 prime sum of G(|lambda_phi(p)|^2)/p
+    to the normalized G(x_N) form entered as tho26_prop34 (used in Proposition 6.2 / Appendix C
+    and RealUnfoldingBridge.lean). All six structural engines of the paper (Casimir recurrence
+    decay, unipotent divergence unfolding, Kirillov-Whittaker bounds, smooth-pair Selberg sieve,
+    Laguerre moments, and Hilbert weighted-shift and conductor bounds), together with
+    unconditional phase-space facts (including isOpen_geodesicBall, prop_4_1_lift, and
+    liouvilleMeasure_rightMul_invariant), are proved unconditionally without
+    PublishedAutomorphicInputs; the weight-shifted Selberg Weyl-law tail, base-weight and raised
+    Maass and holomorphic Fourier normalizations via the Basset integral, cusp-decay
+    triple-product integrability and Casimir integration by parts (including casimir_ibp_obs),
+    spectral Parseval expansions for Maass and holomorphic matrix coefficients, the Section 8.2
+    radial shell cutoff C^32 bounds from normal-coordinate charts, and the unfolded
+    shifted-convolution bridge (maass_Z_exists) are proved inside Lean given
+    PublishedAutomorphicInputs. The constructive witnesses in ConsistencyWitnesses.lean witness
+    the two abstract family structures only and do not instantiate PublishedAutomorphicInputs.
+review:
+  status: machine-checked
+  reviewers: []
+  notes: >-
+    The statements were compared with the paper, and the proofs were checked with Lean's kernel
+    and lake comparator.
+alignment:
+  namespace: EffectiveQUE.RealObjects
+  statements:
+  - source: "Theorem 1.1"
+    lean: EffectiveQUE.RealObjects.theorem_1_1_maass_phase_space_que
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Operator-norm and matrix-coefficient effective phase-space QUE on level-one Hecke-Maass
+      cuspidal representations (t >= 3) with C^30 seminorm and rate (log t)^(-10^(-41)), given
+      PublishedAutomorphicInputs.
+  - source: "Theorem 1.2"
+    lean: EffectiveQUE.RealObjects.theorem_1_2_microlocal_lifts_and_wigner
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Uniform effective equidistribution of bounded-weight microlocal lifts and Wigner
+      distributions with C^32 seminorm and rate (log t)^(-10^(-41)), given
+      PublishedAutomorphicInputs.
+  - source: "Corollary 1.3"
+    lean: EffectiveQUE.RealObjects.corollary_1_3_shrinking_balls
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Relative-error shrinking Riemannian geodesic-ball equidistribution down to radii
+      r >= (log t)^(-10^(-41)/68) on level-one Hecke-Maass representations, given
+      PublishedAutomorphicInputs.
+  - source: "Theorem 1.4"
+    lean: EffectiveQUE.RealObjects.theorem_1_4_holo_discrete_series_que
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Operator-norm effective phase-space QUE with C^32 seminorm and shrinking geodesic-ball
+      equidistribution across level-one holomorphic, antiholomorphic, and direct-sum
+      discrete-series representations (ell >= 6), given PublishedAutomorphicInputs.
+acknowledgements: >-
+  Uses Mathlib v4.35.0, in particular modular cusp forms, upper half-plane hyperbolic measure,
+  AddCircle Haar measure and Fourier analysis, Hilbert space projections and L^2 spaces,
+  interval and Bochner integrals, and smooth transition functions. EffectiveQUE/Mertens.lean
+  includes adapted Mertens-theorem material from quantum-atlas-ai/qatlib (Copyright (c) 2022
+  Kevin H. Wilson, Apache-2.0).

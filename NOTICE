@@ -1,0 +1,5 @@
+Copyright (C) Dave Goel 2026--now.
+
+`lean/EffectiveQUE/Mertens.lean` includes adapted Mertens-theorem material from
+`quantum-atlas-ai/qatlib`, Copyright (c) 2022 Kevin H. Wilson, licensed under
+the Apache License, Version 2.0.
