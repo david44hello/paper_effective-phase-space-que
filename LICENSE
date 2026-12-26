@@ -6,7 +6,7 @@ Dual-Scope Repository License
    review, and verification; all other rights are reserved.
 
 2. Lean 4 Formalization Companion, Comparator Configuration, Notes, and
-   Repository Documentation (`lean/`, `comparator/`, `notes/`, and root
+   Repository Documentation (`lean/`, and root
    documentation):
    Copyright (C) Dave Goel 2026–now.
    Licensed under the Apache License, Version 2.0 (the "License"); you may not

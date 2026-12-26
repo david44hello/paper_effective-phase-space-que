@@ -7,7 +7,7 @@
 **Zenodo (all versions):** https://doi.org/10.5281/zenodo.25315623  
 **Hexagon:** https://hexagonmath.org/2612.03264  
 
-This repository contains the frozen manuscript (`v2`), public LaTeX source, and Lean 4 formalization companion (`lean/`, `comparator/`, and `notes/`) for *Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space*.
+This repository contains the frozen manuscript (`v2`), public LaTeX source, and Lean 4 formalization companion (`lean/`) for *Unconditional Effective Arithmetic Quantum Unique Ergodicity Holds Uniformly Across the Full Modular Phase Space*.
 
 ## Summary
 
@@ -17,17 +17,17 @@ We extend the unconditional logarithmic rate for arithmetic quantum unique ergod
 
 - `paper/effective_phase_space_que_v2.pdf` — Frozen `v2` manuscript PDF (29 pages).
 - `paper/effective_phase_space_que_v2.tex` — Standalone public LaTeX source for `v2`.
-- `lean/`, `comparator/`, `notes/` — Pure-Mathlib Lean 4 formalization (`EffectiveQUE`) and `lake comparator` challenge harness (pinned at tag [`v1.35`](https://github.com/david44hello/paper_effective-phase-space-que/tree/v1.35/lean), Apache License 2.0).
+- [`lean/`](lean/README.md) — Lean 4 formalization (`EffectiveQUE`, pinned at tag [`v2.01`](https://github.com/david44hello/paper_effective-phase-space-que/tree/v2.01/lean), Apache License 2.0) with self-contained `lake comparator` challenge (`RegistryChallenge.lean`).
 - Earlier release: tag [`v1.35`](https://github.com/david44hello/paper_effective-phase-space-que/tree/v1.35).
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_effective-phase-space-que/tree/v1.35/lean (checked with `lake comparator` using `nanoda` 0.4.32). 6 of 8 checked statements are proved unconditionally (six standalone structural engines covering Casimir three-term recurrence identities and uniform large K-type decay of Lemma 3.1, Proposition 3.2, Corollary 3.3, and Section 9.1, unipotent divergence unfolding of Proposition 4.1 Steps 1–2, Kirillov–Whittaker strip bounds of Lemma 5.1 parts 1 and 3 and Lemma 5.2 parts 1–2, the elementary smooth-pair Selberg upper sieve and exponent balance of Lemma 6.1, Propositions 6.2 and 7.3, Section 9.3, and Appendix A, exact generalized Laguerre moments and Markov tails of Section 9.2 and Appendix A Table 2, and two-sided analytic conductor bounds and weighted-shift operator norms of Lemma 2.1, Proposition 2.2, and Sections 1, 8.2, 9.1, and 9.4), and 2 (the end-to-end phase-space QUE assemblies for Theorems 1.1–1.2 and Corollary 1.3 on Hecke–Maass representations and Theorem 1.4 on holomorphic and antiholomorphic discrete series) are proved from two explicit uniform automorphic family interfaces, shown to be satisfiable separately outside the eight compared targets, encoding cited L-function lower bounds, triple-product, weak-subconvexity, shifted-convolution, and weighted spectral Parseval inputs together with unformalized automorphic period identifications, spectral expansions into Casimir-recurrence periods, and smooth radial cutoff constructions of this paper, passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). The unconditional automorphic statements of Theorems 1.1–1.2, Corollary 1.3, and Theorem 1.4, the instantiation of the two family interfaces for actual level-one Hecke–Maass and holomorphic discrete-series representations on the modular unit tangent bundle, and the cited L-function, triple-product, shifted-convolution, and geometric cutoff proofs are not formalized as stated.
+Lean 4 source: https://github.com/david44hello/paper_effective-phase-space-que/tree/v2.01/lean (checked with `lake comparator` using `nanoda` 0.4.32; also mirrored at `main/lean`). All 4 checked statements (Theorems 1.1, 1.2, and 1.4 and Corollary 1.3) are proved on the concrete modular phase space `X = PSL(2, ℤ) \ PSL(2, ℝ)` from published external automorphic and geometric results (`PublishedAutomorphicInputs`) passed as explicit theorem inputs (not formalized in Lean, and not custom Lean axioms). Two short deductions of this paper's own proof remain outside Lean inside `PublishedAutomorphicInputs`: the eight-line strong-approximation translation from Nelson's adelic eq. (9) to the level-one form of Lemma 2.1 (eq. (2.2)), and the short Jensen-and-Mertens reduction from Thorner's Proposition 3.4 prime sum to the normalized `G(x_N)` bound in Proposition 6.2 (Appendix C); see [`lean/README.md`](lean/README.md).
 
 ## License
 
 - Manuscript (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, notes, and repository documentation (`lean/`, `comparator/`, `notes/`, and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+- Lean 4 formalization companion and repository documentation (`lean/` and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

@@ -1,6 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
+public import EffectiveQUE.ChallengeDefs
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
@@ -40,37 +41,11 @@ open MeasureTheory
 
 /-! ### 1. Explicit Exponent Ledger (Appendix A) -/
 
-/-- Weak-subconvexity exponent `δ₀ = (432 · 10¹⁷)⁻¹` from Lemma 2.1. -/
-noncomputable def deltaZero : ℝ := 1 / (432 * (10 : ℝ) ^ (17 : ℕ))
-
-/-- Adjoint-value split threshold exponent `η = 10⁻²⁰` from Proposition 2.2. -/
-noncomputable def etaParam : ℝ := (10 : ℝ) ^ (-20 : ℤ)
-
-/-- Main logarithmic QUE saving exponent `c = 10⁻⁴¹` from Theorems 1.1, 1.2, and 1.4. -/
-noncomputable def queExp : ℝ := (10 : ℝ) ^ (-41 : ℤ)
-
-/-- Shrinking geodesic-ball exponent `b = c / (2J + 4) = 10⁻⁴¹ / 68` from Corollary 1.3 and Theorem 1.4. -/
-noncomputable def ballExp : ℝ := queExp / 68
-
-/-- Derivative order `M₀ = 30` in Theorem 1.1. -/
-def maassDerivOrder : ℕ := 30
-
-/-- Derivative order `J = M₀ + 2 = 32` in Theorems 1.2 and 1.4 and Corollary 1.3. -/
-def wignerDerivOrder : ℕ := 32
-
 /-! ### 2. Casimir Three-Term Recurrences (Section 3 and Section 9.1) -/
-
-/-- Principal-series raising/lowering coefficient `a_k = √((k + 1/2)² + t²)`. -/
-noncomputable def maassA (t : ℝ) (k : ℤ) : ℝ :=
-  Real.sqrt (((k : ℝ) + 1 / 2) ^ 2 + t ^ 2)
 
 /-- Principal-series Casimir recurrence weight `b_k = a_k a_{k+d}`. -/
 noncomputable def maassB (t : ℝ) (d k : ℤ) : ℝ :=
   maassA t k * maassA t (k + d)
-
-/-- Principal-series Laplacian eigenvalue `λ = 1/4 + t²`. -/
-noncomputable def maassLambda (t : ℝ) : ℝ :=
-  1 / 4 + t ^ 2
 
 /-- Principal-series Casimir second-difference defect `e_k = b_k + b_{k-1} - 2k(k+d) - 2λ`. -/
 noncomputable def maassDefect (t : ℝ) (d k : ℤ) : ℝ :=
@@ -82,17 +57,9 @@ def SatisfiesMaassCasimirRec (t : ℝ) (d : ℤ) (μ : ℝ) (I : ℤ → ℂ) : 
     (maassB t d k : ℂ) * I (k + 1) + (maassB t d (k - 1) : ℂ) * I (k - 1) =
       (((2 : ℝ) * (k : ℝ) * ((k : ℝ) + (d : ℝ)) + 2 * maassLambda t - μ : ℝ) : ℂ) * I k
 
-/-- Discrete-series raising/lowering coefficient `a_k = √((k + ℓ)(k - ℓ + 1))` for weight `2ℓ`. -/
-noncomputable def holoA (ℓ : ℕ) (k : ℤ) : ℝ :=
-  Real.sqrt (((k : ℝ) + (ℓ : ℝ)) * ((k : ℝ) - (ℓ : ℝ) + 1))
-
 /-- Discrete-series Casimir recurrence weight `b_k = a_k a_{k+d}`. -/
 noncomputable def holoB (ℓ : ℕ) (d k : ℤ) : ℝ :=
   holoA ℓ k * holoA ℓ (k + d)
-
-/-- Discrete-series Casimir eigenvalue `λ = ℓ(1 - ℓ)`. -/
-noncomputable def holoLambda (ℓ : ℕ) : ℝ :=
-  (ℓ : ℝ) * (1 - (ℓ : ℝ))
 
 /-- Exact Casimir three-term recurrence for holomorphic discrete-series periods `I_k` (`k, k + d > ℓ`, Section 9.1). -/
 def SatisfiesHoloCasimirRec (ℓ : ℕ) (d : ℤ) (μ : ℝ) (I : ℤ → ℂ) : Prop :=
@@ -142,12 +109,6 @@ noncomputable def marginalA3 (q : ℝ → ℝ → ℝ → ℝ) (η₁ η₂ : �
   η₁ x * η₂ y * marginalM2Prim q R c₁ c₂ θ
 
 /-! ### 4. Kirillov–Whittaker Model Functions (Section 5) -/
-
-/-- Kirillov test function `g_k(x) = (1 + x²)^{-1/2 - it} ((x - i)/(x + i))^k` (Lemma 5.1). -/
-noncomputable def kirillovG (t : ℝ) (k : ℤ) (x : ℝ) : ℂ :=
-  ((1 / Real.sqrt (1 + x ^ 2) : ℝ) : ℂ) *
-    Complex.exp (-((t * Real.log (1 + x ^ 2) : ℝ) : ℂ) * Complex.I) *
-    (((x : ℂ) - Complex.I) / ((x : ℂ) + Complex.I)) ^ k
 
 /-- Oscillatory phase `Φ_v(x) = 2k arctan(x) - t log(1 + x²) - 2π v x` (Lemma 5.2). -/
 noncomputable def kirillovPhase (t : ℝ) (k : ℤ) (v x : ℝ) : ℝ :=
@@ -239,18 +200,6 @@ noncomputable def smoothPairCount (N : ℕ) (h : ℤ) (z : ℝ) (a c : ℕ) : �
   ((Finset.Ioc N (2 * N)).filter (fun n : ℕ =>
     0 < (n : ℤ) + h ∧ largestSmoothDivisor z n = a ∧
       largestSmoothDivisor z ((n : ℤ) + h).toNat = c)).card
-
-/-- Sieve parameter `J_N = log log N` (Section 6). -/
-noncomputable def sieveJ (N : ℕ) : ℝ := Real.log (Real.log (N : ℝ))
-
-/-- Sieve parameter `R_N = 128 J_N / log J_N` (Section 6). -/
-noncomputable def sieveR (N : ℕ) : ℝ := 128 * sieveJ N / Real.log (sieveJ N)
-
-/-- Smoothness cutoff `z = N^{1 / R_N}` (Section 6). -/
-noncomputable def sieveZ (N : ℕ) : ℝ := (N : ℝ) ^ (1 / sieveR N)
-
-/-- Convex shifted-convolution exponent function `G(x) = x - (4/3) x^{3/4} + 1/3` (Proposition 6.2). -/
-noncomputable def sieveG (x : ℝ) : ℝ := x - (4 / 3 : ℝ) * x ^ ((3 : ℝ) / 4) + 1 / 3
 
 /-! ### 6. Generalized Laguerre Polynomials and Densities (Section 9.2 and Appendix A) -/
 

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "EffectiveQUE",
+  "theorem_names": [
+    "EffectiveQUE.RealObjects.theorem_1_1_maass_phase_space_que",
+    "EffectiveQUE.RealObjects.theorem_1_2_microlocal_lifts_and_wigner",
+    "EffectiveQUE.RealObjects.corollary_1_3_shrinking_balls",
+    "EffectiveQUE.RealObjects.theorem_1_4_holo_discrete_series_que"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
